@@ -1,0 +1,24 @@
+[register] {
+  .state-bar {
+    background-color: transparent;
+
+    span, a {
+      background: #6c757d;
+      margin: 5px;
+      padding: 10px 20px;
+      display: inline-block;
+      border-radius:  var(--bs-border-radius);
+      font-family: var(--bs-btn-font-family), serif;
+    }
+
+    .navigation-links {
+      border: var(--success-border-width) solid var(--success-border-color);
+      background-color: var(--success-bg);
+
+      font-size: var(--success-font-size);
+      font-weight: var(--success-font-weight);
+      line-height: var(--success-line-height);
+      color: var(--success-color);
+    }
+  }
+}

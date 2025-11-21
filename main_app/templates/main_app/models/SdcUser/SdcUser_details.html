@@ -1,0 +1,100 @@
+{% load i18n %}
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-4">
+            <h5>{% trans 'E-mail' %}</h5>
+        </div>
+        <div class="col-8">
+            <p>{{ instance.email }}</p>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-4">
+            <h5>{% trans 'Account' %}</h5>
+        </div>
+        <div class="col-8">
+            <p>{{ instance.account_number }}</p>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-4">
+            <h5>{% trans 'My Gym' %}</h5>
+        </div>
+        <div class="col-8">
+            <p>{{ instance.main_gym.name}}</p>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-4">
+            <h5>{% trans 'Bouldering grade' %}</h5>
+        </div>
+        <div class="col-8">
+            <p>{{ instance.settings.get_bouldering_grade_display}}</p>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-4">
+            <h5>{% trans 'Climbing grade' %}</h5>
+        </div>
+        <div class="col-8">
+            <p>{{ instance.settings.get_climbing_grade_display}}</p>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-4">
+            <h5>{% trans 'Monday' %}</h5>
+        </div>
+        <div class="col-8">
+            <p>{{ instance.settings.get_monday_display}}</p>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-4">
+            <h5>{% trans 'Tuesday' %}</h5>
+        </div>
+        <div class="col-8">
+            <p>{{ instance.settings.get_tuesday_display}}</p>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-4">
+            <h5>{% trans 'Wednesday' %}</h5>
+        </div>
+        <div class="col-8">
+            <p>{{ instance.settings.get_wednesday_display}}</p>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-4">
+            <h5>{% trans 'Thursday' %}</h5>
+        </div>
+        <div class="col-8">
+            <p>{{ instance.settings.get_thursday_display}}</p>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-4">
+            <h5>{% trans 'Friday' %}</h5>
+        </div>
+        <div class="col-8">
+            <p>{{ instance.settings.get_friday_display}}</p>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-4">
+            <h5>{% trans 'Saturday' %}</h5>
+        </div>
+        <div class="col-8">
+            <p>{{ instance.settings.get_saturday_display}}</p>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-4">
+            <h5>{% trans 'Sunday' %}</h5>
+        </div>
+        <div class="col-8">
+            <p>{{ instance.settings.get_sunday_display}}</p>
+        </div>
+    </div>
+</div>

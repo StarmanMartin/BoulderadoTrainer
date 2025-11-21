@@ -1,0 +1,29 @@
+@use "../../node_modules/bootstrap/dist/css/bootstrap";
+@use "sdc_user/sdc_user.style";
+@use "sdc_tools/sdc_tools.style";
+@use "main_app/main_app.style";
+
+:root {
+    --success-color: #fff;
+    --success-bg: #198754;
+    --success-border-color: #198754;
+    --success-hover-color: #fff;
+    --success-hover-bg: #157347;
+    --success-hover-border-color: #146c43;
+    --success-focus-shadow-rgb: 60, 153, 110;
+    --success-active-color: #fff;
+    --success-active-bg: #146c43;
+    --success-active-border-color: #13653f;
+    --success-active-shadow: inset 0 3px 5px rgba(0, 0, 0, 0.125);
+    --success-disabled-color: #fff;
+    --success-disabled-bg: #198754;
+    --success-disabled-border-color: #198754;
+}
+
+body {
+    background-color: white;
+
+    .navbar-dummy {
+        height: 70px;
+    }
+}

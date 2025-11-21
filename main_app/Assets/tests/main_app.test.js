@@ -1,0 +1,110 @@
+/**
+ * @jest-environment jsdom
+ */
+
+import {test_utils} from 'sdc_client';
+import {} from "#root/src/main_app/main_app.organizer.js";
+import '#root/src/sdc_tools/sdc_tools.organizer.js'
+import '#root/src/sdc_user/sdc_user.organizer.js'
+
+describe('WelcomeView', () => {
+    let controller;
+
+    beforeEach(async () => {
+        // Create new controller instance based on the standard process.
+        controller = await test_utils.get_controller('welcome-view',
+                                                  {},
+                                                  '<div><h1>Controller Loaded</h1></div>');
+    });
+
+    test('Load Content', async () => {
+        const $div = $('body').find('welcome-view');
+        expect($div.length).toBeGreaterThan(0);
+    });
+
+});
+
+describe('Register', () => {
+    let controller;
+
+    beforeEach(async () => {
+        // Create new controller instance based on the standard process.
+        controller = await test_utils.get_controller('register',
+                                                  {},
+                                                  '<div><h1>Controller Loaded</h1></div>');
+    });
+
+    test('Load Content', async () => {
+        const $div = $('body').find('register');
+        expect($div.length).toBeGreaterThan(0);
+    });
+
+});
+
+describe('RegisterA', () => {
+    let controller;
+
+    beforeEach(async () => {
+        // Create new controller instance based on the standard process.
+        controller = await test_utils.get_controller('register-a',
+                                                  {},
+                                                  '<div><h1>Controller Loaded</h1></div>');
+    });
+
+    test('Load Content', async () => {
+        const $div = $('body').find('register-a');
+        expect($div.length).toBeGreaterThan(0);
+    });
+
+});
+
+describe('RegisterB', () => {
+    let controller;
+
+    beforeEach(async () => {
+        // Create new controller instance based on the standard process.
+        controller = await test_utils.get_controller('register-b',
+                                                  {},
+                                                  '<div><h1>Controller Loaded</h1></div>');
+    });
+
+    test('Load Content', async () => {
+        const $div = $('body').find('register-b');
+        expect($div.length).toBeGreaterThan(0);
+    });
+
+});
+
+describe('SearchSelect', () => {
+    let controller;
+
+    beforeEach(async () => {
+        // Create new controller instance based on the standard process.
+        controller = await test_utils.get_controller('search-select',
+                                                  {},
+                                                  '<div><h1>Controller Loaded</h1></div>');
+    });
+
+    test('Load Content', async () => {
+        const $div = $('body').find('search-select');
+        expect($div.length).toBeGreaterThan(0);
+    });
+
+});
+
+describe('RegisterC', () => {
+    let controller;
+
+    beforeEach(async () => {
+        // Create new controller instance based on the standard process.
+        controller = await test_utils.get_controller('register-c',
+                                                  {},
+                                                  '<div><h1>Controller Loaded</h1></div>');
+    });
+
+    test('Load Content', async () => {
+        const $div = $('body').find('register-c');
+        expect($div.length).toBeGreaterThan(0);
+    });
+
+});

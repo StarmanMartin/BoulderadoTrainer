@@ -1,0 +1,130 @@
+[
+{
+  "model": "main_app.exercise",
+  "pk": 1,
+  "fields": {
+    "name": "Sit-ups",
+    "help_text": "1. Lie on your back, knees bent, feet flat on the floor, hands behind your head or crossed on your chest.\r\n2. Engage your core and lift your upper body until you’re sitting upright.\r\n3. Slowly lower back down to the start.\r\nTip: Don’t jerk your neck—use your abs to lift, not momentum.",
+    "image": "exercises/sit-ups.PNG",
+    "strain_arms": 0,
+    "strain_legs": 1,
+    "strain_core": 10,
+    "endurance_to_maximum_strength": 8,
+    "intensity_factor": 7,
+    "e_type": "r",
+    "equipment": []
+  }
+},
+{
+  "model": "main_app.exercise",
+  "pk": 2,
+  "fields": {
+    "name": "Lounches",
+    "help_text": "1. Stand tall, feet hip-width apart.\r\n2. Step one leg forward and lower until both knees are bent at 90°.\r\n3. Push through the front heel to return to standing.\r\nTip: Keep your torso upright and knees aligned with your toes.",
+    "image": "exercises/lounches.PNG",
+    "strain_arms": 0,
+    "strain_legs": 10,
+    "strain_core": 3,
+    "endurance_to_maximum_strength": 5,
+    "intensity_factor": 6,
+    "e_type": "r",
+    "equipment": []
+  }
+},
+{
+  "model": "main_app.exercise",
+  "pk": 3,
+  "fields": {
+    "name": "Crunches",
+    "help_text": "1. Lie on your back, knees bent, feet flat on the floor, hands behind your head.\r\n2. Engage your abs and lift your shoulders a few inches off the floor (don’t pull your neck).\r\n3. Pause, then slowly lower back down.\r\nTip: Keep lower back on the floor and breathe out as you crunch up.",
+    "image": "exercises/crunches.PNG",
+    "strain_arms": 0,
+    "strain_legs": 2,
+    "strain_core": 10,
+    "endurance_to_maximum_strength": 7,
+    "intensity_factor": 7,
+    "e_type": "r",
+    "equipment": []
+  }
+},
+{
+  "model": "main_app.exercise",
+  "pk": 4,
+  "fields": {
+    "name": "Squats",
+    "help_text": "1. Stand with feet shoulder-width apart, toes slightly out.\r\n2. Push hips back and bend knees to lower until thighs are parallel to the floor.\r\n3. Press through your heels to stand back up.\r\nTip: Keep your chest up and knees tracking over your toes.",
+    "image": "exercises/squats.PNG",
+    "strain_arms": 1,
+    "strain_legs": 10,
+    "strain_core": 2,
+    "endurance_to_maximum_strength": 4,
+    "intensity_factor": 4,
+    "e_type": "r",
+    "equipment": []
+  }
+},
+{
+  "model": "main_app.exercise",
+  "pk": 5,
+  "fields": {
+    "name": "Jumping-Jacks",
+    "help_text": "1. Stand tall with feet together and arms at your sides.\r\n2. Jump your feet out while raising your arms overhead.\r\n3. Jump back to the starting position.\r\nTip: Land softly on the balls of your feet and keep a steady rhythm.",
+    "image": "exercises/jumping-jackcs.PNG",
+    "strain_arms": 2,
+    "strain_legs": 5,
+    "strain_core": 1,
+    "endurance_to_maximum_strength": 1,
+    "intensity_factor": 3,
+    "e_type": "r",
+    "equipment": []
+  }
+},
+{
+  "model": "main_app.exercise",
+  "pk": 6,
+  "fields": {
+    "name": "Pull-up (Bar)",
+    "help_text": "1. Grip the bar with palms facing away, hands shoulder-width apart.\r\n2. Hang with arms fully extended and engage your back.\r\n3. Pull your chin above the bar, then lower slowly to start.\r\nTip: Keep your core tight and avoid swinging your bod",
+    "image": "exercises/Jim.png",
+    "strain_arms": 10,
+    "strain_legs": 1,
+    "strain_core": 5,
+    "endurance_to_maximum_strength": 8,
+    "intensity_factor": 7,
+    "e_type": "r",
+    "equipment": []
+  }
+},
+{
+  "model": "main_app.exercise",
+  "pk": 7,
+  "fields": {
+    "name": "Knee push-ups",
+    "help_text": "1) Start on hands and knees, hands slightly wider than shoulders.\r\n2) Keep your body straight from head to knees.\r\n3) Lower your chest toward the floor, then push back up.\r\nTip: Engage your core and don’t let your hips sag.",
+    "image": "exercises/knee-pull-up.png",
+    "strain_arms": 7,
+    "strain_legs": 1,
+    "strain_core": 2,
+    "endurance_to_maximum_strength": 8,
+    "intensity_factor": 1,
+    "e_type": "r",
+    "equipment": []
+  }
+},
+{
+  "model": "main_app.exercise",
+  "pk": 8,
+  "fields": {
+    "name": "Knees-up",
+    "help_text": "1) Stand tall with feet hip-width apart.\r\n2) Run in place, lifting your knees as high as possible toward your chest.\r\n3) Pump your arms in rhythm.\r\n\r\nTip: Stay on the balls of your feet and keep your core tight.",
+    "image": "exercises/knees-up.png",
+    "strain_arms": 1,
+    "strain_legs": 5,
+    "strain_core": 2,
+    "endurance_to_maximum_strength": 3,
+    "intensity_factor": 1,
+    "e_type": "r",
+    "equipment": []
+  }
+}
+]
