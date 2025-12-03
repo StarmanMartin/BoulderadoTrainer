@@ -4,6 +4,7 @@
 /Assets/tests/sdc_user.test.js
 /node_modules/
 /static/
+/media/
 /Assets/.sdc_python_env
 /Assets/src/main_app
 /Assets/tests/main_app.test.js
@@ -32,3 +33,6 @@
 /main_app/Assets/src/main_app/models/ExerciseDay/ExerciseDay_details.html
 /main_app/Assets/src/main_app/models/ExerciseSet/ExerciseSet_list.html
 /main_app/Assets/src/main_app/models/ExerciseSet/ExerciseSet_details.html
+/main_app/Assets/src/main_app/controller/main_view/main_view.html
+/main_app/Assets/src/main_app/controller/calender_view/calender_view.html
+/db.sqlite3

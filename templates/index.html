@@ -17,7 +17,7 @@
 
 <!-- nav view controller ind sdc_tools -->
 <!-- TODO: data-default-controller sets the default view -->
-<sdc-navigator data-default-controller="welcome-view">
+<sdc-navigator data-default-controller="{% if user.is_authenticated %}main-view{% else %}welcome-view{% endif %}">
     <!-- .header-loading element will have an addition class .active while loading -->
     <div class="header-loading">
         <h1>{% trans 'loading...' %}</h1>

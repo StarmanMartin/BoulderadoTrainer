@@ -5,7 +5,7 @@ from django.test import TestCase
 
 from .management.commands.pattern_seed import fill_pattern
 from .management.commands.test_seed import fill_gyms
-from .models import SdcUser as User, UserSettings, ExercisePlan, ExerciseDay, FONT_GRADES_CHOICES, MAX_POINTS, \
+from .models import SdcUser as User, UserSettings, ExerciseDay, ExercisePlan, FONT_GRADES_CHOICES, MAX_POINTS, \
     FONT_GRADES, WorkoutPattern
 from django.utils import timezone
 
@@ -34,8 +34,8 @@ class UserTestCase(TestCase):
         last_monday = today - timedelta(days=today.weekday())
         print(last_monday)
 
-        ep = ExercisePlan.objects.create(user=self.user, days=0, planed_date=last_monday, start_time=last_monday)
-        ExerciseDay.objects.create(plan=ep, strain='a', e_type='e')
+        ep = ExerciseDay.objects.create(user=self.user, days=0, planed_date=last_monday, start_time=last_monday)
+        ExercisePlan.objects.create(plan=ep, strain='a', e_type='e')
 
     def test_user_creation(self):
         """Ensure the user is created correctly."""
@@ -74,7 +74,7 @@ class UserTestCase(TestCase):
     def test_plan_day(self):
         """Test the points calculation."""
         for w in WorkoutPattern.objects.all():
-            if w.id != 3:
+            if w.id not in [3, 5]:
                 w.delete()
 
         # Points of one exerciser in a set decided by max Points of one exercise should not be more the 15 repetitions

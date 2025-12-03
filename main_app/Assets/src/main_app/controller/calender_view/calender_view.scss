@@ -1,0 +1,95 @@
+[calender-view] {
+.btn-run-element {
+    margin-left: -21px;
+    margin-top: 2px;
+    padding: 9px;
+    width: auto !important;
+}
+
+.calender-week-row {
+    display: flex;
+    width: 100%;
+}
+
+.calender-header-row .div-day-container {
+    background-color: #ffffff;
+}
+
+
+.calender-header-row .div-day-container h2 {
+    text-align: center;
+    margin: 5px 0;
+}
+
+.div-day-container {
+    display: inline-block;
+    flex: 1 1 0;
+    border: 1px solid beige;
+    background-color: #fffa;
+    padding: 1px;
+    overflow: hidden;
+    min-height: 50px;
+    position: relative;
+}
+
+.div-day-container:hover {
+    border: 1px solid rgba(255, 0, 0, 0.88);
+}
+
+
+.div-day-container.is-today {
+    background: #00d4ffaa;
+}
+
+.div-calender-marker {
+    background: blue;
+    color: black;
+    cursor: pointer;
+    margin: 5px 0;
+    display: block;
+}
+
+.btn-add-new-extern {
+    display: none;
+}
+
+
+.btn-add-new {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: 0;
+    padding: 2px;
+    width: auto !important;
+}
+
+.row.single_open_share_requests_container {
+    text-align: center;
+    border: 1px solid red;
+    margin: 0;
+    padding-bottom: 14px;
+}
+
+.div-day-container:hover .btn-add-new {
+    display: block;
+}
+
+@media only screen and (max-width: 811px) {
+    .div-day-container .btn-add-new {
+        display: none;
+    }
+
+    .btn-add-new-extern {
+        display: block;
+        padding: 5px;
+        position: absolute;
+        top: 11px;
+        right: 22px;
+    }
+
+    .div-calender-marker {
+        padding:15px 0;
+    }
+}
+
+}

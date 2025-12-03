@@ -1,0 +1,31 @@
+{% load i18n %}
+
+<div>
+    <div class="calender-week-row calender-header-row">
+        <div class="div-day-container"><h2>{% trans 'Mon' %}</h2></div>
+        <div class="div-day-container"><h2>{% trans 'Tue' %}</h2></div>
+        <div class="div-day-container"><h2>{% trans 'Wed' %}</h2></div>
+        <div class="div-day-container"><h2>{% trans 'Thu' %}</h2></div>
+        <div class="div-day-container"><h2>{% trans 'Fri' %}</h2></div>
+        <div class="div-day-container"><h2>{% trans 'Sat' %}</h2></div>
+        <div class="div-day-container"><h2>{% trans 'Sun' %}</h2></div>
+    </div>
+    {% for day_iterator in week_iterator %}
+        <div class="calender-week-row">
+            {% for day_plan in day_iterator %}
+                <div class="div-day-container{% if day_plan.is_today %} is-today{% endif %}">
+                    <p>{{ day_plan.date }}</p>{% if not day_plan.is_past %}
+                    <button class="btn btn-success btn-add-new btn-add-element btn-nav-element icon-btn btn btn-success"
+                            href="schedule-list/scheduler-planer"
+                            data-nav-params="pk=-1&dayidx={{ day_plan.day_idx }}">{% trans 'add new' %}</button>{% endif %}
+                    {% for day_obj in day_plan.content %}
+                        <a data-scheduler="{{ day_obj }}"
+                           class="btn-add-element btn-open-modal div-calender-marker">
+                            {{ day_obj }}
+                        </a>
+                    {% endfor %}
+                </div>
+            {% endfor %}
+        </div>
+    {% endfor %}
+</div>

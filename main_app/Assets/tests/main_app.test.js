@@ -108,3 +108,37 @@ describe('RegisterC', () => {
     });
 
 });
+
+describe('MainView', () => {
+    let controller;
+
+    beforeEach(async () => {
+        // Create new controller instance based on the standard process.
+        controller = await test_utils.get_controller('main-view',
+                                                  {},
+                                                  '<div><h1>Controller Loaded</h1></div>');
+    });
+
+    test('Load Content', async () => {
+        const $div = $('body').find('main-view');
+        expect($div.length).toBeGreaterThan(0);
+    });
+
+});
+
+describe('CalenderView', () => {
+    let controller;
+
+    beforeEach(async () => {
+        // Create new controller instance based on the standard process.
+        controller = await test_utils.get_controller('calender-view',
+                                                  {},
+                                                  '<div><h1>Controller Loaded</h1></div>');
+    });
+
+    test('Load Content', async () => {
+        const $div = $('body').find('calender-view');
+        expect($div.length).toBeGreaterThan(0);
+    });
+
+});

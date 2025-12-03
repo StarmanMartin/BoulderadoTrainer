@@ -1,7 +1,7 @@
-from main_app.mails import send_confirm_email
+from sdc_user.mails import send_confirm_email
 from main_app.models import WorkoutGroup
-from main_app.models import ExerciseDay
 from main_app.models import ExercisePlan
+from main_app.models import ExerciseDay
 from main_app.models import ExerciseSet
 from main_app.models import Exercise
 from main_app.models import SportsEquipment
@@ -37,8 +37,8 @@ class SdcUserCreationForm(ModelForm):
         user = super().save(commit=False)
         user.set_password(self.cleaned_data["password1"])
         if commit:
-            send_confirm_email(user)
             user.save()
+            send_confirm_email(user)
         return user
 
 
@@ -142,20 +142,20 @@ class ExerciseSetForm(ModelForm):
 
 
 
-# Form Model ExercisePlan
-
-class ExercisePlanForm(ModelForm):
-    class Meta:
-        model = ExercisePlan
-        fields = "__all__"
-
-
-
 # Form Model ExerciseDay
 
 class ExerciseDayForm(ModelForm):
     class Meta:
         model = ExerciseDay
+        fields = "__all__"
+
+
+
+# Form Model ExercisePlan
+
+class ExercisePlanForm(ModelForm):
+    class Meta:
+        model = ExercisePlan
         fields = "__all__"
 
 

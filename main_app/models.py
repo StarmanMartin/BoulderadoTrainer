@@ -1,12 +1,13 @@
 import math
-from datetime import datetime, date, timedelta
+import random
+from datetime import date, timedelta
 from typing import Literal, Optional
 
-from django.conf import Settings, settings
 from django.contrib.auth.base_user import AbstractBaseUser, BaseUserManager
 from django.contrib.auth.models import PermissionsMixin
 from django.core.exceptions import ObjectDoesNotExist
 from django.core.validators import MinValueValidator, MaxValueValidator
+from django.db.models import Sum
 from django.utils import timezone
 from sdc_core.sdc_extentions.models import SdcModel
 from sdc_core.sdc_extentions.forms import AbstractSearchForm
@@ -15,6 +16,8 @@ from sdc_core.sdc_extentions.search import handle_search_form
 from django.db import models
 from django.utils.translation import gettext_lazy as _
 from sdc_user.models import SdcUser as AbstractSdcUser
+
+from main_app.options import WORKOUT_SET_TYPE, WORKOUT_TYPE, STRAIN, TIME_CHOICES, FONT_GRADES, FONT_GRADES_CHOICES, UIAA_GRADES, UIAA_GRADES_CHOICES
 
 MAX_POINTS = 220000
 
@@ -89,20 +92,6 @@ class SdcUserManager(BaseUserManager):
         return self.create_user(email, password, **extra_fields)
 
 
-FONT_GRADES = ["3", "4", "4+", "5A", "5A+", "5B", "5B+", "5C", "5C+", "6A", "6A+", "6B", "6B+", "6C", "6C+", "7A",
-               "7A+", "7B", "7B+", "7C", "7C+", "8A", "8A+", "8B", "8B+", "8C", "8C+", "9A"]
-FONT_GRADES_CHOICES = [
-                          (-1, _("I don`t boulder")),
-                      ] + [(i, v) for i, v in enumerate(FONT_GRADES)]
-
-UIAA_GRADES = ["I", "II", "III", "IV-", "IV", "IV+", "V-", "V", "V+", "VI-", "VI", "VI+", "VII-", "VII", "VII+",
-               "VIII-", "VIII", "VIII+", "IX-", "IX", "IX+", "X-", "X", "X+", "XI-", "XI", "XI+", "XII-", "XII", "XII+"]
-
-UIAA_GRADES_CHOICES = [
-                          (-1, _("I don`t climb")),
-                      ] + [(i, v) for i, v in enumerate(UIAA_GRADES)]
-
-
 class SdcUser(AbstractBaseUser, PermissionsMixin, SdcModel):
     email = models.EmailField(unique=True)
     account_number = models.CharField(max_length=20)
@@ -139,6 +128,7 @@ class SdcUser(AbstractBaseUser, PermissionsMixin, SdcModel):
         """Meta data information needed to manage all SDC operations."""
         edit_form = "main_app.forms.SdcUserChangeForm"
         create_form = "main_app.forms.SdcUserCreationForm"
+        html_detail_template = "main_app/models/SdcUser/SdcUser_details.html"
 
     @classmethod
     def render(cls, template_name, context=None, request=None, using=None):
@@ -155,13 +145,6 @@ class SdcUser(AbstractBaseUser, PermissionsMixin, SdcModel):
     def get_queryset(cls, user, action, obj):
         return cls.objects.all()
 
-
-TIME_CHOICES = (
-    ("no", _("No time!")),
-    ("home", _("Training at home")),
-    ("gym", _("Boulder or Climbing at the gym")),
-    ("outdoor", _("Boulder or Climbing outdoor")),
-)
 
 
 class SportsEquipment(models.Model, SdcModel):
@@ -255,6 +238,18 @@ class UserSettings(models.Model, SdcModel):
     sunday = models.CharField(_('Sunday'), choices=TIME_CHOICES, max_length=7, default='no')
 
     workout_plan = models.CharField(default="", null=True, blank=True, max_length=7)
+    """
+    The workout plan is a coded String, it contains a workout plane for one week: Monday to Sunday.
+    The pattern of the string is: <FACTOR>:<TYPE>,<TYPE>,<TYPE>,<TYPE>,<TYPE>,<TYPE>,<TYPE>.
+    Where FACTOR ins a float which has to be be used as the factor for the points per workout.
+    TYPE is a encoded Workout type: 
+    - a: Alternating between strength and endurance 
+    - s: strength 
+    - e: endurance 
+    - -: Bouldering or Climbing
+    - +: Bouldering or Climbing + Workout
+    - _: nothing
+    """
     workout_points = models.IntegerField(default=0, null=True, blank=True)
 
     def calculate_points(self):
@@ -312,12 +307,14 @@ class UserSettings(models.Model, SdcModel):
             for_day = today
         [factor, plan] = self.workout_plan.split(':')
         workout_type = plan.split(',')[day]
+        if workout_type == '_':
+            return None
         points = int(self.workout_points * float(factor))
-        ep_obj = ExercisePlan.objects.create(user=self.user, days=day, planed_date=for_day, start_time=None)
+        ep_obj = ExerciseDay.objects.create(user=self.user, days=day, planed_date=for_day, start_time=None)
         if workout_type in ['e', 's']:
             strain_order = ['a', 'l', 'c']
             try:
-                last_plan = ExercisePlan.objects.filter(day_plan__strain__in=strain_order, user=self.user).latest(
+                last_plan = ExerciseDay.objects.filter(day_plan__strain__in=strain_order, user=self.user).latest(
                     'start_time')
                 last_strain = last_plan.day_plan.first().strain
             except ObjectDoesNotExist:
@@ -326,7 +323,7 @@ class UserSettings(models.Model, SdcModel):
 
             strain_idx = strain_order.index(last_strain)
             next_strain = strain_order[(strain_idx + 1) % len(strain_order)]
-            new_day = ExerciseDay.objects.create(e_type=workout_type, strain=next_strain, plan=ep_obj)
+            new_day = ExercisePlan.objects.create(e_type=workout_type, strain=next_strain, plan=ep_obj)
             new_day.new_set(self, points)
         pass
 
@@ -359,120 +356,30 @@ class UserSettings(models.Model, SdcModel):
     def get_queryset(cls, user, action, obj):
         return cls.objects.all()
 
+    def save(self, *args, **kwargs):
 
-class ExercisePlan(models.Model, SdcModel):
+        if self.pk:
+            grades = (self.__class__.objects.values('bouldering_grade', 'climbing_grade').get(pk=self.pk))
+            is_grade_change = any([getattr(self, k) != v for k,v in grades.items()])
+            days = (self.__class__.objects.values('monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday').get(pk=self.pk))
+            is_days_change = any([getattr(self, k) != v for k,v in days.items()])
+            if is_grade_change:
+                self.calculate_points()
+            if is_grade_change or is_days_change:
+                self.organize_week()
+        else:
+            self.calculate_points()
+            self.organize_week()
+
+        super().save(*args, **kwargs)
+
+
+
+class ExerciseDay(models.Model, SdcModel):
     user = models.ForeignKey(SdcUser, on_delete=models.CASCADE)
     days = models.IntegerField()
     planed_date = models.DateField()
     start_time = models.DateTimeField(default=None, null=True, blank=True)
-
-    class SearchForm(AbstractSearchForm):
-        """A default search form used in the list view. You can delete it if you dont need it"""
-        CHOICES = (("id", "Id"),)
-        PLACEHOLDER = ""
-        DEFAULT_CHOICES = CHOICES[0][0]
-        SEARCH_FIELDS = ("id",)
-
-    class _SdcMeta:
-        """Meta data information needed to manage all SDC operations."""
-        edit_form = "main_app.forms.ExercisePlanForm"
-        create_form = "main_app.forms.ExercisePlanForm"
-        html_list_template = "main_app/models/ExercisePlan/ExercisePlan_list.html"
-        html_detail_template = "main_app/models/ExercisePlan/ExercisePlan_details.html"
-
-    @classmethod
-    def render(cls, template_name, context=None, request=None, using=None):
-        if template_name == cls.SdcMeta.html_list_template:
-            sf = cls.SearchForm(data=context.get("filter", {}))
-            context = context | handle_search_form(context["instances"], sf, range=10)
-        return render_to_string(template_name=template_name, context=context, request=request, using=using)
-
-    @classmethod
-    def is_authorised(cls, user, action, obj):
-        return True
-
-    @classmethod
-    def get_queryset(cls, user, action, obj):
-        return cls.objects.all()
-
-
-class Exercise(models.Model, SdcModel):
-    name = models.CharField(_('Name'), max_length=255)
-    help_text = models.TextField(_('Help text'), default='', blank=True)
-    equipment = models.ManyToManyField(SportsEquipment, blank=True)
-    image = models.ImageField(_('Image'), upload_to="exercises/", null=True, blank=True)
-    strain_arms = models.IntegerField(validators=[MinValueValidator(0), MaxValueValidator(10)])
-    strain_legs = models.IntegerField(validators=[MinValueValidator(0), MaxValueValidator(10)])
-    strain_core = models.IntegerField(validators=[MinValueValidator(0), MaxValueValidator(10)])
-    endurance_to_maximum_strength = models.IntegerField(help_text=_(
-        'The ratio given here indicates whether an exercise is purely for endurance or only for maximum strength. A ratio of 0 means the exercise is purely for endurance, while a ratio of 10 means the exercise is only for maximum strength.'),
-        validators=[MinValueValidator(0), MaxValueValidator(10)])
-    intensity_factor = models.IntegerField(
-        help_text=_('It is a number between 1 and 10. It indicates the intensity of the exercise.'),
-        validators=[MinValueValidator(1), MaxValueValidator(10)])
-    e_type = models.CharField(_('Type of how the exercise is execute'),
-                              choices=(('s', _('per Second')), ('r', 'Repetition'), ('g', _('Gym')),
-                                       ('o', _('Outdoor'))),
-                              default='r', max_length=2)
-
-    def points(self, exercise_type: Optional[Literal['endurance', 'maximum_strength']] = None,
-               strain: Optional[Literal['arms', 'legs', 'core']] = None):
-        points = 100 * self.intensity_factor
-        if exercise_type == 'endurance':
-            points *= (10 - self.endurance_to_maximum_strength) / 10
-        if exercise_type == 'maximum_strength':
-            points *= self.endurance_to_maximum_strength / 10
-
-        if strain is not None:
-            total_strain = self.strain_arms + self.strain_legs + self.strain_core
-            if strain == 'arms':
-                points = self.strain_arms * points / total_strain
-            elif strain == 'legs':
-                points = self.strain_legs * points / total_strain
-            elif strain == 'core':
-                points = self.strain_core * points / total_strain
-        return math.ceil(points)
-
-    class SearchForm(AbstractSearchForm):
-        """A default search form used in the list view. You can delete it if you dont need it"""
-        CHOICES = (("id", "Id"),)
-        PLACEHOLDER = ""
-        DEFAULT_CHOICES = CHOICES[0][0]
-        SEARCH_FIELDS = ("id",)
-
-    class _SdcMeta:
-        """Meta data information needed to manage all SDC operations."""
-        edit_form = "main_app.forms.ExerciseForm"
-        create_form = "main_app.forms.ExerciseForm"
-        html_list_template = "main_app/models/Exercise/Exercise_list.html"
-        html_detail_template = "main_app/models/Exercise/Exercise_details.html"
-
-    def save(self, *args, **kwargs):
-        total_strain = self.strain_core + self.strain_legs + self.strain_arms
-        super().save(*args, **kwargs)
-
-    @classmethod
-    def render(cls, template_name, context=None, request=None, using=None):
-        if template_name == cls.SdcMeta.html_list_template:
-            sf = cls.SearchForm(data=context.get("filter", {}))
-            context = context | handle_search_form(context["instances"], sf, range=10)
-        return render_to_string(template_name=template_name, context=context, request=request, using=using)
-
-    @classmethod
-    def is_authorised(cls, user, action, obj):
-        return True
-
-    @classmethod
-    def get_queryset(cls, user, action, obj):
-        return cls.objects.all()
-
-
-class ExerciseDay(models.Model, SdcModel):
-    e_type = models.CharField(max_length=2,
-                              choices=[('e', 'Endurance'), ('m', 'Maximum strength'), ('g', 'Gym'), ('g+', 'Gym+')])
-    strain = models.CharField(max_length=2, choices=[('a', 'Arms'), ('l', 'Legs'), ('c', 'Core')])
-    workout_pattern = models.CharField(max_length=255, default="")
-    plan = models.ForeignKey(ExercisePlan, on_delete=models.CASCADE, related_name="day_plan")
 
     class SearchForm(AbstractSearchForm):
         """A default search form used in the list view. You can delete it if you dont need it"""
@@ -503,16 +410,137 @@ class ExerciseDay(models.Model, SdcModel):
     def get_queryset(cls, user, action, obj):
         return cls.objects.all()
 
+
+class Exercise(models.Model, SdcModel):
+    name = models.CharField(_('Name'), max_length=255, unique=True)
+    help_text = models.TextField(_('Help text'), default='', blank=True)
+    equipment = models.ManyToManyField(SportsEquipment, blank=True)
+    image = models.ImageField(_('Image'), upload_to="exercises/", null=True, blank=True)
+    strain_arms = models.IntegerField(validators=[MinValueValidator(0), MaxValueValidator(10)])
+    strain_legs = models.IntegerField(validators=[MinValueValidator(0), MaxValueValidator(10)])
+    strain_core = models.IntegerField(validators=[MinValueValidator(0), MaxValueValidator(10)])
+    endurance_to_maximum_strength = models.IntegerField(help_text=_(
+        'The ratio given here indicates whether an exercise is purely for endurance or only for maximum strength. A ratio of 0 means the exercise is purely for endurance, while a ratio of 10 means the exercise is only for maximum strength.'),
+        validators=[MinValueValidator(0), MaxValueValidator(10)])
+    intensity_factor = models.IntegerField(
+        help_text=_('It is a number between 1 and 10. It indicates the intensity of the exercise.'),
+        validators=[MinValueValidator(1), MaxValueValidator(10)])
+    e_type = models.CharField(_('Type of how the exercise is execute'),
+                              choices=(('s', _('per Second')), ('r', 'Repetition'), ('g', _('Gym')),
+                                       ('o', _('Outdoor'))),
+                              default='r', max_length=2)
+    warm = models.BooleanField(default=True)
+    cool = models.BooleanField(default=True)
+    main = models.BooleanField(default=True)
+
+    def points(self, exercise_type: Optional[Literal['endurance', 'maximum_strength']] = None,
+               strain: Optional[Literal['arms', 'legs', 'core']] = None):
+        points = 100 * self.intensity_factor
+        if exercise_type == 'endurance':
+            points *= (10 - self.endurance_to_maximum_strength) / 10
+        if exercise_type == 'maximum_strength':
+            points *= self.endurance_to_maximum_strength / 10
+
+        if strain is not None:
+            total_strain = self.strain_arms + self.strain_legs + self.strain_core
+            if strain == 'arms':
+                points = self.strain_arms * points / total_strain
+            elif strain == 'legs':
+                points = self.strain_legs * points / total_strain
+            elif strain == 'core':
+                points = self.strain_core * points / total_strain
+        return math.ceil(points)
+
+    def __str__(self):
+        return self.name
+
+    class SearchForm(AbstractSearchForm):
+        """A default search form used in the list view. You can delete it if you dont need it"""
+        CHOICES = (("id", "Id"),)
+        PLACEHOLDER = ""
+        DEFAULT_CHOICES = CHOICES[0][0]
+        SEARCH_FIELDS = ("id",)
+
+    class _SdcMeta:
+        """Meta data information needed to manage all SDC operations."""
+        edit_form = "main_app.forms.ExerciseForm"
+        create_form = "main_app.forms.ExerciseForm"
+        html_list_template = "main_app/models/Exercise/Exercise_list.html"
+        html_detail_template = "main_app/models/Exercise/Exercise_details.html"
+
+    def save(self, *args, **kwargs):
+        super().save(*args, **kwargs)
+
+    @classmethod
+    def render(cls, template_name, context=None, request=None, using=None):
+        if template_name == cls.SdcMeta.html_list_template:
+            sf = cls.SearchForm(data=context.get("filter", {}))
+            context = context | handle_search_form(context["instances"], sf, range=10)
+        return render_to_string(template_name=template_name, context=context, request=request, using=using)
+
+    @classmethod
+    def is_authorised(cls, user, action, obj):
+        return True
+
+    @classmethod
+    def get_queryset(cls, user, action, obj):
+        return cls.objects.all()
+
+
+class ExercisePlan(models.Model, SdcModel):
+    e_type = models.CharField(max_length=2,
+                              choices=WORKOUT_TYPE)
+    strain = models.CharField(max_length=2, choices=STRAIN)
+    workout_pattern = models.CharField(max_length=255, default="")
+    plan = models.ForeignKey(ExerciseDay, on_delete=models.CASCADE, related_name="day_plan")
+
+    def strain_to_key(self):
+        if self.strain == 'a':
+            return 'strain_arms'
+        if self.strain == 'l':
+            return 'strain_legs'
+        return 'strain_core'
+
+
+    class SearchForm(AbstractSearchForm):
+        """A default search form used in the list view. You can delete it if you dont need it"""
+        CHOICES = (("id", "Id"),)
+        PLACEHOLDER = ""
+        DEFAULT_CHOICES = CHOICES[0][0]
+        SEARCH_FIELDS = ("id",)
+
+    class _SdcMeta:
+        """Meta data information needed to manage all SDC operations."""
+        edit_form = "main_app.forms.ExercisePlanForm"
+        create_form = "main_app.forms.ExercisePlanForm"
+        html_list_template = "main_app/models/ExercisePlan/ExercisePlan_list.html"
+        html_detail_template = "main_app/models/ExercisePlan/ExercisePlan_details.html"
+
+    @classmethod
+    def render(cls, template_name, context=None, request=None, using=None):
+        if template_name == cls.SdcMeta.html_list_template:
+            sf = cls.SearchForm(data=context.get("filter", {}))
+            context = context | handle_search_form(context["instances"], sf, range=10)
+        return render_to_string(template_name=template_name, context=context, request=request, using=using)
+
+    @classmethod
+    def is_authorised(cls, user, action, obj):
+        return True
+
+    @classmethod
+    def get_queryset(cls, user, action, obj):
+        return cls.objects.all()
+
     def new_set(self, user_settings: UserSettings, points):
-        pattern = WorkoutPattern.objects.order_by("?").first()
-        ExerciseSet.create_new(user_settings, self, pattern, points)
+        ExerciseSet.create_new(user_settings, self, points, 'warm')
+        ExerciseSet.create_new(user_settings, self, points, 'main')
+        ExerciseSet.create_new(user_settings, self, points, 'cool')
 
 
 class ExerciseSet(models.Model, SdcModel):
-    set_types = [('warm', _('Warmup')), ('cool', _('Cooldown')), ('main', _('Main'))]
     start_time = models.DateTimeField(null=True, blank=True)
-    set_type = models.CharField(default='main', choices=set_types, max_length=5)
-    day = models.ForeignKey(ExerciseDay, on_delete=models.CASCADE)
+    set_type = models.CharField(default='main', choices=WORKOUT_SET_TYPE, max_length=5)
+    day = models.ForeignKey(ExercisePlan, on_delete=models.CASCADE)
 
     class SearchForm(AbstractSearchForm):
         """A default search form used in the list view. You can delete it if you dont need it"""
@@ -544,20 +572,41 @@ class ExerciseSet(models.Model, SdcModel):
         return cls.objects.all()
 
     @classmethod
-    def create_new(cls, user_settings: UserSettings, exercise_day: ExerciseDay, pattern: 'WorkoutPattern', points: int):
+    def random_pick_exercises(cls, qs, strain, number_of_picks = 1):
+        total = qs.aggregate(total=Sum(strain))['total']
+        res = []
+        for i in range(number_of_picks):
+            r = random.uniform(0, total)
+            cumulative = 0
+            for obj in qs.iterator():  # safe for large querysets
+                cumulative += obj.strain_arms
+                if r <= cumulative:
+                    res.append(obj)
+                    break
+        return res
+
+    @classmethod
+    def create_new(cls, user_settings: UserSettings, exercise_day: ExercisePlan, points: int, set_type: Literal['warm', 'cool', 'main']):
+        pattern = WorkoutPattern.objects.filter(**{set_type:True}).order_by('?').first()
         np = pattern.get_normalized_pattern(points)
         current_state = max(user_settings.bouldering_grade / len(FONT_GRADES), user_settings.climbing_grade / len(UIAA_GRADES))
         mid_intensity_factor = math.floor((current_state * 10) + 0.5)
         min_intensity, max_intensity = max(0, mid_intensity_factor - 3), min(11, mid_intensity_factor + 3)
 
-        all_e = Exercise.objects.filter(intensity_factor__gt=min_intensity, intensity_factor__lt=max_intensity)
-        pass
+        all_e = Exercise.objects.filter(intensity_factor__gt=min_intensity, intensity_factor__lt=max_intensity, e_type__in=['r', 's'])
+        exercises = cls.random_pick_exercises(all_e, exercise_day.strain_to_key(), pattern.number_of_exercises)
+        exercise_set = cls.objects.create(day=exercise_day, set_type=set_type)
+        for idx, e_points in enumerate(np):
+            exercise = exercises[idx % len(exercises)]
+            amount = math.ceil(e_points / exercise.points())
+            ExerciseElement.objects.create(exercise=exercise, exerciseSet=exercise_set, mode=exercise.e_type, amount=amount)
+
 
 
 class ExerciseElement(models.Model):
     exercise = models.ForeignKey(Exercise, on_delete=models.CASCADE)
     exerciseSet = models.ForeignKey(ExerciseSet, on_delete=models.CASCADE)
-    mode = models.CharField(max_length=1, choices=(('t', _('Time')), ('r', _('Repetitions'))), default='t')
+    mode = models.CharField(max_length=1, choices=(('s', _('per Second')), ('r', _('Repetitions'))), default='s')
     amount = models.IntegerField(default=1)
 
 
@@ -565,9 +614,16 @@ class WorkoutPattern(models.Model):
     pattern = models.CharField(max_length=255)
     repetition = models.CharField(max_length=255, default="1")
     pause = models.IntegerField(default=100)
+    warm = models.BooleanField(default=True)
+    cool = models.BooleanField(default=True)
+    main = models.BooleanField(default=True)
 
     class Meta:
         unique_together = ("pattern", "repetition")
+
+    @property
+    def number_of_exercises(self):
+        return len(self.pattern.split(','))
 
     def get_normalized_pattern(self, points: int) -> list[int]:
         origen_pattern = [int(x) for x in self.pattern.split(',')]
