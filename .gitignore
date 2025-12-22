@@ -36,3 +36,8 @@
 /main_app/Assets/src/main_app/controller/main_view/main_view.html
 /main_app/Assets/src/main_app/controller/calender_view/calender_view.html
 /db.sqlite3
+/main_app/Assets/src/main_app/controller/calender_entry/calender_entry.html
+/main_app/Assets/src/main_app/controller/exercise_day_overview/exercise_day_overview.html
+/Assets/libs/sdc_tools
+/Assets/libs/sdc_user
+/playground.py

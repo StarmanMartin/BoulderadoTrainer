@@ -138,4 +138,4 @@ class RegisterController extends AbstractSDC {
   }
 }
 
-app.register(RegisterController);
+app.register(RegisterController, true);

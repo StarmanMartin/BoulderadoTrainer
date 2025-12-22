@@ -1,3 +1,5 @@
+import {} from "./controller/exercise_day_overview/exercise_day_overview.js";
+import {} from "./controller/calender_entry/calender_entry.js";
 import {} from "./controller/calender_view/calender_view.js";
 import {} from "./controller/main_view/main_view.js";
 import {} from "./controller/register_c/register_c.js";

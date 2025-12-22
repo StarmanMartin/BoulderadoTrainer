@@ -244,7 +244,7 @@ class UserSettings(models.Model, SdcModel):
     Where FACTOR ins a float which has to be be used as the factor for the points per workout.
     TYPE is a encoded Workout type: 
     - a: Alternating between strength and endurance 
-    - s: strength 
+    - m: max strength 
     - e: endurance 
     - -: Bouldering or Climbing
     - +: Bouldering or Climbing + Workout
@@ -284,13 +284,13 @@ class UserSettings(models.Model, SdcModel):
                 workout_plan[hi[0]] = 'a'
             else:
                 for iterate_idx, i in enumerate(hi.__reversed__()):
-                    workout_plan[i] = 'e' if (iterate_idx % 2) == 0 else 's'
+                    workout_plan[i] = 'e' if (iterate_idx % 2) == 0 else 'm'
         factor_decreaser = 0.2 * (sum(len(sublist) for sublist in home_idx) + len(gym_idx))
 
         factor = max(0.8, 1 / (1 + factor_decreaser))
         self.workout_plan = f"{factor}:{','.join(workout_plan)}"
 
-    def plan_day(self, for_day=None):
+    def plan_day(self, for_day=None) -> 'ExerciseDay':
         today = timezone.now()
         if not self.workout_plan:
             self.organize_week()
@@ -305,17 +305,23 @@ class UserSettings(models.Model, SdcModel):
         else:
             day = today.weekday()
             for_day = today
+
+        try:
+            return ExerciseDay.objects.get(user=self.user, planed_date=for_day)
+        except ExerciseDay.DoesNotExist:
+            pass
+
         [factor, plan] = self.workout_plan.split(':')
         workout_type = plan.split(',')[day]
         if workout_type == '_':
             return None
         points = int(self.workout_points * float(factor))
         ep_obj = ExerciseDay.objects.create(user=self.user, days=day, planed_date=for_day, start_time=None)
-        if workout_type in ['e', 's']:
+        if workout_type in ['e', 'm']:
             strain_order = ['a', 'l', 'c']
             try:
-                last_plan = ExerciseDay.objects.filter(day_plan__strain__in=strain_order, user=self.user).latest(
-                    'start_time')
+                last_plan = ExerciseDay.objects.filter(day_plan__strain__in=strain_order, user=self.user, planed_date__lt=for_day).latest(
+                    'planed_date')
                 last_strain = last_plan.day_plan.first().strain
             except ObjectDoesNotExist:
                 last_strain = 'c'
@@ -325,7 +331,7 @@ class UserSettings(models.Model, SdcModel):
             next_strain = strain_order[(strain_idx + 1) % len(strain_order)]
             new_day = ExercisePlan.objects.create(e_type=workout_type, strain=next_strain, plan=ep_obj)
             new_day.new_set(self, points)
-        pass
+        return ep_obj
 
     class SearchForm(AbstractSearchForm):
         """A default search form used in the list view. You can delete it if you dont need it"""
@@ -346,7 +352,50 @@ class UserSettings(models.Model, SdcModel):
         if template_name == cls.SdcMeta.html_list_template:
             sf = cls.SearchForm(data=context.get("filter", {}))
             context = context | handle_search_form(context["instances"], sf, range=10)
+        if template_name == cls.SdcMeta.html_detail_template:
+            context = context | context["instance"]._prepare_detail_context()
         return render_to_string(template_name=template_name, context=context, request=request, using=using)
+
+    def _prepare_detail_context(self):
+        week = [(self.monday, self.get_monday_display()),
+                (self.tuesday, self.get_tuesday_display()),
+                (self.wednesday, self.get_wednesday_display()),
+                (self.thursday, self.get_thursday_display()),
+                (self.friday, self.get_friday_display()),
+                (self.saturday, self.get_saturday_display()),
+                (self.sunday, self.get_sunday_display())]
+        week = [{'v': v, 'd': d} for v, d in week]
+
+        def week_iterator():
+            now = timezone.now().date()
+            last_monday = now - timedelta(days=now.weekday())
+
+            def day_iterator(week_day):
+
+                for day in range(7):
+                    exercise_day: ExerciseDay = self.plan_day(week_day)
+                    if exercise_day is None:
+                        content = []
+                        expected_day = None
+                        pk = None
+                    else:
+                        content = list(exercise_day.day_plan.all().values_list('id', flat=True))
+                        expected_day = week[week_day.weekday()]
+                        pk = exercise_day.pk
+                    yield {
+                        'pk': pk,
+                        'date': week_day,
+                        'is_today': now == week_day,
+                        'is_past': week_day < now,
+                        'content': content,
+                        'expected_day': expected_day,
+                    }
+                    week_day += timedelta(days=1)
+
+            for week_idx in range(2):
+                yield day_iterator(last_monday)
+                last_monday += timedelta(days=7)
+        return {'week_iterator': week_iterator}
 
     @classmethod
     def is_authorised(cls, user, action, obj):
@@ -380,6 +429,9 @@ class ExerciseDay(models.Model, SdcModel):
     days = models.IntegerField()
     planed_date = models.DateField()
     start_time = models.DateTimeField(default=None, null=True, blank=True)
+
+    class Meta:
+        unique_together = (("user", "planed_date"),)
 
     class SearchForm(AbstractSearchForm):
         """A default search form used in the list view. You can delete it if you dont need it"""
@@ -494,6 +546,9 @@ class ExercisePlan(models.Model, SdcModel):
     workout_pattern = models.CharField(max_length=255, default="")
     plan = models.ForeignKey(ExerciseDay, on_delete=models.CASCADE, related_name="day_plan")
 
+    def __str__(self):
+        return f'{self.get_e_type_display()} ({self.get_strain_display()})'
+
     def strain_to_key(self):
         if self.strain == 'a':
             return 'strain_arms'
@@ -516,6 +571,7 @@ class ExercisePlan(models.Model, SdcModel):
         html_list_template = "main_app/models/ExercisePlan/ExercisePlan_list.html"
         html_detail_template = "main_app/models/ExercisePlan/ExercisePlan_details.html"
 
+
     @classmethod
     def render(cls, template_name, context=None, request=None, using=None):
         if template_name == cls.SdcMeta.html_list_template:
@@ -531,16 +587,32 @@ class ExercisePlan(models.Model, SdcModel):
     def get_queryset(cls, user, action, obj):
         return cls.objects.all()
 
+    @property
+    def sets(self):
+        sets = list(self.exerciseset_set.all())
+        sets.sort(key=lambda o: o.get_idx())
+        return sets
+
     def new_set(self, user_settings: UserSettings, points):
-        ExerciseSet.create_new(user_settings, self, points, 'warm')
+        ExerciseSet.create_new(user_settings, self, points // 2, 'warm')
         ExerciseSet.create_new(user_settings, self, points, 'main')
-        ExerciseSet.create_new(user_settings, self, points, 'cool')
+        ExerciseSet.create_new(user_settings, self, MAX_POINTS // 5, 'cool')
 
 
 class ExerciseSet(models.Model, SdcModel):
     start_time = models.DateTimeField(null=True, blank=True)
     set_type = models.CharField(default='main', choices=WORKOUT_SET_TYPE, max_length=5)
     day = models.ForeignKey(ExercisePlan, on_delete=models.CASCADE)
+
+    def __str__(self):
+        return self.get_set_type_display()
+
+    def get_idx(self):
+        return [x[0] for x in WORKOUT_SET_TYPE].index(self.set_type)
+
+    @property
+    def all_exercises(self):
+        return Exercise.objects.filter(used_in__exerciseSet=self).distinct()
 
     class SearchForm(AbstractSearchForm):
         """A default search form used in the list view. You can delete it if you dont need it"""
@@ -572,29 +644,42 @@ class ExerciseSet(models.Model, SdcModel):
         return cls.objects.all()
 
     @classmethod
-    def random_pick_exercises(cls, qs, strain, number_of_picks = 1):
+    def random_pick_exercises(cls, qs, strain, e_type = '', number_of_picks = 1):
         total = qs.aggregate(total=Sum(strain))['total']
+        if e_type == 'e':
+            total += 10 * len(qs) - qs.aggregate(total=Sum('endurance_to_maximum_strength'))['total']
+        elif e_type == 'm':
+            total += qs.aggregate(total=Sum('endurance_to_maximum_strength'))['total']
         res = []
-        for i in range(number_of_picks):
-            r = random.uniform(0, total)
-            cumulative = 0
+        r_s = sorted(random.uniform(0, total) for i  in range(number_of_picks))
+        cumulative = 0
+        while True:
             for obj in qs.iterator():  # safe for large querysets
-                cumulative += obj.strain_arms
-                if r <= cumulative:
+                cumulative += getattr(obj, strain)
+                if e_type == 'e':
+                    cumulative += 10 - obj.endurance_to_maximum_strength
+                if e_type == 'm':
+                    cumulative += obj.endurance_to_maximum_strength
+                if r_s[0] <= cumulative:
                     res.append(obj)
-                    break
-        return res
+                    r_s.pop(0)
+                    if len(r_s) == 0:
+                        return res
 
     @classmethod
     def create_new(cls, user_settings: UserSettings, exercise_day: ExercisePlan, points: int, set_type: Literal['warm', 'cool', 'main']):
         pattern = WorkoutPattern.objects.filter(**{set_type:True}).order_by('?').first()
         np = pattern.get_normalized_pattern(points)
-        current_state = max(user_settings.bouldering_grade / len(FONT_GRADES), user_settings.climbing_grade / len(UIAA_GRADES))
-        mid_intensity_factor = math.floor((current_state * 10) + 0.5)
-        min_intensity, max_intensity = max(0, mid_intensity_factor - 3), min(11, mid_intensity_factor + 3)
+        if set_type == 'main':
+            current_state = max(user_settings.bouldering_grade / len(FONT_GRADES), user_settings.climbing_grade / len(UIAA_GRADES))
+            mid_intensity_factor = math.floor((current_state * 10) + 0.5)
+            min_intensity, max_intensity = max(0, mid_intensity_factor - 3), min(11, mid_intensity_factor + 3)
+        else:
+            min_intensity = 0
+            max_intensity = 11
 
-        all_e = Exercise.objects.filter(intensity_factor__gt=min_intensity, intensity_factor__lt=max_intensity, e_type__in=['r', 's'])
-        exercises = cls.random_pick_exercises(all_e, exercise_day.strain_to_key(), pattern.number_of_exercises)
+        all_e = Exercise.objects.filter(intensity_factor__gt=min_intensity, intensity_factor__lt=max_intensity, e_type__in=['r', 's'], **{set_type:True})
+        exercises = cls.random_pick_exercises(all_e, exercise_day.strain_to_key(), exercise_day.e_type, pattern.number_of_exercises)
         exercise_set = cls.objects.create(day=exercise_day, set_type=set_type)
         for idx, e_points in enumerate(np):
             exercise = exercises[idx % len(exercises)]
@@ -604,7 +689,7 @@ class ExerciseSet(models.Model, SdcModel):
 
 
 class ExerciseElement(models.Model):
-    exercise = models.ForeignKey(Exercise, on_delete=models.CASCADE)
+    exercise = models.ForeignKey(Exercise, on_delete=models.CASCADE, related_name='used_in')
     exerciseSet = models.ForeignKey(ExerciseSet, on_delete=models.CASCADE)
     mode = models.CharField(max_length=1, choices=(('s', _('per Second')), ('r', _('Repetitions'))), default='s')
     amount = models.IntegerField(default=1)

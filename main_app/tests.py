@@ -69,7 +69,7 @@ class UserTestCase(TestCase):
         """Test the points calculation."""
         self.settings.organize_week()
         self.settings.save()
-        self.assertEqual(self.settings.workout_plan, '0.8:s,e,+,a,-,_,_')
+        self.assertEqual(self.settings.workout_plan, '0.8:m,e,+,a,-,_,_')
 
     def test_plan_day(self):
         """Test the points calculation."""
@@ -89,6 +89,13 @@ class UserTestCase(TestCase):
 
         self.settings.organize_week()
         self.settings.save()
-        self.assertEqual(self.settings.workout_plan, '0.8:s,e,+,a,-,_,_')
+        self.assertEqual(self.settings.workout_plan, '0.8:m,e,+,a,-,_,_')
 
-        self.settings.plan_day(0)
+        ed: ExerciseDay = self.settings.plan_day(0)
+        plans = ed.day_plan.all()
+        self.assertEqual(len(plans), 1)
+        sets = plans[0].exerciseset_set.all()
+        self.assertEqual(len(sets), 3)
+        assert len(sets[0].exerciseelement_set.all()) == 9
+        assert len(sets[1].exerciseelement_set.all()) == 24
+        assert len(sets[2].exerciseelement_set.all()) == 9

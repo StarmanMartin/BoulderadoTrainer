@@ -1,6 +1,6 @@
 from django.utils.translation import gettext_lazy as _
 
-WORKOUT_SET_TYPE = [('warm', _('Warmup')), ('cool', _('Cooldown')), ('main', _('Main'))]
+WORKOUT_SET_TYPE = [('warm', _('Warmup')), ('main', _('Main')), ('cool', _('Cooldown'))]
 WORKOUT_TYPE = [('e', 'Endurance'), ('m', 'Maximum strength'), ('g', 'Gym'), ('g+', 'Gym+')]
 STRAIN = [('a', 'Arms'), ('l', 'Legs'), ('c', 'Core')]
 

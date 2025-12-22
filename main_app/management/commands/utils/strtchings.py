@@ -11,8 +11,8 @@ all_stretches = {
                 "Hold and breathe, then switch sides."
             ],
             "arm": 1,
-            "leg": 1,
-            "core": 1
+            "leg": 4,
+            "core": 8
         },
         {
             "id": 2,
@@ -24,9 +24,9 @@ all_stretches = {
                 "Gently pull your head forward and inward.",
                 "Hold and repeat on the other side."
             ],
-            "arm": 2,
+            "arm": 7,
             "leg": 1,
-            "core": 1
+            "core": 3
         },
         {
             "id": 3,
@@ -38,9 +38,9 @@ all_stretches = {
                 "Lean your body forward until you feel a stretch across your chest.",
                 "Keep your head forward and hold."
             ],
-            "arm": 2,
+            "arm": 4,
             "leg": 1,
-            "core": 1
+            "core": 7
         },
         {
             "id": 4,
@@ -52,9 +52,9 @@ all_stretches = {
                 "Keep your right shoulder down.",
                 "Hold and switch sides."
             ],
-            "arm": 2,
+            "arm": 7,
             "leg": 1,
-            "core": 1
+            "core": 2
         },
         {
             "id": 5,
@@ -66,7 +66,7 @@ all_stretches = {
                 "Keep your chest lifted.",
                 "Hold and switch sides."
             ],
-            "arm": 2,
+            "arm": 7,
             "leg": 1,
             "core": 1
         },
@@ -82,7 +82,7 @@ all_stretches = {
             ],
             "arm": 2,
             "leg": 1,
-            "core": 1
+            "core": 8
         },
         {
             "id": 7,
@@ -93,7 +93,7 @@ all_stretches = {
                 "Stretch your arms forward and lower your chest to the floor.",
                 "Relax your head and breathe deeply into your lower back."
             ],
-            "arm": 2,
+            "arm": 3,
             "leg": 1,
             "core": 1
         },
@@ -108,7 +108,7 @@ all_stretches = {
                 "Hold and switch sides."
             ],
             "arm": 2,
-            "leg": 1,
+            "leg": 8,
             "core": 1
         },
         {
@@ -121,9 +121,9 @@ all_stretches = {
                 "Twist to the right and place your left elbow outside your right knee.",
                 "Look behind you, hold, then switch sides."
             ],
-            "arm": 2,
+            "arm": 1,
             "leg": 1,
-            "core": 1
+            "core": 8
         },
         {
             "id": 10,
@@ -135,9 +135,9 @@ all_stretches = {
                 "Keep hips on the floor and glutes relaxed.",
                 "Hold while breathing deeply."
             ],
-            "arm": 2,
-            "leg": 1,
-            "core": 1
+            "arm": 1,
+            "leg": 2,
+            "core": 8
         },
         {
             "id": 11,
@@ -149,9 +149,9 @@ all_stretches = {
                 "Shift your weight forward until you feel a stretch in front of the hip.",
                 "Hold and switch sides."
             ],
-            "arm": 2,
+            "arm": 1,
             "leg": 1,
-            "core": 1
+            "core": 8
         },
         {
             "id": 12,
@@ -163,9 +163,9 @@ all_stretches = {
                 "Pull the left leg toward your chest.",
                 "Hold and switch sides."
             ],
-            "arm": 2,
-            "leg": 1,
-            "core": 1
+            "arm": 1,
+            "leg": 8,
+            "core": 4
         },
         {
             "id": 13,
@@ -177,8 +177,8 @@ all_stretches = {
                 "Gently press your knees toward the floor.",
                 "Keep your back straight."
             ],
-            "arm": 2,
-            "leg": 1,
+            "arm": 1,
+            "leg": 8,
             "core": 1
         },
         {
@@ -191,9 +191,9 @@ all_stretches = {
                 "Reach toward your toes without forcing.",
                 "Relax your neck and breathe."
             ],
-            "arm": 2,
+            "arm": 1,
             "leg": 1,
-            "core": 1
+            "core": 8
         },
         {
             "id": 15,
@@ -205,8 +205,8 @@ all_stretches = {
                 "Lean your chest toward your right foot while keeping your back straight.",
                 "Hold and switch sides."
             ],
-            "arm": 2,
-            "leg": 1,
+            "arm": 1,
+            "leg": 8,
             "core": 1
         },
         {
@@ -219,8 +219,8 @@ all_stretches = {
                 "Keep knees together and hips squared.",
                 "Hold and switch sides."
             ],
-            "arm": 2,
-            "leg": 1,
+            "arm": 1,
+            "leg": 7,
             "core": 1
         },
         {
@@ -233,9 +233,9 @@ all_stretches = {
                 "Lean to the left until you feel the stretch along the outside of the right leg.",
                 "Hold and switch sides."
             ],
-            "arm": 2,
-            "leg": 1,
-            "core": 1
+            "arm": 1,
+            "leg": 4,
+            "core": 6
         },
         {
             "id": 18,
@@ -247,8 +247,8 @@ all_stretches = {
                 "Keep the right leg straight and toes forward.",
                 "Hold and switch sides."
             ],
-            "arm": 2,
-            "leg": 1,
+            "arm": 1,
+            "leg": 6,
             "core": 1
         },
         {
@@ -275,8 +275,8 @@ all_stretches = {
                 "Keep elbow straight and shoulders relaxed.",
                 "Hold and switch sides."
             ],
-            "arm": 2,
-            "leg": 1,
+            "arm": 1,
+            "leg": 7,
             "core": 1
         }
     ]

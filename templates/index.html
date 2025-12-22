@@ -6,26 +6,27 @@
 {% block title %}{% trans "ClimbUP!!" %}{% endblock %}
 
 {% block scripts %}
-<script type="module" src="{% static 'index.organizer.js' %}"></script>
-<link rel="stylesheet" type="text/css" href="{% static 'index.style.css' %}"/>
+    <script type="module" src="{% static 'index.organizer.js' %}"></script>
+    <link rel="stylesheet" type="text/css" href="{% static 'index.style.css' %}"/>
 {% endblock %}
 
 {% block content %}
 
 
-<sdc-alert-messenger></sdc-alert-messenger>
+    <sdc-alert-messenger></sdc-alert-messenger>
+    <sdc-user></sdc-user>
 
-<!-- nav view controller ind sdc_tools -->
-<!-- TODO: data-default-controller sets the default view -->
-<sdc-navigator data-default-controller="{% if user.is_authenticated %}main-view{% else %}welcome-view{% endif %}">
-    <!-- .header-loading element will have an addition class .active while loading -->
-    <div class="header-loading">
-        <h1>{% trans 'loading...' %}</h1>
-    </div>
+    <!-- nav view controller ind sdc_tools -->
+    <!-- TODO: data-default-controller sets the default view -->
+    <sdc-navigator data-default-controller="{% if user.is_authenticated %}main-view{% else %}welcome-view{% endif %}">
+        <!-- .header-loading element will have an addition class .active while loading -->
+        <div class="header-loading">
+            <h1>{% trans 'loading...' %}</h1>
+        </div>
 
-    <!-- TODO: Here is the entrypoint to your Navigation HTML-->
+        <!-- TODO: Here is the entrypoint to your Navigation HTML-->
 
-</sdc-navigator>
+    </sdc-navigator>
 
 
 

@@ -142,3 +142,37 @@ describe('CalenderView', () => {
     });
 
 });
+
+describe('CalenderEntry', () => {
+    let controller;
+
+    beforeEach(async () => {
+        // Create new controller instance based on the standard process.
+        controller = await test_utils.get_controller('calender-entry',
+                                                  {},
+                                                  '<div><h1>Controller Loaded</h1></div>');
+    });
+
+    test('Load Content', async () => {
+        const $div = $('body').find('calender-entry');
+        expect($div.length).toBeGreaterThan(0);
+    });
+
+});
+
+describe('ExerciseDayOverview', () => {
+    let controller;
+
+    beforeEach(async () => {
+        // Create new controller instance based on the standard process.
+        controller = await test_utils.get_controller('exercise-day-overview',
+                                                  {},
+                                                  '<div><h1>Controller Loaded</h1></div>');
+    });
+
+    test('Load Content', async () => {
+        const $div = $('body').find('exercise-day-overview');
+        expect($div.length).toBeGreaterThan(0);
+    });
+
+});

@@ -4,8 +4,4 @@
     <option name="sdkName" value="Poetry (BoulderadoTrainer)" />
   </component>
   <component name="ProjectRootManager" version="2" project-jdk-name="Poetry (BoulderadoTrainer)" project-jdk-type="Python SDK" />
-  <component name="WebPackConfiguration">
-    <option name="mode" value="MANUAL" />
-    <option name="path" value="$PROJECT_DIR$/Assets/webpack.config/webpack.development.config.jsx" />
-  </component>
 </project>
