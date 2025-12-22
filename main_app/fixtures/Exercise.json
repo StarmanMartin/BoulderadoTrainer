@@ -8,13 +8,13 @@
     "image": "exercises/sit-ups.PNG",
     "strain_arms": 0,
     "strain_legs": 1,
-    "cool": true,
-    "warm": true,
-    "main": true,
     "strain_core": 10,
     "endurance_to_maximum_strength": 8,
     "intensity_factor": 7,
     "e_type": "r",
+    "warm": false,
+    "cool": false,
+    "main": true,
     "equipment": []
   }
 },
@@ -27,13 +27,13 @@
     "image": "exercises/lounches.PNG",
     "strain_arms": 0,
     "strain_legs": 10,
-    "cool": true,
-    "warm": true,
-    "main": true,
     "strain_core": 3,
     "endurance_to_maximum_strength": 5,
     "intensity_factor": 6,
     "e_type": "r",
+    "warm": false,
+    "cool": false,
+    "main": true,
     "equipment": []
   }
 },
@@ -46,13 +46,13 @@
     "image": "exercises/crunches.PNG",
     "strain_arms": 0,
     "strain_legs": 2,
-    "cool": true,
-    "warm": true,
-    "main": true,
     "strain_core": 10,
     "endurance_to_maximum_strength": 7,
     "intensity_factor": 7,
     "e_type": "r",
+    "warm": false,
+    "cool": false,
+    "main": true,
     "equipment": []
   }
 },
@@ -65,13 +65,13 @@
     "image": "exercises/squats.PNG",
     "strain_arms": 1,
     "strain_legs": 10,
-    "cool": true,
-    "warm": true,
-    "main": true,
     "strain_core": 2,
     "endurance_to_maximum_strength": 4,
     "intensity_factor": 4,
     "e_type": "r",
+    "warm": true,
+    "cool": false,
+    "main": true,
     "equipment": []
   }
 },
@@ -84,13 +84,13 @@
     "image": "exercises/jumping-jackcs.PNG",
     "strain_arms": 2,
     "strain_legs": 5,
-    "cool": true,
-    "warm": true,
-    "main": true,
     "strain_core": 1,
     "endurance_to_maximum_strength": 1,
     "intensity_factor": 3,
     "e_type": "r",
+    "warm": true,
+    "cool": false,
+    "main": true,
     "equipment": []
   }
 },
@@ -103,13 +103,13 @@
     "image": "exercises/Jim.png",
     "strain_arms": 10,
     "strain_legs": 1,
-    "cool": true,
-    "warm": true,
-    "main": true,
     "strain_core": 5,
     "endurance_to_maximum_strength": 8,
     "intensity_factor": 7,
     "e_type": "r",
+    "warm": false,
+    "cool": false,
+    "main": true,
     "equipment": []
   }
 },
@@ -122,13 +122,13 @@
     "image": "exercises/knee-pull-up.png",
     "strain_arms": 7,
     "strain_legs": 1,
-    "cool": true,
-    "warm": true,
-    "main": true,
     "strain_core": 2,
     "endurance_to_maximum_strength": 8,
     "intensity_factor": 1,
     "e_type": "r",
+    "warm": true,
+    "cool": false,
+    "main": true,
     "equipment": []
   }
 },
@@ -141,13 +141,393 @@
     "image": "exercises/knees-up.png",
     "strain_arms": 1,
     "strain_legs": 5,
-    "cool": true,
-    "warm": true,
-    "main": true,
     "strain_core": 2,
     "endurance_to_maximum_strength": 3,
     "intensity_factor": 1,
     "e_type": "r",
+    "warm": true,
+    "cool": false,
+    "main": true,
+    "equipment": []
+  }
+},
+{
+  "model": "main_app.exercise",
+  "pk": 109,
+  "fields": {
+    "name": "Neck Side Stretch",
+    "help_text": "1) Sit or stand tall with shoulders relaxed.\n2) Drop your right ear toward your right shoulder.\n3) Use your right hand to gently add pressure on the head.\n4) Hold and breathe, then switch sides.",
+    "image": "exercises/neck_side_stretch_PLdgzd8.png",
+    "strain_arms": 1,
+    "strain_legs": 4,
+    "strain_core": 8,
+    "endurance_to_maximum_strength": 0,
+    "intensity_factor": 1,
+    "e_type": "s",
+    "warm": false,
+    "cool": true,
+    "main": false,
+    "equipment": []
+  }
+},
+{
+  "model": "main_app.exercise",
+  "pk": 110,
+  "fields": {
+    "name": "Upper Trapezius Stretch",
+    "help_text": "1) Look down toward your right armpit.\n2) Place your right hand behind your head.\n3) Gently pull your head forward and inward.\n4) Hold and repeat on the other side.",
+    "image": "exercises/upper_trapezius_stretch_gb9UdC4.png",
+    "strain_arms": 7,
+    "strain_legs": 1,
+    "strain_core": 3,
+    "endurance_to_maximum_strength": 0,
+    "intensity_factor": 1,
+    "e_type": "s",
+    "warm": false,
+    "cool": true,
+    "main": false,
+    "equipment": []
+  }
+},
+{
+  "model": "main_app.exercise",
+  "pk": 111,
+  "fields": {
+    "name": "Chest Doorway Stretch",
+    "help_text": "1) Place your forearms on the sides of a doorway at 90° angles.\n2) Step one foot forward into the doorway.\n3) Lean your body forward until you feel a stretch across your chest.\n4) Keep your head forward and hold.",
+    "image": "exercises/chest_doorway_stretch_MxMPeMy.png",
+    "strain_arms": 4,
+    "strain_legs": 1,
+    "strain_core": 7,
+    "endurance_to_maximum_strength": 0,
+    "intensity_factor": 1,
+    "e_type": "s",
+    "warm": false,
+    "cool": true,
+    "main": false,
+    "equipment": []
+  }
+},
+{
+  "model": "main_app.exercise",
+  "pk": 112,
+  "fields": {
+    "name": "Shoulder Cross-Body Stretch",
+    "help_text": "1) Extend your right arm across your chest.\n2) Use your left hand to pull your right arm closer to your body.\n3) Keep your right shoulder down.\n4) Hold and switch sides.",
+    "image": "exercises/shoulder_cross_body_stretch_sjj8L5y.png",
+    "strain_arms": 7,
+    "strain_legs": 1,
+    "strain_core": 2,
+    "endurance_to_maximum_strength": 0,
+    "intensity_factor": 1,
+    "e_type": "s",
+    "warm": false,
+    "cool": true,
+    "main": false,
+    "equipment": []
+  }
+},
+{
+  "model": "main_app.exercise",
+  "pk": 113,
+  "fields": {
+    "name": "Triceps Overhead Stretch",
+    "help_text": "1) Raise your right arm overhead and bend the elbow behind your back.\n2) Use your left hand to gently push the raised elbow inward.\n3) Keep your chest lifted.\n4) Hold and switch sides.",
+    "image": "exercises/triceps_overhead_stretch_5VrkeoO.png",
+    "strain_arms": 7,
+    "strain_legs": 1,
+    "strain_core": 1,
+    "endurance_to_maximum_strength": 0,
+    "intensity_factor": 1,
+    "e_type": "s",
+    "warm": false,
+    "cool": true,
+    "main": false,
+    "equipment": []
+  }
+},
+{
+  "model": "main_app.exercise",
+  "pk": 114,
+  "fields": {
+    "name": "Cat-Cow Stretch",
+    "help_text": "1) Start on all fours, hands under shoulders and knees under hips.\n2) Arch your back upward while tucking your chin (cat).\n3) Then drop your belly while lifting your chest and tailbone (cow).\n4) Move slowly, breathing deeply.",
+    "image": "exercises/cat_cow_stretch_KHALYDf.png",
+    "strain_arms": 2,
+    "strain_legs": 1,
+    "strain_core": 8,
+    "endurance_to_maximum_strength": 0,
+    "intensity_factor": 1,
+    "e_type": "s",
+    "warm": false,
+    "cool": true,
+    "main": false,
+    "equipment": []
+  }
+},
+{
+  "model": "main_app.exercise",
+  "pk": 115,
+  "fields": {
+    "name": "Child’s Pose",
+    "help_text": "1) Kneel and sit back on your heels.\n2) Stretch your arms forward and lower your chest to the floor.\n3) Relax your head and breathe deeply into your lower back.",
+    "image": "exercises/child_s_pose_F1aoXNe.png",
+    "strain_arms": 3,
+    "strain_legs": 1,
+    "strain_core": 1,
+    "endurance_to_maximum_strength": 0,
+    "intensity_factor": 1,
+    "e_type": "s",
+    "warm": false,
+    "cool": true,
+    "main": false,
+    "equipment": []
+  }
+},
+{
+  "model": "main_app.exercise",
+  "pk": 116,
+  "fields": {
+    "name": "Standing Side Stretch",
+    "help_text": "1) Stand with feet hip-width apart.\n2) Raise both arms overhead and grab your left wrist.\n3) Lean to the right while keeping hips squared.\n4) Hold and switch sides.",
+    "image": "exercises/standing_side_stretch_yKf7ItI.png",
+    "strain_arms": 2,
+    "strain_legs": 8,
+    "strain_core": 1,
+    "endurance_to_maximum_strength": 0,
+    "intensity_factor": 1,
+    "e_type": "s",
+    "warm": false,
+    "cool": true,
+    "main": false,
+    "equipment": []
+  }
+},
+{
+  "model": "main_app.exercise",
+  "pk": 117,
+  "fields": {
+    "name": "Seated Spinal Twist",
+    "help_text": "1) Sit with legs extended.\n2) Cross your right foot over your left knee.\n3) Twist to the right and place your left elbow outside your right knee.\n4) Look behind you, hold, then switch sides.",
+    "image": "exercises/seated_spinal_twist_180cN5L.png",
+    "strain_arms": 1,
+    "strain_legs": 1,
+    "strain_core": 8,
+    "endurance_to_maximum_strength": 0,
+    "intensity_factor": 1,
+    "e_type": "s",
+    "warm": false,
+    "cool": true,
+    "main": false,
+    "equipment": []
+  }
+},
+{
+  "model": "main_app.exercise",
+  "pk": 118,
+  "fields": {
+    "name": "Cobra Stretch",
+    "help_text": "1) Lie on your stomach with hands under shoulders.\n2) Push through your palms to lift your chest upward.\n3) Keep hips on the floor and glutes relaxed.\n4) Hold while breathing deeply.",
+    "image": "exercises/cobra_stretch_sd3LxUK.png",
+    "strain_arms": 1,
+    "strain_legs": 2,
+    "strain_core": 8,
+    "endurance_to_maximum_strength": 0,
+    "intensity_factor": 1,
+    "e_type": "s",
+    "warm": false,
+    "cool": true,
+    "main": false,
+    "equipment": []
+  }
+},
+{
+  "model": "main_app.exercise",
+  "pk": 119,
+  "fields": {
+    "name": "Hip Flexor Lunge Stretch",
+    "help_text": "1) Start in a forward lunge position and drop the back knee.\n2) Tuck the pelvis under, squeezing the glutes.\n3) Shift your weight forward until you feel a stretch in front of the hip.\n4) Hold and switch sides.",
+    "image": "exercises/hip_flexor_lunge_stretch_GMr2D1c.png",
+    "strain_arms": 1,
+    "strain_legs": 1,
+    "strain_core": 8,
+    "endurance_to_maximum_strength": 0,
+    "intensity_factor": 1,
+    "e_type": "s",
+    "warm": false,
+    "cool": true,
+    "main": false,
+    "equipment": []
+  }
+},
+{
+  "model": "main_app.exercise",
+  "pk": 120,
+  "fields": {
+    "name": "Glute / Figure-4 Stretch",
+    "help_text": "1) Lie on your back with knees bent.\n2) Cross your right ankle over your left thigh.\n3) Pull the left leg toward your chest.\n4) Hold and switch sides.",
+    "image": "exercises/glute___figure_4_stretch_CCuWfaJ.png",
+    "strain_arms": 1,
+    "strain_legs": 8,
+    "strain_core": 4,
+    "endurance_to_maximum_strength": 0,
+    "intensity_factor": 1,
+    "e_type": "s",
+    "warm": false,
+    "cool": true,
+    "main": false,
+    "equipment": []
+  }
+},
+{
+  "model": "main_app.exercise",
+  "pk": 121,
+  "fields": {
+    "name": "Butterfly Stretch",
+    "help_text": "1) Sit and bring the soles of your feet together.\n2) Pull your heels toward your body.\n3) Gently press your knees toward the floor.\n4) Keep your back straight.",
+    "image": "exercises/butterfly_stretch_7658DRv.png",
+    "strain_arms": 1,
+    "strain_legs": 8,
+    "strain_core": 1,
+    "endurance_to_maximum_strength": 0,
+    "intensity_factor": 1,
+    "e_type": "s",
+    "warm": false,
+    "cool": true,
+    "main": false,
+    "equipment": []
+  }
+},
+{
+  "model": "main_app.exercise",
+  "pk": 122,
+  "fields": {
+    "name": "Hamstring Forward Fold",
+    "help_text": "1) Stand with feet hip-width apart.\n2) Bend forward from the hips while keeping legs straight.\n3) Reach toward your toes without forcing.\n4) Relax your neck and breathe.",
+    "image": "exercises/hamstring_forward_fold_90QtVUS.png",
+    "strain_arms": 1,
+    "strain_legs": 1,
+    "strain_core": 8,
+    "endurance_to_maximum_strength": 0,
+    "intensity_factor": 1,
+    "e_type": "s",
+    "warm": false,
+    "cool": true,
+    "main": false,
+    "equipment": []
+  }
+},
+{
+  "model": "main_app.exercise",
+  "pk": 123,
+  "fields": {
+    "name": "Single-Leg Hamstring Stretch",
+    "help_text": "1) Sit and extend your right leg forward.\n2) Bend your left leg inward toward your thigh.\n3) Lean your chest toward your right foot while keeping your back straight.\n4) Hold and switch sides.",
+    "image": "exercises/single_leg_hamstring_stretch_pvwbL7w.png",
+    "strain_arms": 1,
+    "strain_legs": 8,
+    "strain_core": 1,
+    "endurance_to_maximum_strength": 0,
+    "intensity_factor": 1,
+    "e_type": "s",
+    "warm": false,
+    "cool": true,
+    "main": false,
+    "equipment": []
+  }
+},
+{
+  "model": "main_app.exercise",
+  "pk": 124,
+  "fields": {
+    "name": "Quadriceps Stretch",
+    "help_text": "1) Stand on one leg and grab your right ankle behind you.\n2) Pull your heel toward your glutes.\n3) Keep knees together and hips squared.\n4) Hold and switch sides.",
+    "image": "exercises/quadriceps_stretch_n1C54Jf.png",
+    "strain_arms": 1,
+    "strain_legs": 7,
+    "strain_core": 1,
+    "endurance_to_maximum_strength": 0,
+    "intensity_factor": 1,
+    "e_type": "s",
+    "warm": false,
+    "cool": true,
+    "main": false,
+    "equipment": []
+  }
+},
+{
+  "model": "main_app.exercise",
+  "pk": 125,
+  "fields": {
+    "name": "IT-Band Stretch",
+    "help_text": "1) Stand and cross your right leg behind your left.\n2) Reach your left arm overhead.\n3) Lean to the left until you feel the stretch along the outside of the right leg.\n4) Hold and switch sides.",
+    "image": "exercises/it_band_stretch_aoHlBLN.png",
+    "strain_arms": 1,
+    "strain_legs": 4,
+    "strain_core": 6,
+    "endurance_to_maximum_strength": 0,
+    "intensity_factor": 1,
+    "e_type": "s",
+    "warm": false,
+    "cool": true,
+    "main": false,
+    "equipment": []
+  }
+},
+{
+  "model": "main_app.exercise",
+  "pk": 126,
+  "fields": {
+    "name": "Calf Stretch (Wall)",
+    "help_text": "1) Place hands on a wall and step the right foot back.\n2) Press the right heel into the ground.\n3) Keep the right leg straight and toes forward.\n4) Hold and switch sides.",
+    "image": "exercises/calf_stretch__wall__Z3kXdNY.png",
+    "strain_arms": 1,
+    "strain_legs": 6,
+    "strain_core": 1,
+    "endurance_to_maximum_strength": 0,
+    "intensity_factor": 1,
+    "e_type": "s",
+    "warm": false,
+    "cool": true,
+    "main": false,
+    "equipment": []
+  }
+},
+{
+  "model": "main_app.exercise",
+  "pk": 127,
+  "fields": {
+    "name": "Ankle Mobility Stretch",
+    "help_text": "1) Kneel with your right foot in front.\n2) Slowly push your right knee forward past your toes.\n3) Keep the heel flat on the ground.\n4) Hold and switch sides.",
+    "image": "exercises/ankle_mobility_stretch_7wvhgN6.png",
+    "strain_arms": 2,
+    "strain_legs": 1,
+    "strain_core": 1,
+    "endurance_to_maximum_strength": 0,
+    "intensity_factor": 1,
+    "e_type": "s",
+    "warm": false,
+    "cool": true,
+    "main": false,
+    "equipment": []
+  }
+},
+{
+  "model": "main_app.exercise",
+  "pk": 128,
+  "fields": {
+    "name": "Wrist & Forearm Stretch",
+    "help_text": "1) Extend your right arm forward with palm up and pull fingers back with your left hand.\n2) Then turn palm down and pull fingers downward.\n3) Keep elbow straight and shoulders relaxed.\n4) Hold and switch sides.",
+    "image": "exercises/wrist___forearm_stretch_WcFmD7k.png",
+    "strain_arms": 1,
+    "strain_legs": 7,
+    "strain_core": 1,
+    "endurance_to_maximum_strength": 0,
+    "intensity_factor": 1,
+    "e_type": "s",
+    "warm": false,
+    "cool": true,
+    "main": false,
     "equipment": []
   }
 }
