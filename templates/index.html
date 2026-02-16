@@ -24,6 +24,33 @@
             <h1>{% trans 'loading...' %}</h1>
         </div>
 
+        <nav class="navbar navbar-expand-lg bg-white">
+            <div class="container-fluid">
+                <a class="navbar-brand navigation-links" href="/main-view">{% trans "ClimbUP!!" %}</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                {% if user.is_authenticated %}
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                        <li class="nav-item">
+                            <a class="nav-link navigation-links" aria-current="page" href="/main-view">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link navigation-links" href="/settings-editor">My Settings</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link navigation-links" href="/stats">Stats</a>
+                        </li>
+                    </ul>
+                    {% endif %}
+                    <sdc-user-nav-btn></sdc-user-nav-btn>
+                </div>
+            </div>
+        </nav>
+
         <!-- TODO: Here is the entrypoint to your Navigation HTML-->
 
     </sdc-navigator>

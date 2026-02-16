@@ -599,10 +599,47 @@ class ExercisePlan(models.Model, SdcModel):
         ExerciseSet.create_new(user_settings, self, MAX_POINTS // 5, 'cool')
 
 
+class WorkoutPattern(models.Model):
+    pattern = models.CharField(max_length=255)
+    repetition = models.CharField(max_length=255, default="1")
+    pause = models.IntegerField(default=100)
+    warm = models.BooleanField(default=True)
+    cool = models.BooleanField(default=True)
+    main = models.BooleanField(default=True)
+
+    class Meta:
+        unique_together = ("pattern", "repetition")
+
+    @property
+    def repetition_list(self):
+        return  [int(x) for x in self.repetition.split(',')]
+
+    @property
+    def pattern_list(self):
+        return  [int(x) for x in self.pattern.split(',')]
+
+    @property
+    def number_of_exercises(self):
+        return len(self.pattern.split(','))
+
+    def get_normalized_pattern(self, points: int) -> list[int]:
+        origen_pattern = self.pattern_list
+        rep = self.repetition_list
+        pattern = []
+        for r_factor in rep:
+            pattern += [x * r_factor for x in origen_pattern]
+        total_factor = sum(pattern)
+
+        return [round(x * points / total_factor) for x in pattern]
+
+
+
+
 class ExerciseSet(models.Model, SdcModel):
     start_time = models.DateTimeField(null=True, blank=True)
     set_type = models.CharField(default='main', choices=WORKOUT_SET_TYPE, max_length=5)
     day = models.ForeignKey(ExercisePlan, on_delete=models.CASCADE)
+    pattern = models.ForeignKey(WorkoutPattern, on_delete=models.CASCADE)
 
     def __str__(self):
         return self.get_set_type_display()
@@ -613,6 +650,12 @@ class ExerciseSet(models.Model, SdcModel):
     @property
     def all_exercises(self):
         return Exercise.objects.filter(used_in__exerciseSet=self).distinct()
+
+    @property
+    def repetition_iterator(self):
+        exercises =  self.exercises.all()
+        x = self.pattern.number_of_exercises
+        return [exercises[i:i+x] for i in range(0, len(exercises), x)]
 
     class SearchForm(AbstractSearchForm):
         """A default search form used in the list view. You can delete it if you dont need it"""
@@ -680,42 +723,20 @@ class ExerciseSet(models.Model, SdcModel):
 
         all_e = Exercise.objects.filter(intensity_factor__gt=min_intensity, intensity_factor__lt=max_intensity, e_type__in=['r', 's'], **{set_type:True})
         exercises = cls.random_pick_exercises(all_e, exercise_day.strain_to_key(), exercise_day.e_type, pattern.number_of_exercises)
-        exercise_set = cls.objects.create(day=exercise_day, set_type=set_type)
+        exercise_set = cls.objects.create(day=exercise_day, set_type=set_type, pattern=pattern)
         for idx, e_points in enumerate(np):
             exercise = exercises[idx % len(exercises)]
             amount = math.ceil(e_points / exercise.points())
-            ExerciseElement.objects.create(exercise=exercise, exerciseSet=exercise_set, mode=exercise.e_type, amount=amount)
+            ExerciseElement.objects.create(exercise=exercise, exerciseSet=exercise_set, mode=exercise.e_type, amount=amount,order=idx)
 
 
 
 class ExerciseElement(models.Model):
     exercise = models.ForeignKey(Exercise, on_delete=models.CASCADE, related_name='used_in')
-    exerciseSet = models.ForeignKey(ExerciseSet, on_delete=models.CASCADE)
+    exerciseSet = models.ForeignKey(ExerciseSet, on_delete=models.CASCADE, related_name='exercises')
     mode = models.CharField(max_length=1, choices=(('s', _('per Second')), ('r', _('Repetitions'))), default='s')
     amount = models.IntegerField(default=1)
-
-
-class WorkoutPattern(models.Model):
-    pattern = models.CharField(max_length=255)
-    repetition = models.CharField(max_length=255, default="1")
-    pause = models.IntegerField(default=100)
-    warm = models.BooleanField(default=True)
-    cool = models.BooleanField(default=True)
-    main = models.BooleanField(default=True)
+    order = models.IntegerField()
 
     class Meta:
-        unique_together = ("pattern", "repetition")
-
-    @property
-    def number_of_exercises(self):
-        return len(self.pattern.split(','))
-
-    def get_normalized_pattern(self, points: int) -> list[int]:
-        origen_pattern = [int(x) for x in self.pattern.split(',')]
-        rep = [int(x) for x in self.repetition.split(',')]
-        pattern = []
-        for r_factor in rep:
-            pattern += [x * r_factor for x in origen_pattern]
-        total_factor = sum(pattern)
-
-        return [round(x * points / total_factor) for x in pattern]
+        ordering = ["order"]

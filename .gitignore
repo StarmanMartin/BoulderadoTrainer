@@ -41,3 +41,7 @@
 /Assets/libs/sdc_tools
 /Assets/libs/sdc_user
 /playground.py
+/main_app/Assets/src/main_app/controller/stats/stats.html
+/main_app/Assets/src/main_app/controller/settings_editor/settings_editor.html
+/main_app/Assets/src/main_app/controller/run_workout/run_workout.html
+/Assets/bin/main_app

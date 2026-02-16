@@ -18,6 +18,7 @@ from django.contrib import admin
 from django.urls import path, re_path, include
 from django.shortcuts import render
 from django.conf import settings
+from django.conf.urls.static import static
 from django.views.i18n import JavaScriptCatalog
 
 urlpatterns = [
@@ -35,4 +36,4 @@ urlpatterns += [
     re_path(r'^jsi18n/$', JavaScriptCatalog.as_view(), name='javascript-catalog'),
     path('', index, name='sdc_index'),
     re_path('~.*', index, name='sdc_index_2'),
-]
+] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

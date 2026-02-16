@@ -8,8 +8,8 @@ authors = [
 readme = "README.md"
 requires-python = "<4.0,>=3.13"
 dependencies = [
-    "simpledomcontrol (>=0.57.15,<0.58.0)",
-    "pillow (>=11.3.0,<12.0.0)",
+    "simpledomcontrol (>=0.58.3,<0.59.0)",
+    "pillow (>=12.1.1,<12.2.0)",
     "pyjwt (>=2.10.1,<3.0.0)",
 ]
 

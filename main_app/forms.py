@@ -1,4 +1,6 @@
 from sdc_user.mails import send_confirm_email
+from sdc_user.widgets import ReadOnlyPassword
+
 from main_app.models import WorkoutGroup
 from main_app.models import ExercisePlan
 from main_app.models import ExerciseDay
@@ -43,7 +45,7 @@ class SdcUserCreationForm(ModelForm):
 
 
 class SdcUserChangeForm(forms.ModelForm):
-    password = ReadOnlyPasswordHashField()
+    password = forms.Field(widget=ReadOnlyPassword())
 
     class Meta:
         model = SdcUser
@@ -66,9 +68,11 @@ class SdcUserChangeForm(forms.ModelForm):
         instance = kwargs.get("instance")
         if instance and not instance.is_confirmed:
             self.fields['password1'] = forms.CharField(label="Password", required=False, widget=forms.PasswordInput)
-            self.fields['password2'] = forms.CharField(label="Confirm Password", required=False, widget=forms.PasswordInput)
+            self.fields['password2'] = forms.CharField(label="Confirm Password", required=False,
+                                                       widget=forms.PasswordInput)
             del self.fields['password']
-
+        else:
+            self.fields['password'].widget.user = instance
 
     def save(self, commit=True):
         if self.instance.email != self.cleaned_data["email"]:
@@ -91,7 +95,6 @@ class GymForm(ModelForm):
         exclude = "__all__"
 
 
-
 # Form Model UserSettings
 
 class UserSettingsForm(ModelForm):
@@ -106,13 +109,13 @@ class UserSettingsForm(ModelForm):
         super(UserSettingsForm, self).clean()
 
     def save(self, commit=True):
-        user = super().save(commit=False)
-        user.calculate_points()
+        userSettings = super().save(commit=False)
+        ExerciseDay.objects.filter(user=userSettings.user).delete()
+        userSettings.calculate_points()
         if commit:
-            user.save()
+            userSettings.save()
             self.save_m2m()
-        return user
-
+        return userSettings
 
 
 # Form Model SportsEquipment
@@ -123,14 +126,12 @@ class SportsEquipmentForm(ModelForm):
         fields = "__all__"
 
 
-
 # Form Model Exercise
 
 class ExerciseForm(ModelForm):
     class Meta:
         model = Exercise
         fields = "__all__"
-
 
 
 # Form Model ExerciseSet
@@ -141,7 +142,6 @@ class ExerciseSetForm(ModelForm):
         fields = "__all__"
 
 
-
 # Form Model ExerciseDay
 
 class ExerciseDayForm(ModelForm):
@@ -150,14 +150,12 @@ class ExerciseDayForm(ModelForm):
         fields = "__all__"
 
 
-
 # Form Model ExercisePlan
 
 class ExercisePlanForm(ModelForm):
     class Meta:
         model = ExercisePlan
         fields = "__all__"
-
 
 
 # Form Model WorkoutGroup

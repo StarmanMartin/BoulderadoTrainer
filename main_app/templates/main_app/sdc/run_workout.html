@@ -1,0 +1,47 @@
+{% load i18n %}
+{% load static %}
+
+<div class="div-count-down-container">
+    <h1 class="text-count-down">3</h1>
+</div>
+
+{% for set in plan.sets %}
+    <div class="workout-container workout-container-{{ forloop.counter0 }}" data-pk="{{ set.pk }}">
+        <div class="workout-start-title">
+            <h1 class="set-title">{{ set.get_set_type_display }}</h1>
+            <p>{{ set. }}</p>
+        </div>
+        {% for ex in set.all_exercises %}
+            <div class="exercise-container exercise-container-{{ ex.pk }}">
+                <img src="{{ ex.image.url }}">
+                <div class="exercise-info">
+                    <h3>{{ ex.name }}</h3>
+                    <p>{{ ex.help_text | linebreaksbr }}</p>
+                </div>
+            </div>
+        {% endfor %}
+        <div class="exercise-container exercise-container-pause">
+            <img src="{% static 'img/pause.png' %}">
+            <div class="exercise-info">
+                <h3>{% trans 'Pause' %}</h3>
+            </div>
+        </div>
+        {% for ex_set in set.repetition_iterator %}
+            <div class="exercise-rep-meta-container exercise-rep-meta-container-{{ forloop.counter0 }}">
+                {% for ex in ex_set %}
+                    <div class="exercise-meta-container exercise-meta-container-{{ forloop.counter0 }}"
+                         data-pk="{{ ex.exercise.pk }}" data-amount="{{ ex.amount }}" data-mode="{{ ex.mode }}">
+                        {% if ex.mode == 'r' %}
+                            <p class="amount"><span class="value">{{ ex.amount }}</span> {% trans 'times' %}</p>
+                            <button sdc_click="nextExercise"
+                                    class="btn btn-info btn-control">{% trans 'Done' %}</button>
+                        {% else %}
+                            <p class="amount"><span class="value">{{ ex.amount }}</span> {% trans 'sec.' %}</p>
+                            <button sdc_click="startTimer" class="btn btn-info btn-control">{% trans 'Start' %}</button>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endfor %}
+    </div>
+{% endfor %}

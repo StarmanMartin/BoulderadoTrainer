@@ -20,13 +20,15 @@
                                 {% endfor %}
                             </p>
                         {% endfor %}
+                    <a class="btn btn-success navigation-links" href="/*/run-workout?workout={{ plan.pk }}" data-bs-dismiss="modal">{% trans 'Run' %}
+                    </a>
                     </div>
                 {% endfor %}
             </div>
         </div>
     </div>
     <div class="modal-footer">
-        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">{% trans 'Close' %}
         </button>
     </div>
 </div>

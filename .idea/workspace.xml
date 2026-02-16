@@ -4,42 +4,28 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="730baa53-9b79-4e80-933c-aec347f7aabb" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/.idea/db-forest-config.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/inspectionProfiles/Project_Default.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/jsLibraryMappings.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/sqldialects.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/main_app/Assets/src/main_app/controller/utils/html_stylings.js" afterDir="false" />
+    <list default="true" id="730baa53-9b79-4e80-933c-aec347f7aabb" name="Changes" comment="Added exercises&#10;Update SDC&#10;Update Calender">
+      <change afterPath="$PROJECT_DIR$/Assets/static/img/pause.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/static/sound/beep.mp3" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/.gitignore" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/BoulderadoTrainer.iml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/BoulderadoTrainer.iml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/codeStyles/codeStyleConfig.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/dataSources.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/dataSources.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/data_source_mapping.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/data_source_mapping.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/vcs.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/dataSources.local.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/dataSources.local.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/.babelrc" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/src/index.organizer.js" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/src/index.organizer.js" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/src/index.style.scss" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/src/index.style.scss" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/Assets/src/main_app/controller/calender_view/calender_view.js" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/Assets/src/main_app/controller/calender_view/calender_view.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/Assets/src/main_app/controller/calender_view/calender_view.scss" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/Assets/src/main_app/controller/calender_view/calender_view.scss" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/Assets/src/main_app/controller/main_view/main_view.scss" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/Assets/src/main_app/controller/main_view/main_view.scss" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/Assets/src/main_app/controller/register/register.js" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/Assets/src/main_app/controller/register/register.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/webpack.config/webpack.default.config.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/webpack.config/webpack.default.config.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/BoulderadoTrainer/urls.py" beforeDir="false" afterPath="$PROJECT_DIR$/BoulderadoTrainer/urls.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/main_app/Assets/src/main_app/main_app.organizer.js" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/Assets/src/main_app/main_app.organizer.js" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/main_app/Assets/src/main_app/main_app.style.scss" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/Assets/src/main_app/main_app.style.scss" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/main_app/Assets/tests/main_app.test.js" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/Assets/tests/main_app.test.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/fixtures/Exercise.json" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/fixtures/Exercise.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/management/commands/pattern_seed.py" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/management/commands/pattern_seed.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/management/commands/utils/strtchings.py" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/management/commands/utils/strtchings.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/main_app/forms.py" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/forms.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/main_app/models.py" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/models.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/options.py" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/options.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/main_app/sdc_urls.py" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/sdc_urls.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/main_app/sdc_views.py" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/sdc_views.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/main_app/templates/main_app/models/ExerciseDay/ExerciseDay_details.html" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/templates/main_app/models/ExerciseDay/ExerciseDay_details.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/templates/main_app/models/UserSettings/UserSettings_details.html" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/templates/main_app/models/UserSettings/UserSettings_details.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/templates/main_app/sdc/calender_view.html" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/templates/main_app/sdc/calender_view.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/templates/main_app/sdc/main_view.html" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/templates/main_app/sdc/main_view.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/tests.py" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/tests.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/templates/base.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/base.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/package.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/poetry.lock" beforeDir="false" afterPath="$PROJECT_DIR$/poetry.lock" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/pyproject.toml" beforeDir="false" afterPath="$PROJECT_DIR$/pyproject.toml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/templates/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/index.html" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -52,6 +38,9 @@
     <option name="myUseModuleSdk" value="true" />
     <option name="myModuleName" value="BoulderadoTrainer" />
   </component>
+  <component name="EmbeddingIndexingInfo">
+    <option name="cachedIndexableFilesCount" value="367" />
+  </component>
   <component name="FileTemplateManagerImpl">
     <option name="RECENT_TEMPLATES">
       <list>
@@ -63,6 +52,10 @@
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
+  <component name="McpProjectServerCommands">
+    <commands />
+    <urls />
+  </component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 1
 }</component>
@@ -73,35 +66,46 @@
   </component>
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
-    "Django Server.BoulderadoTrainer.executor": "Debug",
+    "Django Server.BoulderadoTrainer.executor": "Run",
     "ModuleVcsDetector.initialDetectionPerformed": "true",
     "Python.Export Exercises.executor": "Run",
     "Python.playground.executor": "Debug",
+    "RunOnceActivity.MCP Project settings loaded": "true",
     "RunOnceActivity.OpenDjangoStructureViewOnStart": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
     "RunOnceActivity.git.unshallow": "true",
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
     "SHARE_PROJECT_CONFIGURATION_FILES": "true",
+    "ai.playground.ignore.import.keys.banner.in.settings": "true",
     "disable.download.node.interpreter.editor.notification": "true",
     "git-widget-placeholder": "master",
     "javascript.nodejs.core.library.configured.version": "22.14.0",
     "javascript.nodejs.core.library.typings.version": "22.14.1",
     "javascript.preferred.runtime.type.id": "node",
-    "last_opened_file_path": "/home/martin/Develop/private/BoulderadoTrainer/media/exercises",
+    "last_opened_file_path": "/home/martin/Develop/private/BoulderadoTrainer/Assets/static/img",
     "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.standard": "true",
     "node.js.detected.package.tslint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.standard": "",
     "node.js.selected.package.tslint": "(autodetect)",
     "nodejs_interpreter_path": "/home/martin/.asdf/installs/nodejs/22.14.0/bin/node",
     "nodejs_package_manager_path": "yarn",
     "npm.develop.executor": "Run",
-    "settings.editor.selected.configurable": "Errors",
+    "settings.editor.selected.configurable": "Settings.JavaScript.Linters.JSHint",
     "ts.external.directory.path": "/home/martin/.local/share/JetBrains/Toolbox/apps/pycharm-professional/plugins/javascript-plugin/jsLanguageServicesImpl/external",
     "vue.rearranger.settings.migration": "true"
   }
 }]]></component>
-  <component name="RunManager" selected="Python.playground">
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/Assets/static/img" />
+      <recent name="$PROJECT_DIR$/Assets/static" />
+      <recent name="$PROJECT_DIR$/media/exercises" />
+    </key>
+  </component>
+  <component name="RunManager" selected="npm.develop">
     <configuration name="Export Exercises" type="PythonConfigurationType" factoryName="Python">
       <module name="BoulderadoTrainer" />
       <option name="ENV_FILES" value="" />
@@ -196,16 +200,16 @@
     </list>
     <recent_temporary>
       <list>
-        <item itemvalue="Python.playground" />
         <item itemvalue="npm.develop" />
+        <item itemvalue="Python.playground" />
       </list>
     </recent_temporary>
   </component>
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
-        <option value="bundled-js-predefined-d6986cc7102b-c7e53b3be11b-JavaScript-PY-253.28294.336" />
-        <option value="bundled-python-sdk-0978a7220b69-9867c7d4c0a4-com.jetbrains.pycharm.pro.sharedIndexes.bundled-PY-253.28294.336" />
+        <option value="bundled-js-predefined-d6986cc7102b-9b0f141eb926-JavaScript-PY-253.29346.142" />
+        <option value="bundled-python-sdk-f2b7a9f6281b-6e1f45a539f7-com.jetbrains.pycharm.pro.sharedIndexes.bundled-PY-253.29346.142" />
       </set>
     </attachedChunks>
   </component>
@@ -219,12 +223,35 @@
       <workItem from="1765641030263" duration="3277000" />
       <workItem from="1765795047839" duration="7760000" />
       <workItem from="1765949201693" duration="25214000" />
-      <workItem from="1766380313129" duration="1117000" />
+      <workItem from="1766380313129" duration="8878000" />
+      <workItem from="1766442200578" duration="37614000" />
+      <workItem from="1771235908001" duration="315000" />
     </task>
+    <task id="LOCAL-00001" summary="Added exercises&#10;Update SDC&#10;Update Calender">
+      <option name="closed" value="true" />
+      <created>1766381484392</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1766381484392</updated>
+    </task>
+    <task id="LOCAL-00002" summary="Added exercises&#10;Update SDC&#10;Update Calender">
+      <option name="closed" value="true" />
+      <created>1766381488553</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1766381488553</updated>
+    </task>
+    <option name="localTasksCounter" value="3" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="Added exercises&#10;Update SDC&#10;Update Calender" />
+    <option name="LAST_COMMIT_MESSAGE" value="Added exercises&#10;Update SDC&#10;Update Calender" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
@@ -236,6 +263,11 @@
         <line-breakpoint enabled="true" type="javascript">
           <url>file://$PROJECT_DIR$/Assets/src/main_app/controller/calender_view/calender_view.js</url>
           <option name="timeStamp" value="2" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
+          <url>file://$PROJECT_DIR$/../SimpleDomControl/sdc_core/consumers.py</url>
+          <line>333</line>
+          <option name="timeStamp" value="6" />
         </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>

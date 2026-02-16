@@ -1,0 +1,117 @@
+[run-workout] {
+  .text-count-down, .set-title {
+    text-align: center;
+    line-height: 100vh;
+    color: white;
+    font-size: 50vh;
+  }
+
+  .set-title {
+    font-size: 14vw;
+  }
+
+  .div-count-down-container {
+    display: none;
+    position: fixed;
+    background-color: #00b3ee;
+    z-index: 1000;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    width: auto;
+    height: auto;
+  }
+
+  .exercise-meta-container {
+    display: none;
+    position: absolute;
+    bottom: 30px;
+    right: 0;
+    width: 100%;
+    place-items: center;
+
+    .amount {
+      background: #ffffffaa;
+      padding: 10px;
+      border-radius: 5px;
+      font-size: 2em;
+    }
+
+    .btn-control {
+      font-size: 2em;
+
+    }
+  }
+
+  .exercise-meta-container.active {
+    display: grid;
+  }
+
+  .div-count-down-container.active {
+    display: block;
+  }
+
+  .workout-container {
+    display: none;
+    position: fixed;
+    background-color: #00b3ee;
+    z-index: 1000;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    width: auto;
+    height: auto;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .exercise-info {
+      position: absolute;
+      display: grid;
+      place-items: center;
+      top: 24px;
+      width: 100vw;
+      left: 0;
+
+      h3 {
+        text-align: center;
+        background: #ffffffaa;
+        padding: 10px;
+        border-radius: 5px;
+        font-size: 2em;
+      }
+
+      p {
+        background: #ffffffaa;
+        width: auto;
+        background: rgba(255, 255, 255, 0.6666666667);
+        padding: 10px;
+        margin: -1px 10px;
+      }
+    }
+  }
+
+  .workout-container.active {
+    display: block;
+  }
+
+  .exercise-container {
+    display: none;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    width: auto;
+    height: auto;
+  }
+
+  .exercise-container.active {
+    display: block;
+  }
+}

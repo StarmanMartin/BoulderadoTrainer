@@ -176,3 +176,54 @@ describe('ExerciseDayOverview', () => {
     });
 
 });
+
+describe('Stats', () => {
+    let controller;
+
+    beforeEach(async () => {
+        // Create new controller instance based on the standard process.
+        controller = await test_utils.get_controller('stats',
+                                                  {},
+                                                  '<div><h1>Controller Loaded</h1></div>');
+    });
+
+    test('Load Content', async () => {
+        const $div = $('body').find('stats');
+        expect($div.length).toBeGreaterThan(0);
+    });
+
+});
+
+describe('SettingsEditor', () => {
+    let controller;
+
+    beforeEach(async () => {
+        // Create new controller instance based on the standard process.
+        controller = await test_utils.get_controller('settings-editor',
+                                                  {},
+                                                  '<div><h1>Controller Loaded</h1></div>');
+    });
+
+    test('Load Content', async () => {
+        const $div = $('body').find('settings-editor');
+        expect($div.length).toBeGreaterThan(0);
+    });
+
+});
+
+describe('RunWorkout', () => {
+    let controller;
+
+    beforeEach(async () => {
+        // Create new controller instance based on the standard process.
+        controller = await test_utils.get_controller('run-workout',
+                                                  {},
+                                                  '<div><h1>Controller Loaded</h1></div>');
+    });
+
+    test('Load Content', async () => {
+        const $div = $('body').find('run-workout');
+        expect($div.length).toBeGreaterThan(0);
+    });
+
+});

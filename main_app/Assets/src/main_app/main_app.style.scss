@@ -6,4 +6,7 @@
 @use "controller/calender_view/calender_view";
 @use "controller/calender_entry/calender_entry";
 @use "controller/exercise_day_overview/exercise_day_overview";
+@use "controller/stats/stats";
+@use "controller/settings_editor/settings_editor";
+@use "controller/run_workout/run_workout";
 @use "controller/welcome_view/welcome_view";

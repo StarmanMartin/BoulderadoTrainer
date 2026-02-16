@@ -1,3 +1,6 @@
+import {} from "./controller/run_workout/run_workout.js";
+import {} from "./controller/settings_editor/settings_editor.js";
+import {} from "./controller/stats/stats.js";
 import {} from "./controller/exercise_day_overview/exercise_day_overview.js";
 import {} from "./controller/calender_entry/calender_entry.js";
 import {} from "./controller/calender_view/calender_view.js";
