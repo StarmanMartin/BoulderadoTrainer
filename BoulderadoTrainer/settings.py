@@ -69,7 +69,14 @@ else:
         'default': {
             'BACKEND': 'channels_redis.core.RedisChannelLayer',
             'CONFIG': {
-                "hosts": [('redis', 6379)],
+                # NB: must be a dict (not a (host, port) tuple) so we can pass
+                # socket_timeout. redis-py >= 8 defaults socket_timeout to 5s,
+                # which exactly races channels-redis' hardcoded brpop_timeout=5,
+                # raising "Timeout reading from redis" on every idle WebSocket
+                # receive. Keep socket_timeout > brpop_timeout (5s) to avoid it.
+                "hosts": [{"host": "redis", "port": 6379, "socket_timeout": 20}],
+                "capacity": 1500,
+                "expiry": 10,
             },
         },
     }
@@ -85,7 +92,25 @@ MODEL_FORM_TEMPLATE = "elements/form.html"
 LOGIN_CONTROLLER = 'sdc-login'
 LOGIN_SUCCESS = '/'
 
-JWT = {'secret': SECRET_KEY, 'algorithm': 'HS256'}
+JWT = {'secret': SECRET_KEY, 'algorithm': 'HS256' , 'exp_delta_seconds': 3600}
+
+
+"""
+def sdc_user_get_queryset(user, action, obj):
+    return True
+"""
+SDC_USER_GET_QUERYSET = "sdc_user.models.sdc_user_get_queryset"
+
+""""
+def sdc_user_get_queryset(sdc_user_cls, user, action, ob
+    if user.is_superuser:
+        return sdc_user_cls.objects.all()
+    else:
+        return sdc_user_cls.objects.filter(pk=user.pk)
+"""
+SDC_USER_IS_AUTHORISED = "sdc_user.models.sdc_user_is_authorised"
+SDC_USER_FIELDS = "__all__"
+SDC_USER_FIELDS_EXCLUDE = None
 
 EMAIL_BACKEND='django.core.mail.backends.smtp.EmailBackend'
 EMAIL_HOST ='smtp.1und1.de'

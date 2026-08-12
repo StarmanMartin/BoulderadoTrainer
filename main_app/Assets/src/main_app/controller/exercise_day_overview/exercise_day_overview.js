@@ -41,7 +41,7 @@ class ExerciseDayOverviewController extends AbstractSDC {
 
     onInit(pk) {
       this.pk = pk;
-      this.model = this.newModel('ExerciseDay',  {pk});
+      this.model = this.querySet('ExerciseDay',  {pk});
 
     }
 

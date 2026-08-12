@@ -9,7 +9,7 @@ class RegisterController extends AbstractSDC {
     this.contentUrl = "/sdc_view/main_app/register"; //<register></register>
     this._state = 0;
     this._maxState = 0;
-    this._model = this.newModel('SdcUser');
+    this._model = this.querySet('SdcUser');
     this._modelSettings = null;
     this._done = [false, false, false];
 

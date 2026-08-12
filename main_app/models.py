@@ -124,7 +124,7 @@ class SdcUser(AbstractBaseUser, PermissionsMixin, SdcModel):
         DEFAULT_CHOICES = CHOICES[0][0]
         SEARCH_FIELDS = ("id",)
 
-    class _SdcMeta(AbstractSdcUser.SdcMeta):
+    class SdcMeta(AbstractSdcUser.SdcMeta):
         """Meta data information needed to manage all SDC operations."""
         edit_form = "main_app.forms.SdcUserChangeForm"
         create_form = "main_app.forms.SdcUserCreationForm"

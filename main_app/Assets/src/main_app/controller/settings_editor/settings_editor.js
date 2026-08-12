@@ -39,14 +39,12 @@ class SettingsEditorController extends AbstractSDC {
     //-------------------------------------------------//
 
     onInit() {
+        const userId = sdcUser.user.pk;
+        this.pk = -99;
+        this.model = this.querySet('UserSettings', {user__id: userId});
     }
 
     onLoad($html) {
-        const user_id = sdcUser.user.values.pk;
-        this.model = this.newModel('UserSettings', {user_id});
-        this.type = 'edit';
-        this.form_generator = () => this.model.editForm(-1, this._onFormLoaded.bind(this));
-        this.isAutoChange = true;
         return super.onLoad($html);
     }
 
