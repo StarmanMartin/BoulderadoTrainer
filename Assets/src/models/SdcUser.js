@@ -1,0 +1,510 @@
+import {SdcModel, SdcQuerySet} from 'sdc_client';
+
+export default class SdcUser extends SdcModel {
+
+
+  static fields = {
+      "logentry_set": {
+        "type": "ForeignKey",
+        "required": false,
+        "max_length": null,
+        "is_relation": true,
+        "many_to_many": false,
+        "one_to_many": true,
+        "many_to_one": false,
+        "one_to_one": false,
+        "related_model": "LogEntry",
+        "remote_field": "user"
+      },
+      "settings": {
+        "type": "OneToOneField",
+        "required": false,
+        "max_length": null,
+        "is_relation": true,
+        "many_to_many": false,
+        "one_to_many": false,
+        "many_to_one": false,
+        "one_to_one": true,
+        "related_model": "UserSettings",
+        "remote_field": "user"
+      },
+      "exerciseday_set": {
+        "type": "ForeignKey",
+        "required": false,
+        "max_length": null,
+        "is_relation": true,
+        "many_to_many": false,
+        "one_to_many": true,
+        "many_to_one": false,
+        "one_to_one": false,
+        "related_model": "ExerciseDay",
+        "remote_field": "user"
+      },
+      "id": {
+        "type": "BigAutoField",
+        "required": false,
+        "max_length": null,
+        "is_relation": false,
+        "many_to_many": null,
+        "one_to_many": null,
+        "many_to_one": null,
+        "one_to_one": null,
+        "related_model": null,
+        "remote_field": null
+      },
+      "password": {
+        "type": "CharField",
+        "required": true,
+        "max_length": 128,
+        "is_relation": false,
+        "many_to_many": null,
+        "one_to_many": null,
+        "many_to_one": null,
+        "one_to_one": null,
+        "related_model": null,
+        "remote_field": null
+      },
+      "last_login": {
+        "type": "DateTimeField",
+        "required": false,
+        "max_length": null,
+        "is_relation": false,
+        "many_to_many": null,
+        "one_to_many": null,
+        "many_to_one": null,
+        "one_to_one": null,
+        "related_model": null,
+        "remote_field": null
+      },
+      "is_superuser": {
+        "type": "BooleanField",
+        "required": true,
+        "max_length": null,
+        "is_relation": false,
+        "many_to_many": null,
+        "one_to_many": null,
+        "many_to_one": null,
+        "one_to_one": null,
+        "related_model": null,
+        "remote_field": null
+      },
+      "email": {
+        "type": "CharField",
+        "required": true,
+        "max_length": 254,
+        "is_relation": false,
+        "many_to_many": null,
+        "one_to_many": null,
+        "many_to_one": null,
+        "one_to_one": null,
+        "related_model": null,
+        "remote_field": null
+      },
+      "account_number": {
+        "type": "CharField",
+        "required": true,
+        "max_length": 20,
+        "is_relation": false,
+        "many_to_many": null,
+        "one_to_many": null,
+        "many_to_one": null,
+        "one_to_one": null,
+        "related_model": null,
+        "remote_field": null
+      },
+      "is_active": {
+        "type": "BooleanField",
+        "required": true,
+        "max_length": null,
+        "is_relation": false,
+        "many_to_many": null,
+        "one_to_many": null,
+        "many_to_one": null,
+        "one_to_one": null,
+        "related_model": null,
+        "remote_field": null
+      },
+      "is_staff": {
+        "type": "BooleanField",
+        "required": true,
+        "max_length": null,
+        "is_relation": false,
+        "many_to_many": null,
+        "one_to_many": null,
+        "many_to_one": null,
+        "one_to_one": null,
+        "related_model": null,
+        "remote_field": null
+      },
+      "is_confirmed": {
+        "type": "BooleanField",
+        "required": true,
+        "max_length": null,
+        "is_relation": false,
+        "many_to_many": null,
+        "one_to_many": null,
+        "many_to_one": null,
+        "one_to_one": null,
+        "related_model": null,
+        "remote_field": null
+      },
+      "is_email_confirmed": {
+        "type": "BooleanField",
+        "required": true,
+        "max_length": null,
+        "is_relation": false,
+        "many_to_many": null,
+        "one_to_many": null,
+        "many_to_one": null,
+        "one_to_one": null,
+        "related_model": null,
+        "remote_field": null
+      },
+      "main_gym": {
+        "type": "ForeignKey",
+        "required": false,
+        "max_length": null,
+        "is_relation": true,
+        "many_to_many": false,
+        "one_to_many": false,
+        "many_to_one": true,
+        "one_to_one": false,
+        "related_model": "Gym",
+        "remote_field": "sdcuser"
+      },
+      "groups": {
+        "type": "ManyToManyField",
+        "required": false,
+        "max_length": null,
+        "is_relation": true,
+        "many_to_many": true,
+        "one_to_many": false,
+        "many_to_one": false,
+        "one_to_one": false,
+        "related_model": "Group",
+        "remote_field": "user"
+      },
+      "user_permissions": {
+        "type": "ManyToManyField",
+        "required": false,
+        "max_length": null,
+        "is_relation": true,
+        "many_to_many": true,
+        "one_to_many": false,
+        "many_to_one": false,
+        "one_to_one": false,
+        "related_model": "Permission",
+        "remote_field": "user"
+      }
+    }
+
+  constructor(data = {}) {
+    super("SdcUser");
+    this._toManyFields = [];
+    this._logentry_set = new SdcQuerySet('LogEntry');
+    this._toManyFields.push([this._logentry_set, 'user']);
+    this._settings = new SdcQuerySet('UserSettings');
+    this._exerciseday_set = new SdcQuerySet('ExerciseDay');
+    this._toManyFields.push([this._exerciseday_set, 'user']);
+    this._id = null;
+    this._password = null;
+    this._last_login = null;
+    this._is_superuser = null;
+    this._email = null;
+    this._account_number = null;
+    this._is_active = null;
+    this._is_staff = null;
+    this._is_confirmed = null;
+    this._is_email_confirmed = null;
+    this._main_gym = new SdcQuerySet('Gym');
+    this._groups = new SdcQuerySet('Group');
+    this._toManyFields.push([this._groups, 'user']);
+    this._user_permissions = new SdcQuerySet('Permission');
+    this._toManyFields.push([this._user_permissions, 'user']);
+    this.setValues(data);
+  }
+
+  setValues(data = {}) {
+    data.id ??= data.pk ?? null;
+    try {
+    this.logentry_set.setFilter({ user:  data.id });
+    this.logentry_set = data.logentry_set || [];
+    } catch {} 
+    try {
+      if (data.settings) { this.settings = data.settings; }
+    } catch {} 
+    try {
+    this.exerciseday_set.setFilter({ user:  data.id });
+    this.exerciseday_set = data.exerciseday_set || [];
+    } catch {} 
+    try {
+      this.id = data.id ?? null;
+    } catch {} 
+    try {
+      this.password = data.password ?? null;
+    } catch {} 
+    try {
+      this.last_login = data.last_login ?? null;
+    } catch {} 
+    try {
+      this.is_superuser = data.is_superuser ?? null;
+    } catch {} 
+    try {
+      this.email = data.email ?? null;
+    } catch {} 
+    try {
+      this.account_number = data.account_number ?? null;
+    } catch {} 
+    try {
+      this.is_active = data.is_active ?? null;
+    } catch {} 
+    try {
+      this.is_staff = data.is_staff ?? null;
+    } catch {} 
+    try {
+      this.is_confirmed = data.is_confirmed ?? null;
+    } catch {} 
+    try {
+      this.is_email_confirmed = data.is_email_confirmed ?? null;
+    } catch {} 
+    try {
+      if (data.main_gym) { this.main_gym = data.main_gym; }
+    } catch {} 
+    try {
+    this.groups.setFilter({ user:  data.id });
+    this.groups = data.groups || [];
+    } catch {} 
+    try {
+    this.user_permissions.setFilter({ user:  data.id });
+    this.user_permissions = data.user_permissions || [];
+    } catch {} 
+  }
+
+  set logentry_set(value){
+    this.setlogentry_set(value);
+    this._updateForm('logentry_set');
+  }
+
+  set settings(value){
+    this.setsettings(value);
+    this._updateForm('settings');
+  }
+
+  set exerciseday_set(value){
+    this.setexerciseday_set(value);
+    this._updateForm('exerciseday_set');
+  }
+
+  set id(value){
+    this.setid(value);
+    this._updateForm('id');
+  }
+
+  set password(value){
+    this.setpassword(value);
+    this._updateForm('password');
+  }
+
+  set last_login(value){
+    this.setlast_login(value);
+    this._updateForm('last_login');
+  }
+
+  set is_superuser(value){
+    this.setis_superuser(value);
+    this._updateForm('is_superuser');
+  }
+
+  set email(value){
+    this.setemail(value);
+    this._updateForm('email');
+  }
+
+  set account_number(value){
+    this.setaccount_number(value);
+    this._updateForm('account_number');
+  }
+
+  set is_active(value){
+    this.setis_active(value);
+    this._updateForm('is_active');
+  }
+
+  set is_staff(value){
+    this.setis_staff(value);
+    this._updateForm('is_staff');
+  }
+
+  set is_confirmed(value){
+    this.setis_confirmed(value);
+    this._updateForm('is_confirmed');
+  }
+
+  set is_email_confirmed(value){
+    this.setis_email_confirmed(value);
+    this._updateForm('is_email_confirmed');
+  }
+
+  set main_gym(value){
+    this.setmain_gym(value);
+    this._updateForm('main_gym');
+  }
+
+  set groups(value){
+    this.setgroups(value);
+    this._updateForm('groups');
+  }
+
+  set user_permissions(value){
+    this.setuser_permissions(value);
+    this._updateForm('user_permissions');
+  }
+
+
+  setlogentry_set(value){
+    this.validate(value, SdcUser.fields.logentry_set);
+    this._logentry_set.setIds(this.parseValue(value, SdcUser.fields.logentry_set));
+  }
+
+  setsettings(value){
+    this.validate(value, SdcUser.fields.settings);
+    this._settings.setIds(this.parseValue(value, SdcUser.fields.settings));
+  }
+
+  setexerciseday_set(value){
+    this.validate(value, SdcUser.fields.exerciseday_set);
+    this._exerciseday_set.setIds(this.parseValue(value, SdcUser.fields.exerciseday_set));
+  }
+
+  setid(value){
+    this.validate(value, SdcUser.fields.id);
+    this._toManyFields.forEach(([x, fn]) => x.setFilter({[fn]: value}));
+    this._id = this.parseValue(value, SdcUser.fields.id);
+  }
+
+  setpassword(value){
+    this.validate(value, SdcUser.fields.password);
+    this._password = this.parseValue(value, SdcUser.fields.password);
+  }
+
+  setlast_login(value){
+    this.validate(value, SdcUser.fields.last_login);
+    this._last_login = this.parseValue(value, SdcUser.fields.last_login);
+  }
+
+  setis_superuser(value){
+    this.validate(value, SdcUser.fields.is_superuser);
+    this._is_superuser = this.parseValue(value, SdcUser.fields.is_superuser);
+  }
+
+  setemail(value){
+    this.validate(value, SdcUser.fields.email);
+    this._email = this.parseValue(value, SdcUser.fields.email);
+  }
+
+  setaccount_number(value){
+    this.validate(value, SdcUser.fields.account_number);
+    this._account_number = this.parseValue(value, SdcUser.fields.account_number);
+  }
+
+  setis_active(value){
+    this.validate(value, SdcUser.fields.is_active);
+    this._is_active = this.parseValue(value, SdcUser.fields.is_active);
+  }
+
+  setis_staff(value){
+    this.validate(value, SdcUser.fields.is_staff);
+    this._is_staff = this.parseValue(value, SdcUser.fields.is_staff);
+  }
+
+  setis_confirmed(value){
+    this.validate(value, SdcUser.fields.is_confirmed);
+    this._is_confirmed = this.parseValue(value, SdcUser.fields.is_confirmed);
+  }
+
+  setis_email_confirmed(value){
+    this.validate(value, SdcUser.fields.is_email_confirmed);
+    this._is_email_confirmed = this.parseValue(value, SdcUser.fields.is_email_confirmed);
+  }
+
+  setmain_gym(value){
+    this.validate(value, SdcUser.fields.main_gym);
+    this._main_gym.setIds(this.parseValue(value, SdcUser.fields.main_gym));
+  }
+
+  setgroups(value){
+    this.validate(value, SdcUser.fields.groups);
+    this._groups.setIds(this.parseValue(value, SdcUser.fields.groups));
+  }
+
+  setuser_permissions(value){
+    this.validate(value, SdcUser.fields.user_permissions);
+    this._user_permissions.setIds(this.parseValue(value, SdcUser.fields.user_permissions));
+  }
+
+
+  get logentry_set(){
+    return this._logentry_set;
+  }
+
+  get settings(){
+    return this._settings.length > 0 ? this._settings[0] : this._settings.new();
+  }
+
+  get exerciseday_set(){
+    return this._exerciseday_set;
+  }
+
+  get id(){
+    return this._id;
+  }
+
+  get password(){
+    return this._password;
+  }
+
+  get last_login(){
+    return this._last_login;
+  }
+
+  get is_superuser(){
+    return this._is_superuser;
+  }
+
+  get email(){
+    return this._email;
+  }
+
+  get account_number(){
+    return this._account_number;
+  }
+
+  get is_active(){
+    return this._is_active;
+  }
+
+  get is_staff(){
+    return this._is_staff;
+  }
+
+  get is_confirmed(){
+    return this._is_confirmed;
+  }
+
+  get is_email_confirmed(){
+    return this._is_email_confirmed;
+  }
+
+  get main_gym(){
+    return this._main_gym.length > 0 ? this._main_gym[0] : this._main_gym.new();
+  }
+
+  get groups(){
+    return this._groups;
+  }
+
+  get user_permissions(){
+    return this._user_permissions;
+  }
+
+}

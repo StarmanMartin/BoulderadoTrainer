@@ -1,0 +1,204 @@
+import {SdcModel, SdcQuerySet} from 'sdc_client';
+
+export default class ExercisePlan extends SdcModel {
+
+
+  static fields = {
+      "exerciseset_set": {
+        "type": "ForeignKey",
+        "required": false,
+        "max_length": null,
+        "is_relation": true,
+        "many_to_many": false,
+        "one_to_many": true,
+        "many_to_one": false,
+        "one_to_one": false,
+        "related_model": "ExerciseSet",
+        "remote_field": "day"
+      },
+      "id": {
+        "type": "BigAutoField",
+        "required": false,
+        "max_length": null,
+        "is_relation": false,
+        "many_to_many": null,
+        "one_to_many": null,
+        "many_to_one": null,
+        "one_to_one": null,
+        "related_model": null,
+        "remote_field": null
+      },
+      "e_type": {
+        "type": "CharField",
+        "required": true,
+        "max_length": 2,
+        "is_relation": false,
+        "many_to_many": null,
+        "one_to_many": null,
+        "many_to_one": null,
+        "one_to_one": null,
+        "related_model": null,
+        "remote_field": null
+      },
+      "strain": {
+        "type": "CharField",
+        "required": true,
+        "max_length": 2,
+        "is_relation": false,
+        "many_to_many": null,
+        "one_to_many": null,
+        "many_to_one": null,
+        "one_to_one": null,
+        "related_model": null,
+        "remote_field": null
+      },
+      "workout_pattern": {
+        "type": "CharField",
+        "required": true,
+        "max_length": 255,
+        "is_relation": false,
+        "many_to_many": null,
+        "one_to_many": null,
+        "many_to_one": null,
+        "one_to_one": null,
+        "related_model": null,
+        "remote_field": null
+      },
+      "plan": {
+        "type": "ForeignKey",
+        "required": true,
+        "max_length": null,
+        "is_relation": true,
+        "many_to_many": false,
+        "one_to_many": false,
+        "many_to_one": true,
+        "one_to_one": false,
+        "related_model": "ExerciseDay",
+        "remote_field": "day_plan"
+      }
+    }
+
+  constructor(data = {}) {
+    super("ExercisePlan");
+    this._toManyFields = [];
+    this._exerciseset_set = new SdcQuerySet('ExerciseSet');
+    this._toManyFields.push([this._exerciseset_set, 'day']);
+    this._id = null;
+    this._e_type = null;
+    this._strain = null;
+    this._workout_pattern = null;
+    this._plan = new SdcQuerySet('ExerciseDay');
+    this.setValues(data);
+  }
+
+  setValues(data = {}) {
+    data.id ??= data.pk ?? null;
+    try {
+    this.exerciseset_set.setFilter({ day:  data.id });
+    this.exerciseset_set = data.exerciseset_set || [];
+    } catch {} 
+    try {
+      this.id = data.id ?? null;
+    } catch {} 
+    try {
+      this.e_type = data.e_type ?? null;
+    } catch {} 
+    try {
+      this.strain = data.strain ?? null;
+    } catch {} 
+    try {
+      this.workout_pattern = data.workout_pattern ?? null;
+    } catch {} 
+    try {
+      if (data.plan) { this.plan = data.plan; }
+    } catch {} 
+  }
+
+  set exerciseset_set(value){
+    this.setexerciseset_set(value);
+    this._updateForm('exerciseset_set');
+  }
+
+  set id(value){
+    this.setid(value);
+    this._updateForm('id');
+  }
+
+  set e_type(value){
+    this.sete_type(value);
+    this._updateForm('e_type');
+  }
+
+  set strain(value){
+    this.setstrain(value);
+    this._updateForm('strain');
+  }
+
+  set workout_pattern(value){
+    this.setworkout_pattern(value);
+    this._updateForm('workout_pattern');
+  }
+
+  set plan(value){
+    this.setplan(value);
+    this._updateForm('plan');
+  }
+
+
+  setexerciseset_set(value){
+    this.validate(value, ExercisePlan.fields.exerciseset_set);
+    this._exerciseset_set.setIds(this.parseValue(value, ExercisePlan.fields.exerciseset_set));
+  }
+
+  setid(value){
+    this.validate(value, ExercisePlan.fields.id);
+    this._toManyFields.forEach(([x, fn]) => x.setFilter({[fn]: value}));
+    this._id = this.parseValue(value, ExercisePlan.fields.id);
+  }
+
+  sete_type(value){
+    this.validate(value, ExercisePlan.fields.e_type);
+    this._e_type = this.parseValue(value, ExercisePlan.fields.e_type);
+  }
+
+  setstrain(value){
+    this.validate(value, ExercisePlan.fields.strain);
+    this._strain = this.parseValue(value, ExercisePlan.fields.strain);
+  }
+
+  setworkout_pattern(value){
+    this.validate(value, ExercisePlan.fields.workout_pattern);
+    this._workout_pattern = this.parseValue(value, ExercisePlan.fields.workout_pattern);
+  }
+
+  setplan(value){
+    this.validate(value, ExercisePlan.fields.plan);
+    this._plan.setIds(this.parseValue(value, ExercisePlan.fields.plan));
+  }
+
+
+  get exerciseset_set(){
+    return this._exerciseset_set;
+  }
+
+  get id(){
+    return this._id;
+  }
+
+  get e_type(){
+    return this._e_type;
+  }
+
+  get strain(){
+    return this._strain;
+  }
+
+  get workout_pattern(){
+    return this._workout_pattern;
+  }
+
+  get plan(){
+    return this._plan.length > 0 ? this._plan[0] : this._plan.new();
+  }
+
+}

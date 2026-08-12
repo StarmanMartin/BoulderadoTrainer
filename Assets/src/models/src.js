@@ -1,0 +1,20 @@
+import ExerciseSet from './ExerciseSet.js';
+import ExercisePlan from './ExercisePlan.js';
+import Exercise from './Exercise.js';
+import ExerciseDay from './ExerciseDay.js';
+import UserSettings from './UserSettings.js';
+import WorkoutGroup from './WorkoutGroup.js';
+import SportsEquipment from './SportsEquipment.js';
+import SdcUser from './SdcUser.js';
+import Gym from './Gym.js';
+import { registerModel } from 'sdc_client';
+
+registerModel("Gym", Gym);
+registerModel("SdcUser", SdcUser);
+registerModel("SportsEquipment", SportsEquipment);
+registerModel("WorkoutGroup", WorkoutGroup);
+registerModel("UserSettings", UserSettings);
+registerModel("ExerciseDay", ExerciseDay);
+registerModel("Exercise", Exercise);
+registerModel("ExercisePlan", ExercisePlan);
+registerModel("ExerciseSet", ExerciseSet);
