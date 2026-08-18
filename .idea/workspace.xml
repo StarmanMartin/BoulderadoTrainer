@@ -4,23 +4,28 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="730baa53-9b79-4e80-933c-aec347f7aabb" name="Changes" comment="before update">
-      <change beforePath="$PROJECT_DIR$/.idea/dataSources.local.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/dataSources.local.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/dataSources/data_sources_history.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/dataSources/data_sources_history.xml" afterDir="false" />
+    <list default="true" id="730baa53-9b79-4e80-933c-aec347f7aabb" name="Changes" comment="update SDC">
+      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/gulpfile.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/gulpfile.jsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/src/index.organizer.js" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/src/index.organizer.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/src/models/Exercise.js" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/src/models/Exercise.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/src/models/ExerciseDay.js" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/src/models/ExerciseDay.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/src/models/ExercisePlan.js" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/src/models/ExercisePlan.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/src/models/ExerciseSet.js" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/src/models/ExerciseSet.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/src/models/Gym.js" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/src/models/Gym.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/src/models/SdcUser.js" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/src/models/SdcUser.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/src/models/SportsEquipment.js" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/src/models/SportsEquipment.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/src/models/UserSettings.js" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/src/models/UserSettings.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/src/models/WorkoutGroup.js" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/src/models/WorkoutGroup.js" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/tests/config/test-setup.js" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/tests/config/test-setup.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/webpack.config/webpack.bundle.config.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/webpack.config/webpack.bundle.config.jsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/BoulderadoTrainer/settings.py" beforeDir="false" afterPath="$PROJECT_DIR$/BoulderadoTrainer/settings.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/Assets/src/main_app/controller/calender_view/calender_view.js" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/Assets/src/main_app/controller/calender_view/calender_view.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/Assets/src/main_app/controller/exercise_day_overview/exercise_day_overview.js" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/Assets/src/main_app/controller/exercise_day_overview/exercise_day_overview.js" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/main_app/Assets/src/main_app/controller/register/register.js" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/Assets/src/main_app/controller/register/register.js" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/main_app/Assets/src/main_app/controller/register_a/register_a.js" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/Assets/src/main_app/controller/register_a/register_a.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/Assets/src/main_app/controller/settings_editor/settings_editor.js" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/Assets/src/main_app/controller/settings_editor/settings_editor.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/main_app/Assets/src/main_app/controller/register_b/register_b.js" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/Assets/src/main_app/controller/register_b/register_b.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/main_app/Assets/src/main_app/controller/register_c/register_c.js" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/Assets/src/main_app/controller/register_c/register_c.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/main_app/Assets/tests/main_app.test.js" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/Assets/tests/main_app.test.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/main_app/fixtures/Exercise.json" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/fixtures/Exercise.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/main_app/management/commands/pattern_seed.py" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/management/commands/pattern_seed.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/main_app/models.py" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/models.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/templates/elements/inline_form.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/elements/inline_form.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/yarn.lock" beforeDir="false" afterPath="$PROJECT_DIR$/yarn.lock" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/main_app/tests.py" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/tests.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -33,7 +38,7 @@
     <option name="myModuleName" value="BoulderadoTrainer" />
   </component>
   <component name="EmbeddingIndexingInfo">
-    <option name="cachedIndexableFilesCount" value="348" />
+    <option name="cachedIndexableFilesCount" value="379" />
   </component>
   <component name="FileTemplateManagerImpl">
     <option name="RECENT_TEMPLATES">
@@ -52,23 +57,23 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.7547604711822253" />
-      <entry key="MS500" value="3.9085526575026006" />
-      <entry key="S2" value="5.31239434487179" />
-      <entry key="S5" value="5.707594585285717" />
-      <entry key="S10" value="5.850705473075955" />
-      <entry key="S30" value="5.949528542802085" />
-      <entry key="S60" value="5.974674691516299" />
-      <entry key="M2" value="5.98731485560093" />
-      <entry key="M5" value="5.994920532367616" />
-      <entry key="M10" value="5.997460090476123" />
-      <entry key="M15" value="5.99861216402003" />
-      <entry key="M30" value="6.1704967049422965" />
-      <entry key="H1" value="10.476478358820092" />
-      <entry key="H2" value="29.339014812258725" />
-      <entry key="H4" value="59.51203138572135" />
-      <entry key="D1" value="113.05109787963333" />
-      <entry key="W1" value="126.58328703350233" />
+      <entry key="MS100" value="1.0000226520320226" />
+      <entry key="MS500" value="1.1178957671411396" />
+      <entry key="S2" value="1.827745383282672" />
+      <entry key="S5" value="3.248051986083511" />
+      <entry key="S10" value="4.569348700319732" />
+      <entry key="S30" value="6.01771679073048" />
+      <entry key="S60" value="6.483297263370132" />
+      <entry key="M2" value="6.73490651362698" />
+      <entry key="M5" value="6.892297189456576" />
+      <entry key="M10" value="6.945866995735785" />
+      <entry key="M15" value="6.963861714576759" />
+      <entry key="M30" value="6.999442045555147" />
+      <entry key="H1" value="7.879097436864884" />
+      <entry key="H2" value="14.987143937089408" />
+      <entry key="H4" value="32.83713880832758" />
+      <entry key="D1" value="96.59829132539127" />
+      <entry key="W1" value="239.52162712213433" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
@@ -76,37 +81,37 @@
       <entry key="S2" value="0.0" />
       <entry key="S5" value="0.0" />
       <entry key="S10" value="0.0" />
-      <entry key="S30" value="0.0" />
-      <entry key="S60" value="0.0" />
-      <entry key="M2" value="0.0" />
-      <entry key="M5" value="0.0" />
-      <entry key="M10" value="0.0" />
-      <entry key="M15" value="0.0" />
-      <entry key="M30" value="0.0" />
-      <entry key="H1" value="0.0" />
-      <entry key="H2" value="0.0" />
-      <entry key="H4" value="0.0" />
-      <entry key="D1" value="0.0" />
-      <entry key="W1" value="0.0" />
+      <entry key="S30" value="1.0899106989867477E-189" />
+      <entry key="S60" value="3.301379558588724E-95" />
+      <entry key="M2" value="5.745763272698173E-48" />
+      <entry key="M5" value="1.2698113900129766E-19" />
+      <entry key="M10" value="3.567574908574129E-10" />
+      <entry key="M15" value="5.131353170133594E-7" />
+      <entry key="M30" value="0.0010011389921760377" />
+      <entry key="H1" value="0.07721207649797562" />
+      <entry key="H2" value="0.8355955013859284" />
+      <entry key="H4" value="2.879907468871513" />
+      <entry key="D1" value="11.510955125080972" />
+      <entry key="W1" value="21.487934545655385" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="1.6900740659757882" />
-      <entry key="MS500" value="3.873358186799726" />
-      <entry key="S2" value="5.298522093349283" />
-      <entry key="S5" value="5.701417893880006" />
-      <entry key="S10" value="5.847500930685145" />
-      <entry key="S30" value="5.948433369118152" />
-      <entry key="S60" value="5.974123654695341" />
-      <entry key="M2" value="5.987038468903074" />
-      <entry key="M5" value="5.994809768553687" />
-      <entry key="M10" value="5.9974046732514505" />
-      <entry key="M15" value="5.998575113627626" />
-      <entry key="M30" value="6.170457626646171" />
-      <entry key="H1" value="10.476246670032367" />
-      <entry key="H2" value="29.338486357226316" />
-      <entry key="H4" value="59.51145876548981" />
-      <entry key="D1" value="113.05091539019234" />
-      <entry key="W1" value="126.58325789179314" />
+      <entry key="MS100" value="0.9138376472233912" />
+      <entry key="MS500" value="1.0730420228001831" />
+      <entry key="S2" value="1.7404264339893984" />
+      <entry key="S5" value="3.127804685967353" />
+      <entry key="S10" value="4.469558003545844" />
+      <entry key="S30" value="5.970104810819652" />
+      <entry key="S60" value="6.457197897288786" />
+      <entry key="M2" value="6.721238229635159" />
+      <entry key="M5" value="6.886675239109403" />
+      <entry key="M10" value="6.943029717081381" />
+      <entry key="M15" value="6.9619648137489385" />
+      <entry key="M30" value="6.999481943682096" />
+      <entry key="H1" value="7.955351202984729" />
+      <entry key="H2" value="15.819422677257924" />
+      <entry key="H4" value="35.71122048856577" />
+      <entry key="D1" value="108.10625384517348" />
+      <entry key="W1" value="261.0089840332892" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -119,9 +124,11 @@
   </component>
   <component name="PropertiesComponent">{
   &quot;keyToString&quot;: {
-    &quot;Django Server.BoulderadoTrainer.executor&quot;: &quot;Debug&quot;,
+    &quot;Django Server.BoulderadoTrainer.executor&quot;: &quot;Run&quot;,
     &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
     &quot;Python.Export Exercises.executor&quot;: &quot;Run&quot;,
+    &quot;Python.insert seed.executor&quot;: &quot;Run&quot;,
+    &quot;Python.make js models.executor&quot;: &quot;Run&quot;,
     &quot;Python.playground.executor&quot;: &quot;Debug&quot;,
     &quot;RunOnceActivity.MCP Project settings loaded&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.OpenDjangoStructureViewOnStart&quot;: &quot;true&quot;,
@@ -149,6 +156,7 @@
     &quot;nodejs_interpreter_path&quot;: &quot;/home/martin/.asdf/installs/nodejs/22.14.0/bin/node&quot;,
     &quot;nodejs_package_manager_path&quot;: &quot;yarn&quot;,
     &quot;npm.develop.executor&quot;: &quot;Run&quot;,
+    &quot;npm.sdc_test.executor&quot;: &quot;Run&quot;,
     &quot;settings.editor.selected.configurable&quot;: &quot;com.jetbrains.python.configuration.PyActiveSdkModuleConfigurable&quot;,
     &quot;ts.external.directory.path&quot;: &quot;/home/martin/.local/share/JetBrains/Toolbox/apps/pycharm/plugins/javascript-plugin/jsLanguageServicesImpl/external&quot;,
     &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
@@ -161,7 +169,7 @@
       <recent name="$PROJECT_DIR$/media/exercises" />
     </key>
   </component>
-  <component name="RunManager" selected="npm.develop">
+  <component name="RunManager" selected="Django Server.BoulderadoTrainer">
     <configuration name="Export Exercises" type="PythonConfigurationType" factoryName="Python">
       <module name="BoulderadoTrainer" />
       <option name="ENV_FILES" value="" />
@@ -171,6 +179,7 @@
         <env name="PYTHONUNBUFFERED" value="1" />
       </envs>
       <option name="SDK_HOME" value="" />
+      <option name="SDK_NAME" value="Poetry (BoulderadoTrainer)" />
       <option name="WORKING_DIRECTORY" value="" />
       <option name="IS_MODULE_SDK" value="false" />
       <option name="ADD_CONTENT_ROOTS" value="true" />
@@ -180,6 +189,58 @@
       <option name="RUN_TOOL" value="" />
       <option name="SCRIPT_NAME" value="$PROJECT_DIR$/manage.py" />
       <option name="PARAMETERS" value="create_exercise_seed" />
+      <option name="SHOW_COMMAND_LINE" value="false" />
+      <option name="EMULATE_TERMINAL" value="false" />
+      <option name="MODULE_MODE" value="false" />
+      <option name="REDIRECT_INPUT" value="false" />
+      <option name="INPUT_FILE" value="" />
+      <method v="2" />
+    </configuration>
+    <configuration name="insert seed" type="PythonConfigurationType" factoryName="Python">
+      <module name="BoulderadoTrainer" />
+      <option name="ENV_FILES" value="" />
+      <option name="INTERPRETER_OPTIONS" value="" />
+      <option name="PARENT_ENVS" value="true" />
+      <envs>
+        <env name="PYTHONUNBUFFERED" value="1" />
+      </envs>
+      <option name="SDK_HOME" value="" />
+      <option name="SDK_NAME" value="Poetry (BoulderadoTrainer)" />
+      <option name="WORKING_DIRECTORY" value="" />
+      <option name="IS_MODULE_SDK" value="false" />
+      <option name="ADD_CONTENT_ROOTS" value="true" />
+      <option name="ADD_SOURCE_ROOTS" value="true" />
+      <option name="DEBUG_JUST_MY_CODE" value="true" />
+      <EXTENSION ID="PythonCoverageRunConfigurationExtension" runner="coverage.py" />
+      <option name="RUN_TOOL" value="" />
+      <option name="SCRIPT_NAME" value="$PROJECT_DIR$/manage.py" />
+      <option name="PARAMETERS" value="pattern_seed" />
+      <option name="SHOW_COMMAND_LINE" value="false" />
+      <option name="EMULATE_TERMINAL" value="false" />
+      <option name="MODULE_MODE" value="false" />
+      <option name="REDIRECT_INPUT" value="false" />
+      <option name="INPUT_FILE" value="" />
+      <method v="2" />
+    </configuration>
+    <configuration name="make js models" type="PythonConfigurationType" factoryName="Python">
+      <module name="BoulderadoTrainer" />
+      <option name="ENV_FILES" value="" />
+      <option name="INTERPRETER_OPTIONS" value="" />
+      <option name="PARENT_ENVS" value="true" />
+      <envs>
+        <env name="PYTHONUNBUFFERED" value="1" />
+      </envs>
+      <option name="SDK_HOME" value="" />
+      <option name="SDK_NAME" value="Poetry (BoulderadoTrainer)" />
+      <option name="WORKING_DIRECTORY" value="" />
+      <option name="IS_MODULE_SDK" value="false" />
+      <option name="ADD_CONTENT_ROOTS" value="true" />
+      <option name="ADD_SOURCE_ROOTS" value="true" />
+      <option name="DEBUG_JUST_MY_CODE" value="true" />
+      <EXTENSION ID="PythonCoverageRunConfigurationExtension" runner="coverage.py" />
+      <option name="RUN_TOOL" value="" />
+      <option name="SCRIPT_NAME" value="$PROJECT_DIR$/manage.py" />
+      <option name="PARAMETERS" value="sdc_make_model_js" />
       <option name="SHOW_COMMAND_LINE" value="false" />
       <option name="EMULATE_TERMINAL" value="false" />
       <option name="MODULE_MODE" value="false" />
@@ -222,6 +283,7 @@
         <env name="DJANGO_SETTINGS_MODULE" value="BoulderadoTrainer.settings" />
       </envs>
       <option name="SDK_HOME" value="" />
+      <option name="SDK_NAME" value="Poetry (BoulderadoTrainer)" />
       <option name="WORKING_DIRECTORY" value="" />
       <option name="IS_MODULE_SDK" value="false" />
       <option name="ADD_CONTENT_ROOTS" value="true" />
@@ -249,15 +311,29 @@
       <envs />
       <method v="2" />
     </configuration>
+    <configuration name="sdc_test" type="js.build_tools.npm" temporary="true" nameIsGenerated="true">
+      <package-json value="$PROJECT_DIR$/package.json" />
+      <command value="run" />
+      <scripts>
+        <script value="sdc_test" />
+      </scripts>
+      <node-interpreter value="project" />
+      <envs />
+      <method v="2" />
+    </configuration>
     <list>
       <item itemvalue="Django Server.BoulderadoTrainer" />
+      <item itemvalue="npm.sdc_test" />
       <item itemvalue="npm.develop" />
       <item itemvalue="Python.Export Exercises" />
+      <item itemvalue="Python.insert seed" />
+      <item itemvalue="Python.make js models" />
       <item itemvalue="Python.playground" />
     </list>
     <recent_temporary>
       <list>
         <item itemvalue="npm.develop" />
+        <item itemvalue="npm.sdc_test" />
         <item itemvalue="Python.playground" />
       </list>
     </recent_temporary>
@@ -287,7 +363,11 @@
       <workItem from="1786094251807" duration="3934000" />
       <workItem from="1786251168050" duration="3904000" />
       <workItem from="1786429305348" duration="1974000" />
-      <workItem from="1786506485156" duration="6069000" />
+      <workItem from="1786506485156" duration="11427000" />
+      <workItem from="1786564042112" duration="6226000" />
+      <workItem from="1786623131518" duration="132000" />
+      <workItem from="1786623476632" duration="28557000" />
+      <workItem from="1787030521294" duration="4907000" />
     </task>
     <task id="LOCAL-00001" summary="Added exercises&#10;Update SDC&#10;Update Calender">
       <option name="closed" value="true" />
@@ -329,7 +409,23 @@
       <option name="project" value="LOCAL" />
       <updated>1786094803223</updated>
     </task>
-    <option name="localTasksCounter" value="6" />
+    <task id="LOCAL-00006" summary="update SDC">
+      <option name="closed" value="true" />
+      <created>1786525586140</created>
+      <option name="number" value="00006" />
+      <option name="presentableId" value="LOCAL-00006" />
+      <option name="project" value="LOCAL" />
+      <updated>1786525586140</updated>
+    </task>
+    <task id="LOCAL-00007" summary="update SDC">
+      <option name="closed" value="true" />
+      <created>1786525594014</created>
+      <option name="number" value="00007" />
+      <option name="presentableId" value="LOCAL-00007" />
+      <option name="project" value="LOCAL" />
+      <updated>1786525594014</updated>
+    </task>
+    <option name="localTasksCounter" value="8" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -339,7 +435,8 @@
     <MESSAGE value="Added exercises&#10;Update SDC&#10;Update Calender" />
     <MESSAGE value="Update SDC&#10;Update Calender" />
     <MESSAGE value="before update" />
-    <option name="LAST_COMMIT_MESSAGE" value="before update" />
+    <MESSAGE value="update SDC" />
+    <option name="LAST_COMMIT_MESSAGE" value="update SDC" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
@@ -352,6 +449,26 @@
           <url>file://$PROJECT_DIR$/Assets/src/main_app/controller/calender_view/calender_view.js</url>
           <option name="timeStamp" value="2" />
         </line-breakpoint>
+        <line-breakpoint enabled="true" type="javascript">
+          <url>file://$PROJECT_DIR$/Assets/tests/main_app.test.js</url>
+          <line>4</line>
+          <option name="timeStamp" value="29" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="javascript">
+          <url>file://$PROJECT_DIR$/Assets/tests/main_app.test.js</url>
+          <line>34</line>
+          <option name="timeStamp" value="31" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="javascript">
+          <url>file://$PROJECT_DIR$/../sdc/SimpleDomControlClient/src/simpleDomControl/sdc_model.js</url>
+          <line>269</line>
+          <option name="timeStamp" value="32" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="javascript">
+          <url>file://$PROJECT_DIR$/main_app/Assets/tests/main_app.test.js</url>
+          <line>34</line>
+          <option name="timeStamp" value="33" />
+        </line-breakpoint>
         <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
           <url>file://$PROJECT_DIR$/../SimpleDomControl/sdc_core/consumers.py</url>
           <line>333</line>
@@ -362,11 +479,28 @@
           <line>243</line>
           <option name="timeStamp" value="17" />
         </line-breakpoint>
+        <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
+          <url>file://$PROJECT_DIR$/../sdc/SimpleDomControl/sdc_core/consumers.py</url>
+          <line>261</line>
+          <option name="timeStamp" value="18" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
+          <url>file://$PROJECT_DIR$/../sdc/SimpleDomControl/sdc_core/management/commands/utils/__init__.py</url>
+          <line>61</line>
+          <option name="timeStamp" value="26" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
+          <url>file://$PROJECT_DIR$/../sdc/SimpleDomControl/sdc_core/management/commands/utils/__init__.py</url>
+          <line>64</line>
+          <option name="timeStamp" value="28" />
+        </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>
   </component>
   <component name="com.intellij.coverage.CoverageDataManagerImpl">
-    <SUITE FILE_PATH="coverage/BoulderadoTrainer$playground.coverage" NAME="playground Coverage Results" MODIFIED="1766381337675" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
     <SUITE FILE_PATH="coverage/BoulderadoTrainer$Export_Exercises.coverage" NAME="Export Exercises Coverage Results" MODIFIED="1766380919873" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="" />
+    <SUITE FILE_PATH="coverage/BoulderadoTrainer$insert_seed.coverage" NAME="insert seed Coverage Results" MODIFIED="1786564412274" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="" />
+    <SUITE FILE_PATH="coverage/BoulderadoTrainer$make_js_models.coverage" NAME="make js models Coverage Results" MODIFIED="1786963275305" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="" />
+    <SUITE FILE_PATH="coverage/BoulderadoTrainer$playground.coverage" NAME="playground Coverage Results" MODIFIED="1766381337675" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
   </component>
 </project>

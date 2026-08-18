@@ -14,7 +14,8 @@ export default class UserSettings extends SdcModel {
         "many_to_one": null,
         "one_to_one": null,
         "related_model": null,
-        "remote_field": null
+        "remote_field": null,
+        "reverse_relation": false
       },
       "user": {
         "type": "OneToOneField",
@@ -26,7 +27,8 @@ export default class UserSettings extends SdcModel {
         "many_to_one": false,
         "one_to_one": true,
         "related_model": "SdcUser",
-        "remote_field": "settings"
+        "remote_field": "settings",
+        "reverse_relation": false
       },
       "bouldering_grade": {
         "type": "IntegerField",
@@ -38,7 +40,8 @@ export default class UserSettings extends SdcModel {
         "many_to_one": null,
         "one_to_one": null,
         "related_model": null,
-        "remote_field": null
+        "remote_field": null,
+        "reverse_relation": false
       },
       "climbing_grade": {
         "type": "IntegerField",
@@ -50,7 +53,8 @@ export default class UserSettings extends SdcModel {
         "many_to_one": null,
         "one_to_one": null,
         "related_model": null,
-        "remote_field": null
+        "remote_field": null,
+        "reverse_relation": false
       },
       "monday": {
         "type": "CharField",
@@ -62,7 +66,8 @@ export default class UserSettings extends SdcModel {
         "many_to_one": null,
         "one_to_one": null,
         "related_model": null,
-        "remote_field": null
+        "remote_field": null,
+        "reverse_relation": false
       },
       "tuesday": {
         "type": "CharField",
@@ -74,7 +79,8 @@ export default class UserSettings extends SdcModel {
         "many_to_one": null,
         "one_to_one": null,
         "related_model": null,
-        "remote_field": null
+        "remote_field": null,
+        "reverse_relation": false
       },
       "wednesday": {
         "type": "CharField",
@@ -86,7 +92,8 @@ export default class UserSettings extends SdcModel {
         "many_to_one": null,
         "one_to_one": null,
         "related_model": null,
-        "remote_field": null
+        "remote_field": null,
+        "reverse_relation": false
       },
       "thursday": {
         "type": "CharField",
@@ -98,7 +105,8 @@ export default class UserSettings extends SdcModel {
         "many_to_one": null,
         "one_to_one": null,
         "related_model": null,
-        "remote_field": null
+        "remote_field": null,
+        "reverse_relation": false
       },
       "friday": {
         "type": "CharField",
@@ -110,7 +118,8 @@ export default class UserSettings extends SdcModel {
         "many_to_one": null,
         "one_to_one": null,
         "related_model": null,
-        "remote_field": null
+        "remote_field": null,
+        "reverse_relation": false
       },
       "saturday": {
         "type": "CharField",
@@ -122,7 +131,8 @@ export default class UserSettings extends SdcModel {
         "many_to_one": null,
         "one_to_one": null,
         "related_model": null,
-        "remote_field": null
+        "remote_field": null,
+        "reverse_relation": false
       },
       "sunday": {
         "type": "CharField",
@@ -134,7 +144,8 @@ export default class UserSettings extends SdcModel {
         "many_to_one": null,
         "one_to_one": null,
         "related_model": null,
-        "remote_field": null
+        "remote_field": null,
+        "reverse_relation": false
       },
       "workout_plan": {
         "type": "CharField",
@@ -146,7 +157,8 @@ export default class UserSettings extends SdcModel {
         "many_to_one": null,
         "one_to_one": null,
         "related_model": null,
-        "remote_field": null
+        "remote_field": null,
+        "reverse_relation": false
       },
       "workout_points": {
         "type": "IntegerField",
@@ -158,7 +170,8 @@ export default class UserSettings extends SdcModel {
         "many_to_one": null,
         "one_to_one": null,
         "related_model": null,
-        "remote_field": null
+        "remote_field": null,
+        "reverse_relation": false
       },
       "gyms": {
         "type": "ManyToManyField",
@@ -170,7 +183,8 @@ export default class UserSettings extends SdcModel {
         "many_to_one": false,
         "one_to_one": false,
         "related_model": "Gym",
-        "remote_field": "guests"
+        "remote_field": "guests",
+        "reverse_relation": false
       },
       "equipment": {
         "type": "ManyToManyField",
@@ -182,7 +196,8 @@ export default class UserSettings extends SdcModel {
         "many_to_one": false,
         "one_to_one": false,
         "related_model": "SportsEquipment",
-        "remote_field": "guests"
+        "remote_field": "guests",
+        "reverse_relation": false
       }
     }
 

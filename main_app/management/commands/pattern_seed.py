@@ -34,43 +34,40 @@ def fill_pattern():
             with open(img_path, "rb") as f:
                 ex.image.save(img_name, File(f), save=False)
 
-            for i, desc in enumerate(str_ex['instructions']):
-                str_ex['instructions'][i] = f"{i + 1}) {str_ex['instructions'][i]}"
-
-            ex.help_text = "\n".join(str_ex['instructions'])
-            ex.strain_arms = str_ex['arm']
-            ex.strain_legs = str_ex['leg']
-            ex.strain_core = str_ex['core']
-            ex.endurance_to_maximum_strength = 0
-            ex.intensity_factor = 1
-            ex.e_type = 's'
+        ex.help_text = "\n".join(f"{i + 1}) {desc}" for i, desc in enumerate(str_ex['instructions']))
+        ex.strain_arms = str_ex['arm']
+        ex.strain_legs = str_ex['leg']
+        ex.strain_core = str_ex['core']
+        ex.endurance_to_maximum_strength = 0
+        ex.intensity_factor = 1
+        ex.e_type = 's'
         ex.warm = False
         ex.cool = True
         ex.main = False
         ex.save()
 
-    gym_names = [
+    warm_cool_patern = [
         (["1"] * 8, ["1"] * 3),
         (["1"] * 8, ["1"] * 4),
         (["1"] * 4, ["1", "2", "3", "1", "2", "3"]),
         (["1"] * 4, ["2", "2", "3", "4", "4"]),
     ]
 
-    for i, (p, r) in enumerate(gym_names):
+    for i, (p, r) in enumerate(warm_cool_patern):
         p, c = WorkoutPattern.objects.get_or_create(pattern=','.join(p), repetition=','.join(r))
         p.warm = False
         p.cool = False
         p.main = True
         p.save()
 
-    gym_names = [
+    main_patern = [
         (["1"] * 9, ["1"]),
         (["1"] * 4, ["1"] * 4),
         (["1"] * 6, ["1", "2", "3"]),
         (["1"] * 4, ["2", "2", "3", "4", "4"]),
     ]
 
-    for i, (p, r) in enumerate(gym_names):
+    for i, (p, r) in enumerate(main_patern):
         p, c = WorkoutPattern.objects.get_or_create(pattern=','.join(p), repetition=','.join(r))
         p.warm = True
         p.cool = True

@@ -530,5 +530,157 @@
     "main": false,
     "equipment": []
   }
+},
+{
+  "model": "main_app.exercise",
+  "pk": 129,
+  "fields": {
+    "name": "Push-up",
+    "help_text": "1) Start in a high plank: hands under your shoulders, body straight from head to heels.\n2) Lower your chest toward the floor with your elbows tracking back at about 45 degrees.\n3) Press back up until your arms are fully extended.\nTip: Brace your core so your hips neither sag nor pike up.",
+    "image": "exercises/push-up.png",
+    "strain_arms": 9,
+    "strain_legs": 1,
+    "strain_core": 4,
+    "endurance_to_maximum_strength": 6,
+    "intensity_factor": 6,
+    "e_type": "r",
+    "warm": false,
+    "cool": false,
+    "main": true,
+    "equipment": []
+  }
+},
+{
+  "model": "main_app.exercise",
+  "pk": 130,
+  "fields": {
+    "name": "Plank",
+    "help_text": "1) Rest on your hands with your body straight from head to heels.\n2) Brace your abs and squeeze your glutes.\n3) Hold the position, breathing steadily.\nTip: Keep your hips level - do not let them drop or rise.",
+    "image": "exercises/plank.png",
+    "strain_arms": 4,
+    "strain_legs": 2,
+    "strain_core": 10,
+    "endurance_to_maximum_strength": 2,
+    "intensity_factor": 8,
+    "e_type": "s",
+    "warm": false,
+    "cool": false,
+    "main": true,
+    "equipment": []
+  }
+},
+{
+  "model": "main_app.exercise",
+  "pk": 131,
+  "fields": {
+    "name": "Bench Dip",
+    "help_text": "1) Sit on the edge of a bench or chair and grip it beside your hips.\n2) Slide your hips forward off the edge with your legs extended.\n3) Bend your elbows to lower your body, then press back up.\nTip: Point your elbows straight back rather than letting them flare out.",
+    "image": "exercises/bench-dip.png",
+    "strain_arms": 10,
+    "strain_legs": 1,
+    "strain_core": 3,
+    "endurance_to_maximum_strength": 8,
+    "intensity_factor": 8,
+    "e_type": "r",
+    "warm": false,
+    "cool": false,
+    "main": true,
+    "equipment": []
+  }
+},
+{
+  "model": "main_app.exercise",
+  "pk": 132,
+  "fields": {
+    "name": "Glute Bridge",
+    "help_text": "1) Lie on your back with knees bent and feet flat, hip-width apart.\n2) Press through your heels and lift your hips until knees, hips and shoulders line up.\n3) Pause at the top, then lower with control.\nTip: Squeeze your glutes at the top instead of arching your lower back.",
+    "image": "exercises/glute-bridge.png",
+    "strain_arms": 1,
+    "strain_legs": 8,
+    "strain_core": 6,
+    "endurance_to_maximum_strength": 3,
+    "intensity_factor": 2,
+    "e_type": "r",
+    "warm": true,
+    "cool": false,
+    "main": true,
+    "equipment": []
+  }
+},
+{
+  "model": "main_app.exercise",
+  "pk": 133,
+  "fields": {
+    "name": "Split Squat",
+    "help_text": "1) Step one foot forward into a long stance.\n2) Lower the back knee toward the floor until both knees are near 90 degrees.\n3) Drive through the front heel to stand back up.\nTip: Keep your torso upright and your front knee over your foot.",
+    "image": "exercises/split-squat.png",
+    "strain_arms": 1,
+    "strain_legs": 10,
+    "strain_core": 3,
+    "endurance_to_maximum_strength": 7,
+    "intensity_factor": 8,
+    "e_type": "r",
+    "warm": false,
+    "cool": false,
+    "main": true,
+    "equipment": []
+  }
+},
+{
+  "model": "main_app.exercise",
+  "pk": 134,
+  "fields": {
+    "name": "Deep Squat",
+    "help_text": "1) Stand with your feet shoulder-width apart, toes turned slightly out.\n2) Sit down as deep as you can while keeping your heels on the floor.\n3) Reach your hands toward the floor at the bottom, then stand back up.\nTip: Push your knees out over your toes and keep your chest lifted.",
+    "image": "exercises/deep-squat.png",
+    "strain_arms": 2,
+    "strain_legs": 9,
+    "strain_core": 4,
+    "endurance_to_maximum_strength": 4,
+    "intensity_factor": 5,
+    "e_type": "r",
+    "warm": true,
+    "cool": false,
+    "main": true,
+    "equipment": []
+  }
+},
+{
+  "model": "main_app.exercise",
+  "pk": 135,
+  "fields": {
+    "name": "Superman",
+    "help_text": "1) Lie face down with your arms stretched out in front of you.\n2) Lift your arms, chest and legs off the floor at the same time.\n3) Hold, then lower slowly.\nTip: Keep looking at the floor so your neck stays neutral.",
+    "image": "exercises/superman.png",
+    "strain_arms": 3,
+    "strain_legs": 4,
+    "strain_core": 9,
+    "endurance_to_maximum_strength": 3,
+    "intensity_factor": 4,
+    "e_type": "s",
+    "warm": true,
+    "cool": false,
+    "main": true,
+    "equipment": []
+  }
+},
+{
+  "model": "main_app.exercise",
+  "pk": 136,
+  "fields": {
+    "name": "Chair Squat",
+    "help_text": "1) Stand in front of a chair or box with your feet hip-width apart.\n2) Push your hips back and sit down under control.\n3) Stand straight back up without rocking forward.\nTip: Touch the seat lightly instead of dropping onto it.",
+    "image": "exercises/chair-squat.png",
+    "strain_arms": 1,
+    "strain_legs": 9,
+    "strain_core": 3,
+    "endurance_to_maximum_strength": 2,
+    "intensity_factor": 3,
+    "e_type": "r",
+    "warm": true,
+    "cool": false,
+    "main": true,
+    "equipment": []
+  }
 }
 ]

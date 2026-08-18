@@ -39,11 +39,8 @@ class RegisterCController extends AbstractSDC {
     // - onRemove                                      //
     //-------------------------------------------------//
 
-    onInit(model) {
-        this.model = model;
-    }
-
     onLoad($html) {
+        this.parentController.check(this);
         return super.onLoad($html);
     }
 
@@ -56,8 +53,8 @@ class RegisterCController extends AbstractSDC {
     }
 
     confirm() {
-        this.model.values.is_confirmed = true;
-        this.model.save();
+        this.model[0].is_confirmed = true;
+        this.model[0].save();
         trigger('goTo', ['', 'welcome-view']);
     }
 

@@ -14,7 +14,8 @@ export default class SdcUser extends SdcModel {
         "many_to_one": false,
         "one_to_one": false,
         "related_model": "LogEntry",
-        "remote_field": "user"
+        "remote_field": "user",
+        "reverse_relation": true
       },
       "settings": {
         "type": "OneToOneField",
@@ -26,7 +27,8 @@ export default class SdcUser extends SdcModel {
         "many_to_one": false,
         "one_to_one": true,
         "related_model": "UserSettings",
-        "remote_field": "user"
+        "remote_field": "user",
+        "reverse_relation": true
       },
       "exerciseday_set": {
         "type": "ForeignKey",
@@ -38,7 +40,8 @@ export default class SdcUser extends SdcModel {
         "many_to_one": false,
         "one_to_one": false,
         "related_model": "ExerciseDay",
-        "remote_field": "user"
+        "remote_field": "user",
+        "reverse_relation": true
       },
       "id": {
         "type": "BigAutoField",
@@ -50,7 +53,8 @@ export default class SdcUser extends SdcModel {
         "many_to_one": null,
         "one_to_one": null,
         "related_model": null,
-        "remote_field": null
+        "remote_field": null,
+        "reverse_relation": false
       },
       "password": {
         "type": "CharField",
@@ -62,7 +66,8 @@ export default class SdcUser extends SdcModel {
         "many_to_one": null,
         "one_to_one": null,
         "related_model": null,
-        "remote_field": null
+        "remote_field": null,
+        "reverse_relation": false
       },
       "last_login": {
         "type": "DateTimeField",
@@ -74,7 +79,8 @@ export default class SdcUser extends SdcModel {
         "many_to_one": null,
         "one_to_one": null,
         "related_model": null,
-        "remote_field": null
+        "remote_field": null,
+        "reverse_relation": false
       },
       "is_superuser": {
         "type": "BooleanField",
@@ -86,7 +92,8 @@ export default class SdcUser extends SdcModel {
         "many_to_one": null,
         "one_to_one": null,
         "related_model": null,
-        "remote_field": null
+        "remote_field": null,
+        "reverse_relation": false
       },
       "email": {
         "type": "CharField",
@@ -98,7 +105,8 @@ export default class SdcUser extends SdcModel {
         "many_to_one": null,
         "one_to_one": null,
         "related_model": null,
-        "remote_field": null
+        "remote_field": null,
+        "reverse_relation": false
       },
       "account_number": {
         "type": "CharField",
@@ -110,7 +118,8 @@ export default class SdcUser extends SdcModel {
         "many_to_one": null,
         "one_to_one": null,
         "related_model": null,
-        "remote_field": null
+        "remote_field": null,
+        "reverse_relation": false
       },
       "is_active": {
         "type": "BooleanField",
@@ -122,7 +131,8 @@ export default class SdcUser extends SdcModel {
         "many_to_one": null,
         "one_to_one": null,
         "related_model": null,
-        "remote_field": null
+        "remote_field": null,
+        "reverse_relation": false
       },
       "is_staff": {
         "type": "BooleanField",
@@ -134,7 +144,8 @@ export default class SdcUser extends SdcModel {
         "many_to_one": null,
         "one_to_one": null,
         "related_model": null,
-        "remote_field": null
+        "remote_field": null,
+        "reverse_relation": false
       },
       "is_confirmed": {
         "type": "BooleanField",
@@ -146,9 +157,10 @@ export default class SdcUser extends SdcModel {
         "many_to_one": null,
         "one_to_one": null,
         "related_model": null,
-        "remote_field": null
+        "remote_field": null,
+        "reverse_relation": false
       },
-      "is_email_confirmed": {
+      "email_confirmed": {
         "type": "BooleanField",
         "required": true,
         "max_length": null,
@@ -158,7 +170,8 @@ export default class SdcUser extends SdcModel {
         "many_to_one": null,
         "one_to_one": null,
         "related_model": null,
-        "remote_field": null
+        "remote_field": null,
+        "reverse_relation": false
       },
       "main_gym": {
         "type": "ForeignKey",
@@ -170,7 +183,8 @@ export default class SdcUser extends SdcModel {
         "many_to_one": true,
         "one_to_one": false,
         "related_model": "Gym",
-        "remote_field": "sdcuser"
+        "remote_field": "sdcuser",
+        "reverse_relation": false
       },
       "groups": {
         "type": "ManyToManyField",
@@ -182,7 +196,8 @@ export default class SdcUser extends SdcModel {
         "many_to_one": false,
         "one_to_one": false,
         "related_model": "Group",
-        "remote_field": "user"
+        "remote_field": "user",
+        "reverse_relation": false
       },
       "user_permissions": {
         "type": "ManyToManyField",
@@ -194,17 +209,19 @@ export default class SdcUser extends SdcModel {
         "many_to_one": false,
         "one_to_one": false,
         "related_model": "Permission",
-        "remote_field": "user"
+        "remote_field": "user",
+        "reverse_relation": false
       }
     }
 
   constructor(data = {}) {
     super("SdcUser");
     this._toManyFields = [];
-    this._logentry_set = new SdcQuerySet('LogEntry');
+    this._logentry_set = new SdcQuerySet('LogEntry', { user: this.id });
     this._toManyFields.push([this._logentry_set, 'user']);
-    this._settings = new SdcQuerySet('UserSettings');
-    this._exerciseday_set = new SdcQuerySet('ExerciseDay');
+    this._settings = new SdcQuerySet('UserSettings', { user: this.id });
+    this._toManyFields.push([this._settings, 'user']);
+    this._exerciseday_set = new SdcQuerySet('ExerciseDay', { user: this.id });
     this._toManyFields.push([this._exerciseday_set, 'user']);
     this._id = null;
     this._password = null;
@@ -215,7 +232,7 @@ export default class SdcUser extends SdcModel {
     this._is_active = null;
     this._is_staff = null;
     this._is_confirmed = null;
-    this._is_email_confirmed = null;
+    this._email_confirmed = null;
     this._main_gym = new SdcQuerySet('Gym');
     this._groups = new SdcQuerySet('Group');
     this._toManyFields.push([this._groups, 'user']);
@@ -231,7 +248,8 @@ export default class SdcUser extends SdcModel {
     this.logentry_set = data.logentry_set || [];
     } catch {} 
     try {
-      if (data.settings) { this.settings = data.settings; }
+    this.settings.setFilter({ user:  data.id });
+    this.settings = data.settings || [];
     } catch {} 
     try {
     this.exerciseday_set.setFilter({ user:  data.id });
@@ -265,7 +283,7 @@ export default class SdcUser extends SdcModel {
       this.is_confirmed = data.is_confirmed ?? null;
     } catch {} 
     try {
-      this.is_email_confirmed = data.is_email_confirmed ?? null;
+      this.email_confirmed = data.email_confirmed ?? null;
     } catch {} 
     try {
       if (data.main_gym) { this.main_gym = data.main_gym; }
@@ -340,9 +358,9 @@ export default class SdcUser extends SdcModel {
     this._updateForm('is_confirmed');
   }
 
-  set is_email_confirmed(value){
-    this.setis_email_confirmed(value);
-    this._updateForm('is_email_confirmed');
+  set email_confirmed(value){
+    this.setemail_confirmed(value);
+    this._updateForm('email_confirmed');
   }
 
   set main_gym(value){
@@ -422,9 +440,9 @@ export default class SdcUser extends SdcModel {
     this._is_confirmed = this.parseValue(value, SdcUser.fields.is_confirmed);
   }
 
-  setis_email_confirmed(value){
-    this.validate(value, SdcUser.fields.is_email_confirmed);
-    this._is_email_confirmed = this.parseValue(value, SdcUser.fields.is_email_confirmed);
+  setemail_confirmed(value){
+    this.validate(value, SdcUser.fields.email_confirmed);
+    this._email_confirmed = this.parseValue(value, SdcUser.fields.email_confirmed);
   }
 
   setmain_gym(value){
@@ -448,7 +466,7 @@ export default class SdcUser extends SdcModel {
   }
 
   get settings(){
-    return this._settings.length > 0 ? this._settings[0] : this._settings.new();
+    return this._settings;
   }
 
   get exerciseday_set(){
@@ -491,8 +509,8 @@ export default class SdcUser extends SdcModel {
     return this._is_confirmed;
   }
 
-  get is_email_confirmed(){
-    return this._is_email_confirmed;
+  get email_confirmed(){
+    return this._email_confirmed;
   }
 
   get main_gym(){

@@ -32,7 +32,6 @@ class RegisterAController extends AbstractSDC {
 
     //-------------------------------------------------//
     // Lifecycle handler                               //
-    // - onInit (tag parameter)                        //
     // - onLoad (DOM not set)                          //
     // - willShow  (DOM set)                           //
     // - onRefresh  (recalled on reload)              //
@@ -40,10 +39,9 @@ class RegisterAController extends AbstractSDC {
     // - onRemove                                      //
     //-------------------------------------------------//
 x
-    onInit() {
-    }
 
     onLoad($html) {
+        this.parentController.check(this);
         return super.onLoad($html);
     }
 

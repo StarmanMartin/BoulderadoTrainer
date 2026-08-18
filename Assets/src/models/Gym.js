@@ -14,7 +14,8 @@ export default class Gym extends SdcModel {
         "many_to_one": false,
         "one_to_one": false,
         "related_model": "SdcUser",
-        "remote_field": "main_gym"
+        "remote_field": "main_gym",
+        "reverse_relation": true
       },
       "guests": {
         "type": "ManyToManyField",
@@ -26,7 +27,8 @@ export default class Gym extends SdcModel {
         "many_to_one": false,
         "one_to_one": false,
         "related_model": "UserSettings",
-        "remote_field": "gyms"
+        "remote_field": "gyms",
+        "reverse_relation": true
       },
       "id": {
         "type": "BigAutoField",
@@ -38,7 +40,8 @@ export default class Gym extends SdcModel {
         "many_to_one": null,
         "one_to_one": null,
         "related_model": null,
-        "remote_field": null
+        "remote_field": null,
+        "reverse_relation": false
       },
       "name": {
         "type": "CharField",
@@ -50,7 +53,8 @@ export default class Gym extends SdcModel {
         "many_to_one": null,
         "one_to_one": null,
         "related_model": null,
-        "remote_field": null
+        "remote_field": null,
+        "reverse_relation": false
       },
       "url": {
         "type": "CharField",
@@ -62,7 +66,8 @@ export default class Gym extends SdcModel {
         "many_to_one": null,
         "one_to_one": null,
         "related_model": null,
-        "remote_field": null
+        "remote_field": null,
+        "reverse_relation": false
       },
       "street": {
         "type": "CharField",
@@ -74,7 +79,8 @@ export default class Gym extends SdcModel {
         "many_to_one": null,
         "one_to_one": null,
         "related_model": null,
-        "remote_field": null
+        "remote_field": null,
+        "reverse_relation": false
       },
       "city": {
         "type": "CharField",
@@ -86,7 +92,8 @@ export default class Gym extends SdcModel {
         "many_to_one": null,
         "one_to_one": null,
         "related_model": null,
-        "remote_field": null
+        "remote_field": null,
+        "reverse_relation": false
       },
       "state": {
         "type": "CharField",
@@ -98,7 +105,8 @@ export default class Gym extends SdcModel {
         "many_to_one": null,
         "one_to_one": null,
         "related_model": null,
-        "remote_field": null
+        "remote_field": null,
+        "reverse_relation": false
       },
       "postal_code": {
         "type": "CharField",
@@ -110,7 +118,8 @@ export default class Gym extends SdcModel {
         "many_to_one": null,
         "one_to_one": null,
         "related_model": null,
-        "remote_field": null
+        "remote_field": null,
+        "reverse_relation": false
       },
       "country": {
         "type": "CharField",
@@ -122,7 +131,8 @@ export default class Gym extends SdcModel {
         "many_to_one": null,
         "one_to_one": null,
         "related_model": null,
-        "remote_field": null
+        "remote_field": null,
+        "reverse_relation": false
       },
       "boulder": {
         "type": "BooleanField",
@@ -134,7 +144,8 @@ export default class Gym extends SdcModel {
         "many_to_one": null,
         "one_to_one": null,
         "related_model": null,
-        "remote_field": null
+        "remote_field": null,
+        "reverse_relation": false
       },
       "climbing": {
         "type": "BooleanField",
@@ -146,7 +157,8 @@ export default class Gym extends SdcModel {
         "many_to_one": null,
         "one_to_one": null,
         "related_model": null,
-        "remote_field": null
+        "remote_field": null,
+        "reverse_relation": false
       },
       "training_area": {
         "type": "BooleanField",
@@ -158,7 +170,8 @@ export default class Gym extends SdcModel {
         "many_to_one": null,
         "one_to_one": null,
         "related_model": null,
-        "remote_field": null
+        "remote_field": null,
+        "reverse_relation": false
       },
       "scale_boulder": {
         "type": "CharField",
@@ -170,16 +183,17 @@ export default class Gym extends SdcModel {
         "many_to_one": null,
         "one_to_one": null,
         "related_model": null,
-        "remote_field": null
+        "remote_field": null,
+        "reverse_relation": false
       }
     }
 
   constructor(data = {}) {
     super("Gym");
     this._toManyFields = [];
-    this._sdcuser_set = new SdcQuerySet('SdcUser');
+    this._sdcuser_set = new SdcQuerySet('SdcUser', { main_gym: this.id });
     this._toManyFields.push([this._sdcuser_set, 'main_gym']);
-    this._guests = new SdcQuerySet('UserSettings');
+    this._guests = new SdcQuerySet('UserSettings', { gyms: this.id });
     this._toManyFields.push([this._guests, 'gyms']);
     this._id = null;
     this._name = null;

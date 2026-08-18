@@ -14,7 +14,8 @@ export default class ExerciseDay extends SdcModel {
         "many_to_one": false,
         "one_to_one": false,
         "related_model": "ExercisePlan",
-        "remote_field": "plan"
+        "remote_field": "plan",
+        "reverse_relation": true
       },
       "id": {
         "type": "BigAutoField",
@@ -26,7 +27,8 @@ export default class ExerciseDay extends SdcModel {
         "many_to_one": null,
         "one_to_one": null,
         "related_model": null,
-        "remote_field": null
+        "remote_field": null,
+        "reverse_relation": false
       },
       "user": {
         "type": "ForeignKey",
@@ -38,7 +40,8 @@ export default class ExerciseDay extends SdcModel {
         "many_to_one": true,
         "one_to_one": false,
         "related_model": "SdcUser",
-        "remote_field": "exerciseday"
+        "remote_field": "exerciseday",
+        "reverse_relation": false
       },
       "days": {
         "type": "IntegerField",
@@ -50,7 +53,8 @@ export default class ExerciseDay extends SdcModel {
         "many_to_one": null,
         "one_to_one": null,
         "related_model": null,
-        "remote_field": null
+        "remote_field": null,
+        "reverse_relation": false
       },
       "planed_date": {
         "type": "DateField",
@@ -62,7 +66,8 @@ export default class ExerciseDay extends SdcModel {
         "many_to_one": null,
         "one_to_one": null,
         "related_model": null,
-        "remote_field": null
+        "remote_field": null,
+        "reverse_relation": false
       },
       "start_time": {
         "type": "DateTimeField",
@@ -74,14 +79,15 @@ export default class ExerciseDay extends SdcModel {
         "many_to_one": null,
         "one_to_one": null,
         "related_model": null,
-        "remote_field": null
+        "remote_field": null,
+        "reverse_relation": false
       }
     }
 
   constructor(data = {}) {
     super("ExerciseDay");
     this._toManyFields = [];
-    this._day_plan = new SdcQuerySet('ExercisePlan');
+    this._day_plan = new SdcQuerySet('ExercisePlan', { plan: this.id });
     this._toManyFields.push([this._day_plan, 'plan']);
     this._id = null;
     this._user = new SdcQuerySet('SdcUser');

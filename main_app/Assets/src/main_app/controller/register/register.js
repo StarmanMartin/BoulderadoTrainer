@@ -37,7 +37,6 @@ class RegisterController extends AbstractSDC {
 
   //-------------------------------------------------//
   // Lifecycle handler                               //
-  // - onInit (tag parameter)                        //
   // - onLoad (DOM not set)                          //
   // - willShow  (DOM set)                           //
   // - onRefresh  (recalled on reload)              //
@@ -45,8 +44,6 @@ class RegisterController extends AbstractSDC {
   // - onRemove                                      //
   //-------------------------------------------------//
 
-  onInit() {
-  }
 
   onLoad($html) {
     return super.onLoad($html);
@@ -56,18 +53,23 @@ class RegisterController extends AbstractSDC {
     return super.willShow();
   }
 
-  onRefresh(contoller) {
-    let regIdx = RegisterController.registration_process.indexOf(contoller._tagName);
+  onRefresh(controller) {
+    this.check(controller);
+    return super.onRefresh();
+  }
+
+  check(controller) {
+    let regIdx = RegisterController.registration_process.indexOf(controller._tagName);
     if (regIdx >= 0) {
       if (regIdx > 0 && !this._done[regIdx - 1]) {
-        regIdx = this._maxState = 0;
+        this._maxState = this._state = 0;
         this._gotToNext(0);
+        return false;
       }
       this._state = regIdx;
       this._maxState = Math.max(this._state, this._maxState);
     }
-
-    return super.onRefresh();
+    return true;
   }
 
   register_state() {
@@ -104,9 +106,6 @@ class RegisterController extends AbstractSDC {
   }
 
   async _gotToNext(idx) {
-    if (idx === 1) {
-      await this.getUserSettings();
-    }
     this._state = idx;
     this._maxState = Math.max(idx, this._maxState);
     trigger('goTo', `/*/${RegisterController.registration_process[this._state]}?model=model`);
@@ -114,27 +113,8 @@ class RegisterController extends AbstractSDC {
 
   }
 
-  async getUserSettings() {
-    if (!this._modelSettings) {
-      this._modelSettings = this.newModel('UserSettings', {user_id: this._model.values.pk});
-      await this._modelSettings.load();
-    }
-
-    return this._modelSettings;
-
-  }
-
   get model() {
-    let idx = Math.max(RegisterController.registration_process.indexOf(this.navControllerPath.at(-1)), 0);
-    while (idx > 0 && !this._done[idx - 1]) {
-      idx--
-    }
-    if (idx === 0 || idx === 2) {
-      return this._model;
-    } else {
-      return this._modelSettings;
-
-    }
+    return this._model;
   }
 }
 

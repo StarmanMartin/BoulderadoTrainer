@@ -14,7 +14,8 @@ export default class SportsEquipment extends SdcModel {
         "many_to_one": false,
         "one_to_one": false,
         "related_model": "UserSettings",
-        "remote_field": "equipment"
+        "remote_field": "equipment",
+        "reverse_relation": true
       },
       "exercise_set": {
         "type": "ManyToManyField",
@@ -26,7 +27,8 @@ export default class SportsEquipment extends SdcModel {
         "many_to_one": false,
         "one_to_one": false,
         "related_model": "Exercise",
-        "remote_field": "equipment"
+        "remote_field": "equipment",
+        "reverse_relation": true
       },
       "id": {
         "type": "BigAutoField",
@@ -38,7 +40,8 @@ export default class SportsEquipment extends SdcModel {
         "many_to_one": null,
         "one_to_one": null,
         "related_model": null,
-        "remote_field": null
+        "remote_field": null,
+        "reverse_relation": false
       },
       "name": {
         "type": "CharField",
@@ -50,7 +53,8 @@ export default class SportsEquipment extends SdcModel {
         "many_to_one": null,
         "one_to_one": null,
         "related_model": null,
-        "remote_field": null
+        "remote_field": null,
+        "reverse_relation": false
       },
       "addition": {
         "type": "CharField",
@@ -62,7 +66,8 @@ export default class SportsEquipment extends SdcModel {
         "many_to_one": null,
         "one_to_one": null,
         "related_model": null,
-        "remote_field": null
+        "remote_field": null,
+        "reverse_relation": false
       },
       "image": {
         "type": "FileField",
@@ -75,6 +80,7 @@ export default class SportsEquipment extends SdcModel {
         "one_to_one": null,
         "related_model": null,
         "remote_field": null,
+        "reverse_relation": false,
         "max_size": 5368709120,
         "allowed_types": null
       }
@@ -83,9 +89,9 @@ export default class SportsEquipment extends SdcModel {
   constructor(data = {}) {
     super("SportsEquipment");
     this._toManyFields = [];
-    this._guests = new SdcQuerySet('UserSettings');
+    this._guests = new SdcQuerySet('UserSettings', { equipment: this.id });
     this._toManyFields.push([this._guests, 'equipment']);
-    this._exercise_set = new SdcQuerySet('Exercise');
+    this._exercise_set = new SdcQuerySet('Exercise', { equipment: this.id });
     this._toManyFields.push([this._exercise_set, 'equipment']);
     this._id = null;
     this._name = null;

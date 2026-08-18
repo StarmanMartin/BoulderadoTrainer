@@ -96,6 +96,6 @@ class UserTestCase(TestCase):
         self.assertEqual(len(plans), 1)
         sets = plans[0].exerciseset_set.all()
         self.assertEqual(len(sets), 3)
-        assert len(sets[0].exerciseelement_set.all()) == 9
-        assert len(sets[1].exerciseelement_set.all()) == 24
-        assert len(sets[2].exerciseelement_set.all()) == 9
+        assert len(sets[0].exercises.all()) == 9
+        assert len(sets[1].exercises.all()) == 24
+        assert len(sets[2].exercises.all()) == 9

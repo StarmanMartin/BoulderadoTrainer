@@ -1,4 +1,4 @@
-import {AbstractSDC, app, trigger} from 'sdc_client';
+import { AbstractSDC, app, trigger } from 'sdc_client';
 
 
 class RegisterBController extends AbstractSDC {
@@ -38,10 +38,13 @@ class RegisterBController extends AbstractSDC {
   // - onRemove                                      //
   //-------------------------------------------------//
 
-  onInit() {
-  }
 
-  onLoad($html) {
+
+  async onLoad($html) {
+    if ( this.parentController.check(this)) {
+      this.model = await this.params.model[0].settings.get();
+    }
+
     return super.onLoad($html);
   }
 

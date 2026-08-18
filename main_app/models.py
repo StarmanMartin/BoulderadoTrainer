@@ -99,14 +99,18 @@ class SdcUser(AbstractBaseUser, PermissionsMixin, SdcModel):
     is_active = models.BooleanField(default=True)
     is_staff = models.BooleanField(default=False)
     is_confirmed = models.BooleanField(default=False)
-    is_email_confirmed = models.BooleanField(default=False)
+    email_confirmed = models.BooleanField(default=False)
 
     USERNAME_FIELD = "email"
     REQUIRED_FIELDS = []
 
-    main_gym = models.ForeignKey(Gym, null=True, on_delete=models.CASCADE)
+    main_gym = models.ForeignKey(Gym, null=True, on_delete=models.SET_NULL)
 
     objects = SdcUserManager()
+
+    @property
+    def is_email_confirmed(self):
+        return self.email_confirmed
 
     def save(self, *args, **kwargs):
         is_new = self.pk is None
@@ -688,11 +692,15 @@ class ExerciseSet(models.Model, SdcModel):
 
     @classmethod
     def random_pick_exercises(cls, qs, strain, e_type = '', number_of_picks = 1):
-        total = qs.aggregate(total=Sum(strain))['total']
+        count = qs.count()
+        if count == 0:
+            # Sum() returns None on an empty queryset, which would blow up below.
+            return []
+        total = qs.aggregate(total=Sum(strain))['total'] or 0
         if e_type == 'e':
-            total += 10 * len(qs) - qs.aggregate(total=Sum('endurance_to_maximum_strength'))['total']
+            total += 10 * count - (qs.aggregate(total=Sum('endurance_to_maximum_strength'))['total'] or 0)
         elif e_type == 'm':
-            total += qs.aggregate(total=Sum('endurance_to_maximum_strength'))['total']
+            total += qs.aggregate(total=Sum('endurance_to_maximum_strength'))['total'] or 0
         res = []
         r_s = sorted(random.uniform(0, total) for i  in range(number_of_picks))
         cumulative = 0
@@ -722,7 +730,13 @@ class ExerciseSet(models.Model, SdcModel):
             max_intensity = 11
 
         all_e = Exercise.objects.filter(intensity_factor__gt=min_intensity, intensity_factor__lt=max_intensity, e_type__in=['r', 's'], **{set_type:True})
+        if not all_e.exists():
+            # No exercise matches the grade-derived intensity window; fall back to the
+            # whole set-type pool so the user still gets a workout.
+            all_e = Exercise.objects.filter(e_type__in=['r', 's'], **{set_type: True})
         exercises = cls.random_pick_exercises(all_e, exercise_day.strain_to_key(), exercise_day.e_type, pattern.number_of_exercises)
+        if not exercises:
+            raise ValueError(f"No exercise available for a '{set_type}' set - seed the Exercise table.")
         exercise_set = cls.objects.create(day=exercise_day, set_type=set_type, pattern=pattern)
         for idx, e_points in enumerate(np):
             exercise = exercises[idx % len(exercises)]

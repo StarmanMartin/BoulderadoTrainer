@@ -14,7 +14,8 @@ export default class Exercise extends SdcModel {
         "many_to_one": false,
         "one_to_one": false,
         "related_model": "ExerciseElement",
-        "remote_field": "exercise"
+        "remote_field": "exercise",
+        "reverse_relation": true
       },
       "id": {
         "type": "BigAutoField",
@@ -26,7 +27,8 @@ export default class Exercise extends SdcModel {
         "many_to_one": null,
         "one_to_one": null,
         "related_model": null,
-        "remote_field": null
+        "remote_field": null,
+        "reverse_relation": false
       },
       "name": {
         "type": "CharField",
@@ -38,7 +40,8 @@ export default class Exercise extends SdcModel {
         "many_to_one": null,
         "one_to_one": null,
         "related_model": null,
-        "remote_field": null
+        "remote_field": null,
+        "reverse_relation": false
       },
       "help_text": {
         "type": "TextField",
@@ -50,7 +53,8 @@ export default class Exercise extends SdcModel {
         "many_to_one": null,
         "one_to_one": null,
         "related_model": null,
-        "remote_field": null
+        "remote_field": null,
+        "reverse_relation": false
       },
       "image": {
         "type": "FileField",
@@ -63,6 +67,7 @@ export default class Exercise extends SdcModel {
         "one_to_one": null,
         "related_model": null,
         "remote_field": null,
+        "reverse_relation": false,
         "max_size": 5368709120,
         "allowed_types": null
       },
@@ -76,7 +81,8 @@ export default class Exercise extends SdcModel {
         "many_to_one": null,
         "one_to_one": null,
         "related_model": null,
-        "remote_field": null
+        "remote_field": null,
+        "reverse_relation": false
       },
       "strain_legs": {
         "type": "IntegerField",
@@ -88,7 +94,8 @@ export default class Exercise extends SdcModel {
         "many_to_one": null,
         "one_to_one": null,
         "related_model": null,
-        "remote_field": null
+        "remote_field": null,
+        "reverse_relation": false
       },
       "strain_core": {
         "type": "IntegerField",
@@ -100,7 +107,8 @@ export default class Exercise extends SdcModel {
         "many_to_one": null,
         "one_to_one": null,
         "related_model": null,
-        "remote_field": null
+        "remote_field": null,
+        "reverse_relation": false
       },
       "endurance_to_maximum_strength": {
         "type": "IntegerField",
@@ -112,7 +120,8 @@ export default class Exercise extends SdcModel {
         "many_to_one": null,
         "one_to_one": null,
         "related_model": null,
-        "remote_field": null
+        "remote_field": null,
+        "reverse_relation": false
       },
       "intensity_factor": {
         "type": "IntegerField",
@@ -124,7 +133,8 @@ export default class Exercise extends SdcModel {
         "many_to_one": null,
         "one_to_one": null,
         "related_model": null,
-        "remote_field": null
+        "remote_field": null,
+        "reverse_relation": false
       },
       "e_type": {
         "type": "CharField",
@@ -136,7 +146,8 @@ export default class Exercise extends SdcModel {
         "many_to_one": null,
         "one_to_one": null,
         "related_model": null,
-        "remote_field": null
+        "remote_field": null,
+        "reverse_relation": false
       },
       "warm": {
         "type": "BooleanField",
@@ -148,7 +159,8 @@ export default class Exercise extends SdcModel {
         "many_to_one": null,
         "one_to_one": null,
         "related_model": null,
-        "remote_field": null
+        "remote_field": null,
+        "reverse_relation": false
       },
       "cool": {
         "type": "BooleanField",
@@ -160,7 +172,8 @@ export default class Exercise extends SdcModel {
         "many_to_one": null,
         "one_to_one": null,
         "related_model": null,
-        "remote_field": null
+        "remote_field": null,
+        "reverse_relation": false
       },
       "main": {
         "type": "BooleanField",
@@ -172,7 +185,8 @@ export default class Exercise extends SdcModel {
         "many_to_one": null,
         "one_to_one": null,
         "related_model": null,
-        "remote_field": null
+        "remote_field": null,
+        "reverse_relation": false
       },
       "equipment": {
         "type": "ManyToManyField",
@@ -184,14 +198,15 @@ export default class Exercise extends SdcModel {
         "many_to_one": false,
         "one_to_one": false,
         "related_model": "SportsEquipment",
-        "remote_field": "exercise"
+        "remote_field": "exercise",
+        "reverse_relation": false
       }
     }
 
   constructor(data = {}) {
     super("Exercise");
     this._toManyFields = [];
-    this._used_in = new SdcQuerySet('ExerciseElement');
+    this._used_in = new SdcQuerySet('ExerciseElement', { exercise: this.id });
     this._toManyFields.push([this._used_in, 'exercise']);
     this._id = null;
     this._name = null;

@@ -5,7 +5,7 @@ import _ from 'lodash';
 
 import {TextEncoder, TextDecoder} from 'util';
 
-global.SCRIPT_OUTPUT = process.env.SCRIPT_OUTPUT.split("\n");
+global.SCRIPT_OUTPUT = process.env.SCRIPT_OUTPUT?.split("\n") ?? "";
 global.gettext = (x) => x;
 
 if (!File.prototype.arrayBuffer) {

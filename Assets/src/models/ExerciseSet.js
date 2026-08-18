@@ -14,7 +14,8 @@ export default class ExerciseSet extends SdcModel {
         "many_to_one": false,
         "one_to_one": false,
         "related_model": "ExerciseElement",
-        "remote_field": "exerciseSet"
+        "remote_field": "exerciseSet",
+        "reverse_relation": true
       },
       "id": {
         "type": "BigAutoField",
@@ -26,7 +27,8 @@ export default class ExerciseSet extends SdcModel {
         "many_to_one": null,
         "one_to_one": null,
         "related_model": null,
-        "remote_field": null
+        "remote_field": null,
+        "reverse_relation": false
       },
       "start_time": {
         "type": "DateTimeField",
@@ -38,7 +40,8 @@ export default class ExerciseSet extends SdcModel {
         "many_to_one": null,
         "one_to_one": null,
         "related_model": null,
-        "remote_field": null
+        "remote_field": null,
+        "reverse_relation": false
       },
       "set_type": {
         "type": "CharField",
@@ -50,7 +53,8 @@ export default class ExerciseSet extends SdcModel {
         "many_to_one": null,
         "one_to_one": null,
         "related_model": null,
-        "remote_field": null
+        "remote_field": null,
+        "reverse_relation": false
       },
       "day": {
         "type": "ForeignKey",
@@ -62,7 +66,8 @@ export default class ExerciseSet extends SdcModel {
         "many_to_one": true,
         "one_to_one": false,
         "related_model": "ExercisePlan",
-        "remote_field": "exerciseset"
+        "remote_field": "exerciseset",
+        "reverse_relation": false
       },
       "pattern": {
         "type": "ForeignKey",
@@ -74,14 +79,15 @@ export default class ExerciseSet extends SdcModel {
         "many_to_one": true,
         "one_to_one": false,
         "related_model": "WorkoutPattern",
-        "remote_field": "exerciseset"
+        "remote_field": "exerciseset",
+        "reverse_relation": false
       }
     }
 
   constructor(data = {}) {
     super("ExerciseSet");
     this._toManyFields = [];
-    this._exercises = new SdcQuerySet('ExerciseElement');
+    this._exercises = new SdcQuerySet('ExerciseElement', { exerciseSet: this.id });
     this._toManyFields.push([this._exercises, 'exerciseSet']);
     this._id = null;
     this._start_time = null;
