@@ -69,12 +69,18 @@ exports.bundle = series(copy_statics, sdc_default_bundle_factory(webpack_bundle)
 exports.bundle_dev = series(copy_statics, sdc_clean, sdc_pre_compile_javascript, copy_js_dev_bundle, sdc_clean);
 exports.watch_scss = sdc_watch_scss;
 exports.watch_webpack = sdc_watch_webpack_factory(webpack_javascript);
-
+let browserSync;
 exports.develop = series(function (done) {
+  browserSync = require('browser-sync').create();
+  browserSync.init({
+    proxy: 'http://localhost:8000',
+    open: false,
+    ws: true,
+  });
   process.env.NODE_ENV = 'development';
   process.env.BABEL_ENV = 'development';
   done();
 }, copy_statics, sdc_default_build_factory(webpack_javascript), parallel(
   sdc_watch_scss,
-  sdc_watch_webpack_factory(webpack_javascript)
+  sdc_watch_webpack_factory(webpack_javascript, ()=> browserSync.reload())
 ));

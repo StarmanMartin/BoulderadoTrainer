@@ -43,11 +43,11 @@ class CalenderViewController extends AbstractSDC {
   //-------------------------------------------------//
 
   onInit() {
-    const id  = sdcUser.user.id;
-    this.model = this.querySet('UserSettings', { user__id: id });
+    this.model = sdcUser.user.settings;
   }
 
   onLoad($html) {
+    this.onInit();
     return super.onLoad($html);
   }
 

@@ -7,14 +7,14 @@ from django.contrib.auth.base_user import AbstractBaseUser, BaseUserManager
 from django.contrib.auth.models import PermissionsMixin
 from django.core.exceptions import ObjectDoesNotExist
 from django.core.validators import MinValueValidator, MaxValueValidator
-from django.db.models import Sum
+from django.db.models import Sum, QuerySet
 from django.utils import timezone
 from sdc_core.sdc_extentions.models import SdcModel
 from sdc_core.sdc_extentions.forms import AbstractSearchForm
 from django.template.loader import render_to_string
 from sdc_core.sdc_extentions.search import handle_search_form
 from django.db import models
-from django.utils.translation import gettext_lazy as _
+from django.utils.translation import gettext_lazy as _, get_language
 from sdc_user.models import SdcUser as AbstractSdcUser
 
 from main_app.options import WORKOUT_SET_TYPE, WORKOUT_TYPE, STRAIN, TIME_CHOICES, FONT_GRADES, FONT_GRADES_CHOICES, UIAA_GRADES, UIAA_GRADES_CHOICES
@@ -133,6 +133,11 @@ class SdcUser(AbstractBaseUser, PermissionsMixin, SdcModel):
         edit_form = "main_app.forms.SdcUserChangeForm"
         create_form = "main_app.forms.SdcUserCreationForm"
         html_detail_template = "main_app/models/SdcUser/SdcUser_details.html"
+
+
+        @classmethod
+        def on_disconnected(cls, qs: QuerySet):
+            qs.filter(is_confirmed = False).delete()
 
     @classmethod
     def render(cls, template_name, context=None, request=None, using=None):
@@ -468,8 +473,10 @@ class ExerciseDay(models.Model, SdcModel):
 
 
 class Exercise(models.Model, SdcModel):
-    name = models.CharField(_('Name'), max_length=255, unique=True)
-    help_text = models.TextField(_('Help text'), default='', blank=True)
+    name_en = models.CharField(_('Name'), max_length=255, unique=True)
+    help_text_en = models.TextField(_('Help text'), default='', blank=True)
+    name_de = models.CharField(_('Name (DE)'), max_length=255, default='', blank=True)
+    help_text_de = models.TextField(_('Help text (DE)'), default='', blank=True)
     equipment = models.ManyToManyField(SportsEquipment, blank=True)
     image = models.ImageField(_('Image'), upload_to="exercises/", null=True, blank=True)
     strain_arms = models.IntegerField(validators=[MinValueValidator(0), MaxValueValidator(10)])
@@ -488,6 +495,24 @@ class Exercise(models.Model, SdcModel):
     warm = models.BooleanField(default=True)
     cool = models.BooleanField(default=True)
     main = models.BooleanField(default=True)
+
+
+    @property
+    def help_text(self):
+        language = get_language()
+        if language == 'de':
+            return self.help_text_de
+
+        return self.help_text_en
+
+
+    @property
+    def name(self):
+        language = get_language()
+        if language == 'de':
+            return self.name_de
+
+        return self.name_en
 
     def points(self, exercise_type: Optional[Literal['endurance', 'maximum_strength']] = None,
                strain: Optional[Literal['arms', 'legs', 'core']] = None):

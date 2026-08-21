@@ -18,6 +18,10 @@ if not DEBUG:
     CSRF_TRUSTED_ORIGINS = [urlunparse(x) for x in hosts]
 else:
     ALLOWED_HOSTS = ['*']
+    CSRF_TRUSTED_ORIGINS = [
+        "http://localhost:3000",
+        "http://127.0.0.1:3000",
+    ]
 
 if 'VERSION' not in locals():
     VERSION = 0.0

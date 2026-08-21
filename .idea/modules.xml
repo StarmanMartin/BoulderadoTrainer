@@ -2,7 +2,7 @@
 <project version="4">
   <component name="ProjectModuleManager">
     <modules>
-      <module fileurl="file://$PROJECT_DIR$/.idea/BoulderadoTrainer.iml" filepath="$PROJECT_DIR$/.idea/BoulderadoTrainer.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/boulderadotrainer.iml" filepath="$PROJECT_DIR$/.idea/boulderadotrainer.iml" />
     </modules>
   </component>
 </project>

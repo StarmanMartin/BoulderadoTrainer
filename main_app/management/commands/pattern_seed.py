@@ -1,16 +1,32 @@
 import os
-import re
 import shutil
 
 from django.core.files import File
 from django.core.management import call_command
 from django.core.management.base import BaseCommand
 from django.contrib.auth import get_user_model
+from django.utils.text import slugify
 
-from main_app.management.commands.utils.strtchings import all_stretches
 from main_app.models import WorkoutPattern, Exercise  # your models here
 
 User = get_user_model()
+
+FIXTURE_MEDIA = 'main_app/fixtures/media/exercises'
+
+
+def find_exercise_image(name):
+    """Return the illustration for `name`, or None if there isn't one.
+
+    Never invents an image. A stretch with no artwork is left with an empty
+    ImageField so it shows up as missing instead of silently rendering an
+    unrelated picture.
+    """
+    slug = slugify(name)
+    for candidate in (f'{slug}.png', f'{slug.replace("-", "_")}.png'):
+        path = os.path.join(FIXTURE_MEDIA, candidate)
+        if os.path.exists(path):
+            return path
+    return None
 
 
 def fill_pattern():
@@ -22,29 +38,10 @@ def fill_pattern():
         ex.warm = (ex.points(exercise_type='maximum_strength') < 300 and ex.points('endurance') < 400)
         ex.save()
 
-    for str_ex in all_stretches['stretches']:
-        try:
-            ex = Exercise.objects.get(name=str_ex['name'])
-        except Exercise.DoesNotExist:
-            ex = Exercise(name=str_ex['name'])
-            img_name = re.sub(r'\W', '_', str_ex['name'].lower()) + '.png'
-            img_path = f'main_app/fixtures/media/exercises/{img_name}'
-            if not os.path.exists(img_path):
-                shutil.copy('main_app/fixtures/media/exercises/Jim.png', img_path)
-            with open(img_path, "rb") as f:
-                ex.image.save(img_name, File(f), save=False)
+    missing_images = []
 
-        ex.help_text = "\n".join(f"{i + 1}) {desc}" for i, desc in enumerate(str_ex['instructions']))
-        ex.strain_arms = str_ex['arm']
-        ex.strain_legs = str_ex['leg']
-        ex.strain_core = str_ex['core']
-        ex.endurance_to_maximum_strength = 0
-        ex.intensity_factor = 1
-        ex.e_type = 's'
-        ex.warm = False
-        ex.cool = True
-        ex.main = False
-        ex.save()
+    for name in missing_images:
+        print(f'pattern_seed: no illustration found for "{name}" - saved without an image')
 
     warm_cool_patern = [
         (["1"] * 8, ["1"] * 3),

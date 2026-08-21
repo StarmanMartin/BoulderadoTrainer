@@ -38,13 +38,8 @@ class SettingsEditorController extends AbstractSDC {
     // - onRemove                                      //
     //-------------------------------------------------//
 
-    onInit() {
-        const userId = sdcUser.user.pk;
-        this.pk = -99;
-        this.model = this.querySet('UserSettings', {user__id: userId});
-    }
-
     onLoad($html) {
+        this.model = sdcUser.user.settings
         return super.onLoad($html);
     }
 

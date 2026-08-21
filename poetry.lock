@@ -1101,14 +1101,14 @@ type = ["importlib_metadata (>=7.0.2) ; python_version < \"3.10\"", "jaraco.deve
 
 [[package]]
 name = "simpledomcontrol"
-version = "0.158.6"
+version = "0.158.7"
 description = "Simple DOM control -> a django MVC framework"
 optional = false
 python-versions = "<4.0,>=3.13"
 groups = ["main"]
 files = [
-    {file = "simpledomcontrol-0.158.6-py3-none-any.whl", hash = "sha256:5012eb549614ae280bf80429bfdbdf84ede0e899aaa6e8f2c4659e56d7d867cb"},
-    {file = "simpledomcontrol-0.158.6.tar.gz", hash = "sha256:2d76ffc575df8f25fa7b272218251346d4475382c33435537c8090477c81729e"},
+    {file = "simpledomcontrol-0.158.7-py3-none-any.whl", hash = "sha256:67124a4a9e4ecad24a80d627cd1fda012e5976e62787de52835953bdad42a5b6"},
+    {file = "simpledomcontrol-0.158.7.tar.gz", hash = "sha256:4ba927be526712a8528e74779a821b1596f391aa77711a478235995555fca26b"},
 ]
 
 [package.dependencies]
@@ -1284,4 +1284,4 @@ testing = ["coverage[toml]", "zope.event", "zope.testing"]
 [metadata]
 lock-version = "2.1"
 python-versions = "<4.0,>=3.13"
-content-hash = "2dc63c3d448a4eda17a5ac1fa44bb48ef8d6a5ce5eb604e213ff890ffb4a029e"
+content-hash = "9fe4dcbf262558c01dea0f30eac850fa8e3f5f24b285c244618ee3391909b543"

@@ -22,6 +22,7 @@ module.exports = (filepaths) => {
     },
     entry,
     output: {
+      publicPath: '/static/',
       filename: '[name].js'
     },
     module: {

@@ -39,13 +39,14 @@ class ExerciseDayOverviewController extends AbstractSDC {
     // - onRemove                                      //
     //-------------------------------------------------//
 
-    onInit(pk) {
+    onInit({ pk }) {
       this.pk = pk;
       this.model = this.querySet('ExerciseDay',  {pk});
 
     }
 
     onLoad($html) {
+        this.onInit(this.params);
         return super.onLoad($html);
     }
 

@@ -39,9 +39,6 @@ class CalenderEntryController extends AbstractSDC {
   // - onRemove                                      //
   //-------------------------------------------------//
 
-  onInit(id) {
-  }
-
   onLoad($html) {
     return super.onLoad($html);
   }

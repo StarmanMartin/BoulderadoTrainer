@@ -55,21 +55,11 @@ class SdcUserChangeForm(forms.ModelForm):
             "is_confirmed": forms.HiddenInput()
         }
 
-    def clean_password2(self):
-        password1 = self.cleaned_data.get("password1")
-        password2 = self.cleaned_data.get("password2")
-        if password1 and password2 and password1 != password2:
-            raise forms.ValidationError("Passwords don’t match")
-        return password2
-
     def __init__(self, *args, **kwargs):
 
         super().__init__(*args, **kwargs)
         instance = kwargs.get("instance")
         if instance and not instance.is_confirmed:
-            self.fields['password1'] = forms.CharField(label="Password", required=False, widget=forms.PasswordInput)
-            self.fields['password2'] = forms.CharField(label="Confirm Password", required=False,
-                                                       widget=forms.PasswordInput)
             del self.fields['password']
         else:
             self.fields['password'].widget.user = instance
@@ -79,9 +69,6 @@ class SdcUserChangeForm(forms.ModelForm):
             send_confirm_email(self.instance)
 
         user = super().save(commit=False)
-        new_pw = self.cleaned_data["password1"]
-        if not self.instance.is_confirmed and new_pw:
-            user.set_password()
         if commit:
             user.save()
         return user
