@@ -34,7 +34,6 @@ def fill_pattern():
     shutil.copytree('main_app/fixtures/media/exercises', 'media/exercises', dirs_exist_ok=True)
 
     for ex in Exercise.objects.all():
-        ex.cool = False
         ex.warm = (ex.points(exercise_type='maximum_strength') < 300 and ex.points('endurance') < 400)
         ex.save()
 
@@ -43,32 +42,29 @@ def fill_pattern():
     for name in missing_images:
         print(f'pattern_seed: no illustration found for "{name}" - saved without an image')
 
-    warm_cool_patern = [
+    main_patern = [
         (["1"] * 8, ["1"] * 3),
         (["1"] * 8, ["1"] * 4),
         (["1"] * 4, ["1", "2", "3", "1", "2", "3"]),
         (["1"] * 4, ["2", "2", "3", "4", "4"]),
     ]
 
-    for i, (p, r) in enumerate(warm_cool_patern):
+    for i, (p, r) in enumerate(main_patern):
         p, c = WorkoutPattern.objects.get_or_create(pattern=','.join(p), repetition=','.join(r))
-        p.warm = False
-        p.cool = False
         p.main = True
         p.save()
 
-    main_patern = [
+    warm_cool_patern = [
         (["1"] * 9, ["1"]),
         (["1"] * 4, ["1"] * 4),
         (["1"] * 6, ["1", "2", "3"]),
         (["1"] * 4, ["2", "2", "3", "4", "4"]),
     ]
 
-    for i, (p, r) in enumerate(main_patern):
+    for i, (p, r) in enumerate(warm_cool_patern):
         p, c = WorkoutPattern.objects.get_or_create(pattern=','.join(p), repetition=','.join(r))
         p.warm = True
         p.cool = True
-        p.main = False
         p.save()
 
 

@@ -4,53 +4,47 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="730baa53-9b79-4e80-933c-aec347f7aabb" name="Changes" comment="update SDC">
-      <change afterPath="$PROJECT_DIR$/.idea/pyProjectModel.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/main_app/management/commands/clean_exercises.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/BoulderadoTrainer.iml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/boulderadotrainer.iml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/modules.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/modules.xml" afterDir="false" />
+    <list default="true" id="730baa53-9b79-4e80-933c-aec347f7aabb" name="Changes" comment="Reported images&#10;Fixed register">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/gulpfile.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/gulpfile.jsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/webpack.config/webpack.default.config.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/webpack.config/webpack.default.config.jsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/BoulderadoTrainer/settings.py" beforeDir="false" afterPath="$PROJECT_DIR$/BoulderadoTrainer/settings.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/Assets/src/main_app/controller/calender_entry/calender_entry.js" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/Assets/src/main_app/controller/calender_entry/calender_entry.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/Assets/src/main_app/controller/calender_view/calender_view.js" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/Assets/src/main_app/controller/calender_view/calender_view.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/Assets/src/main_app/controller/exercise_day_overview/exercise_day_overview.js" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/Assets/src/main_app/controller/exercise_day_overview/exercise_day_overview.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/Assets/src/main_app/controller/settings_editor/settings_editor.js" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/Assets/src/main_app/controller/settings_editor/settings_editor.js" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/main_app/fixtures/Exercise.json" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/fixtures/Exercise.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/fixtures/media/exercises/ankle_mobility_stretch_7wvhgN6.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/fixtures/media/exercises/butterfly_stretch_7658DRv.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/fixtures/media/exercises/calf_stretch__wall__Z3kXdNY.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/fixtures/media/exercises/cat_cow_stretch_KHALYDf.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/fixtures/media/exercises/chest_doorway_stretch_MxMPeMy.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/fixtures/media/exercises/child_s_pose_F1aoXNe.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/fixtures/media/exercises/cobra_stretch_sd3LxUK.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/fixtures/media/exercises/glute___figure_4_stretch_CCuWfaJ.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/fixtures/media/exercises/hamstring_forward_fold_90QtVUS.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/fixtures/media/exercises/hip_flexor_lunge_stretch_GMr2D1c.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/fixtures/media/exercises/it_band_stretch_aoHlBLN.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/fixtures/media/exercises/knee-pull-up.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/main_app/fixtures/media/exercises/ankle-mobility-stretch.png" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/fixtures/media/exercises/ankle-mobility-stretch.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/main_app/fixtures/media/exercises/bench-dip.png" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/fixtures/media/exercises/bench-dip.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/main_app/fixtures/media/exercises/butterfly-stretch.png" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/fixtures/media/exercises/butterfly-stretch.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/main_app/fixtures/media/exercises/calf-stretch-wall.png" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/fixtures/media/exercises/calf-stretch-wall.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/main_app/fixtures/media/exercises/cat-cow-stretch.png" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/fixtures/media/exercises/cat-cow-stretch.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/main_app/fixtures/media/exercises/chair-squat.png" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/fixtures/media/exercises/chair-squat.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/main_app/fixtures/media/exercises/chest-doorway-stretch.png" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/fixtures/media/exercises/chest-doorway-stretch.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/main_app/fixtures/media/exercises/childs-pose.png" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/fixtures/media/exercises/childs-pose.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/main_app/fixtures/media/exercises/cobra-stretch.png" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/fixtures/media/exercises/cobra-stretch.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/main_app/fixtures/media/exercises/crunches.PNG" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/main_app/fixtures/media/exercises/deep-squat.png" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/fixtures/media/exercises/deep-squat.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/main_app/fixtures/media/exercises/glute-bridge.png" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/fixtures/media/exercises/glute-bridge.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/main_app/fixtures/media/exercises/glute-figure-4-stretch.png" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/fixtures/media/exercises/glute-figure-4-stretch.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/main_app/fixtures/media/exercises/hamstring-forward-fold.png" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/fixtures/media/exercises/hamstring-forward-fold.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/main_app/fixtures/media/exercises/hip-flexor-lunge-stretch.png" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/fixtures/media/exercises/hip-flexor-lunge-stretch.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/main_app/fixtures/media/exercises/it-band-stretch.png" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/fixtures/media/exercises/it-band-stretch.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/main_app/fixtures/media/exercises/jumping-jackcs.PNG" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/main_app/fixtures/media/exercises/knee-push-up.png" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/fixtures/media/exercises/knee-push-up.png" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/main_app/fixtures/media/exercises/knees-up.png" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/fixtures/media/exercises/knees-up.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/fixtures/media/exercises/neck_side_stretch_PLdgzd8.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/fixtures/media/exercises/quadriceps_stretch_n1C54Jf.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/fixtures/media/exercises/seated_spinal_twist_180cN5L.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/fixtures/media/exercises/shoulder_cross_body_stretch_sjj8L5y.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/fixtures/media/exercises/single_leg_hamstring_stretch_pvwbL7w.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/fixtures/media/exercises/standing_side_stretch_yKf7ItI.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/fixtures/media/exercises/triceps_overhead_stretch_5VrkeoO.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/fixtures/media/exercises/upper_trapezius_stretch_gb9UdC4.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/fixtures/media/exercises/wrist___forearm_stretch_WcFmD7k.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/forms.py" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/forms.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/main_app/fixtures/media/exercises/lounches.PNG" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/main_app/fixtures/media/exercises/neck-side-stretch.png" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/fixtures/media/exercises/neck-side-stretch.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/main_app/fixtures/media/exercises/plank.png" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/fixtures/media/exercises/plank.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/main_app/fixtures/media/exercises/pull-up-bar.png" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/fixtures/media/exercises/pull-up-bar.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/main_app/fixtures/media/exercises/push-up.png" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/fixtures/media/exercises/push-up.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/main_app/fixtures/media/exercises/quadriceps-stretch.png" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/fixtures/media/exercises/quadriceps-stretch.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/main_app/fixtures/media/exercises/seated-spinal-twist.png" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/fixtures/media/exercises/seated-spinal-twist.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/main_app/fixtures/media/exercises/shoulder-cross-body-stretch.png" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/fixtures/media/exercises/shoulder-cross-body-stretch.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/main_app/fixtures/media/exercises/single-leg-hamstring-stretch.png" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/fixtures/media/exercises/single-leg-hamstring-stretch.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/main_app/fixtures/media/exercises/sit-ups.PNG" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/main_app/fixtures/media/exercises/split-squat.png" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/fixtures/media/exercises/split-squat.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/main_app/fixtures/media/exercises/squats.PNG" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/main_app/fixtures/media/exercises/standing-side-stretch.png" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/fixtures/media/exercises/standing-side-stretch.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/main_app/fixtures/media/exercises/superman.png" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/fixtures/media/exercises/superman.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/main_app/fixtures/media/exercises/triceps-overhead-stretch.png" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/fixtures/media/exercises/triceps-overhead-stretch.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/main_app/fixtures/media/exercises/upper-trapezius-stretch.png" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/fixtures/media/exercises/upper-trapezius-stretch.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/main_app/fixtures/media/exercises/wrist-forearm-stretch.png" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/fixtures/media/exercises/wrist-forearm-stretch.png" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/main_app/management/commands/pattern_seed.py" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/management/commands/pattern_seed.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/management/commands/utils/strtchings.py" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/main_app/models.py" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/models.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/templates/main_app/models/Gym/Gym_search_select.html" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/templates/main_app/models/Gym/Gym_search_select.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/package-lock.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/package.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/poetry.lock" beforeDir="false" afterPath="$PROJECT_DIR$/poetry.lock" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pyproject.toml" beforeDir="false" afterPath="$PROJECT_DIR$/pyproject.toml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/yarn.lock" beforeDir="false" afterPath="$PROJECT_DIR$/yarn.lock" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -63,7 +57,7 @@
     <option name="myModuleName" value="BoulderadoTrainer" />
   </component>
   <component name="EmbeddingIndexingInfo">
-    <option name="cachedIndexableFilesCount" value="380" />
+    <option name="cachedIndexableFilesCount" value="410" />
   </component>
   <component name="FileTemplateManagerImpl">
     <option name="RECENT_TEMPLATES">
@@ -83,60 +77,60 @@
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
       <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0" />
-      <entry key="S2" value="1.0" />
-      <entry key="S5" value="1.0" />
-      <entry key="S10" value="1.0" />
-      <entry key="S30" value="1.0" />
-      <entry key="S60" value="1.0000000001293259" />
-      <entry key="M2" value="1.0000160819219557" />
-      <entry key="M5" value="1.0183876669066017" />
-      <entry key="M10" value="1.2293971143098188" />
-      <entry key="M15" value="1.7659838104440584" />
-      <entry key="M30" value="5.898450697872525" />
-      <entry key="H1" value="20.703625632048265" />
-      <entry key="H2" value="49.88271576932109" />
-      <entry key="H4" value="89.68011420863353" />
-      <entry key="D1" value="197.77906005193321" />
-      <entry key="W1" value="356.6288707090684" />
+      <entry key="MS500" value="1.0003195920705488" />
+      <entry key="S2" value="1.3409459322296942" />
+      <entry key="S5" value="3.091398019068048" />
+      <entry key="S10" value="5.036179355145157" />
+      <entry key="S30" value="7.350255578427694" />
+      <entry key="S60" value="8.136734781373674" />
+      <entry key="M2" value="8.657877111274074" />
+      <entry key="M5" value="9.230179452864542" />
+      <entry key="M10" value="9.740755426545714" />
+      <entry key="M15" value="10.561686085028372" />
+      <entry key="M30" value="14.618310199955804" />
+      <entry key="H1" value="26.80671714153533" />
+      <entry key="H2" value="54.42217484014689" />
+      <entry key="H4" value="96.69246781477021" />
+      <entry key="D1" value="216.80789806148283" />
+      <entry key="W1" value="380.86495164329426" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="0.0" />
-      <entry key="S2" value="0.0" />
-      <entry key="S5" value="0.0" />
-      <entry key="S10" value="3.0025530735308707E-169" />
-      <entry key="S30" value="1.0923765348810536E-56" />
-      <entry key="S60" value="1.7348551558852117E-28" />
-      <entry key="M2" value="2.6014808487774477E-14" />
-      <entry key="M5" value="9.33788320565387E-6" />
-      <entry key="M10" value="0.006808923122289072" />
-      <entry key="M15" value="0.06214644849100316" />
-      <entry key="M30" value="0.6114664527651597" />
-      <entry key="H1" value="2.2179703301649707" />
-      <entry key="H2" value="4.8473733395483505" />
-      <entry key="H4" value="8.38119615681407" />
-      <entry key="D1" value="20.304632560399405" />
-      <entry key="W1" value="31.974050555699286" />
+      <entry key="MS100" value="2.9080735367655946E-166" />
+      <entry key="MS500" value="7.811259698091658E-34" />
+      <entry key="S2" value="5.2866464711739926E-9" />
+      <entry key="S5" value="4.889586209528115E-4" />
+      <entry key="S10" value="0.022112412055073877" />
+      <entry key="S30" value="0.2821691565408855" />
+      <entry key="S60" value="0.568377732120027" />
+      <entry key="M2" value="0.9242992432228153" />
+      <entry key="M5" value="1.4022214704825082" />
+      <entry key="M10" value="1.6606791288656797" />
+      <entry key="M15" value="1.7660104574025117" />
+      <entry key="M30" value="1.9998883908385805" />
+      <entry key="H1" value="2.934095825733186" />
+      <entry key="H2" value="5.218608905868985" />
+      <entry key="H4" value="8.847261657743363" />
+      <entry key="D1" value="21.636951956301377" />
+      <entry key="W1" value="33.82192740355957" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.7269862586601552" />
-      <entry key="MS500" value="0.9382211965006712" />
-      <entry key="S2" value="0.9841840220338002" />
-      <entry key="S5" value="0.99364333555883" />
-      <entry key="S10" value="0.9968166007640673" />
-      <entry key="S30" value="0.9989377389223099" />
-      <entry key="S60" value="0.9994687284656689" />
-      <entry key="M2" value="0.999750409450482" />
-      <entry key="M5" value="1.01829005420145" />
-      <entry key="M10" value="1.2361273926359713" />
-      <entry key="M15" value="1.8279470692064606" />
-      <entry key="M30" value="6.509011996537732" />
-      <entry key="H1" value="22.919446511229143" />
-      <entry key="H2" value="54.72676624063542" />
-      <entry key="H4" value="98.0564833106358" />
-      <entry key="D1" value="218.08051234956721" />
-      <entry key="W1" value="388.60226927075735" />
+      <entry key="MS100" value="0.9592641193252643" />
+      <entry key="MS500" value="0.9920335117514308" />
+      <entry key="S2" value="1.3379719670134516" />
+      <entry key="S5" value="3.088758944240648" />
+      <entry key="S10" value="5.0545831631973615" />
+      <entry key="S30" value="7.626339210163016" />
+      <entry key="S60" value="8.699444954049703" />
+      <entry key="M2" value="9.577452383445996" />
+      <entry key="M5" value="10.629293277539132" />
+      <entry key="M10" value="11.399511149291188" />
+      <entry key="M15" value="12.326300446256788" />
+      <entry key="M30" value="16.617252267060266" />
+      <entry key="H1" value="29.73944049630113" />
+      <entry key="H2" value="59.63834469866922" />
+      <entry key="H4" value="105.53566895045006" />
+      <entry key="D1" value="238.44175561993472" />
+      <entry key="W1" value="414.6862275251269" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -347,13 +341,13 @@
       <method v="2" />
     </configuration>
     <list>
-      <item itemvalue="Django Server.BoulderadoTrainer" />
-      <item itemvalue="npm.sdc_test" />
-      <item itemvalue="npm.develop" />
       <item itemvalue="Python.Export Exercises" />
       <item itemvalue="Python.insert seed" />
       <item itemvalue="Python.make js models" />
       <item itemvalue="Python.playground" />
+      <item itemvalue="Django Server.BoulderadoTrainer" />
+      <item itemvalue="npm.develop" />
+      <item itemvalue="npm.sdc_test" />
     </list>
     <recent_temporary>
       <list>
@@ -397,7 +391,8 @@
       <workItem from="1787145442210" duration="731000" />
       <workItem from="1787200507226" duration="2927000" />
       <workItem from="1787225293944" duration="1175000" />
-      <workItem from="1787284198410" duration="5869000" />
+      <workItem from="1787284198410" duration="7600000" />
+      <workItem from="1787294424999" duration="2822000" />
     </task>
     <task id="LOCAL-00001" summary="Added exercises&#10;Update SDC&#10;Update Calender">
       <option name="closed" value="true" />
@@ -471,7 +466,15 @@
       <option name="project" value="LOCAL" />
       <updated>1787049880469</updated>
     </task>
-    <option name="localTasksCounter" value="10" />
+    <task id="LOCAL-00010" summary="Reported images&#10;Fixed register">
+      <option name="closed" value="true" />
+      <created>1787291414301</created>
+      <option name="number" value="00010" />
+      <option name="presentableId" value="LOCAL-00010" />
+      <option name="project" value="LOCAL" />
+      <updated>1787291414301</updated>
+    </task>
+    <option name="localTasksCounter" value="11" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -482,7 +485,8 @@
     <MESSAGE value="Update SDC&#10;Update Calender" />
     <MESSAGE value="before update" />
     <MESSAGE value="update SDC" />
-    <option name="LAST_COMMIT_MESSAGE" value="update SDC" />
+    <MESSAGE value="Reported images&#10;Fixed register" />
+    <option name="LAST_COMMIT_MESSAGE" value="Reported images&#10;Fixed register" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

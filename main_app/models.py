@@ -632,9 +632,9 @@ class WorkoutPattern(models.Model):
     pattern = models.CharField(max_length=255)
     repetition = models.CharField(max_length=255, default="1")
     pause = models.IntegerField(default=100)
-    warm = models.BooleanField(default=True)
-    cool = models.BooleanField(default=True)
-    main = models.BooleanField(default=True)
+    warm = models.BooleanField(default=False)
+    cool = models.BooleanField(default=False)
+    main = models.BooleanField(default=False)
 
     class Meta:
         unique_together = ("pattern", "repetition")
@@ -749,7 +749,7 @@ class ExerciseSet(models.Model, SdcModel):
         if set_type == 'main':
             current_state = max(user_settings.bouldering_grade / len(FONT_GRADES), user_settings.climbing_grade / len(UIAA_GRADES))
             mid_intensity_factor = math.floor((current_state * 10) + 0.5)
-            min_intensity, max_intensity = max(0, mid_intensity_factor - 3), min(11, mid_intensity_factor + 3)
+            min_intensity, max_intensity = max(0, mid_intensity_factor - 2), min(11, mid_intensity_factor +  2)
         else:
             min_intensity = 0
             max_intensity = 11
