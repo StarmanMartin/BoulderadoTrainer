@@ -4,47 +4,12 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="730baa53-9b79-4e80-933c-aec347f7aabb" name="Changes" comment="Reported images&#10;Fixed register">
+    <list default="true" id="730baa53-9b79-4e80-933c-aec347f7aabb" name="Changes" comment="New images">
+      <change afterPath="$PROJECT_DIR$/main_app/management/commands/create_exercises_sheet.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/fixtures/Exercise.json" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/fixtures/Exercise.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/fixtures/media/exercises/ankle-mobility-stretch.png" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/fixtures/media/exercises/ankle-mobility-stretch.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/fixtures/media/exercises/bench-dip.png" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/fixtures/media/exercises/bench-dip.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/fixtures/media/exercises/butterfly-stretch.png" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/fixtures/media/exercises/butterfly-stretch.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/fixtures/media/exercises/calf-stretch-wall.png" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/fixtures/media/exercises/calf-stretch-wall.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/fixtures/media/exercises/cat-cow-stretch.png" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/fixtures/media/exercises/cat-cow-stretch.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/fixtures/media/exercises/chair-squat.png" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/fixtures/media/exercises/chair-squat.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/fixtures/media/exercises/chest-doorway-stretch.png" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/fixtures/media/exercises/chest-doorway-stretch.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/fixtures/media/exercises/childs-pose.png" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/fixtures/media/exercises/childs-pose.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/fixtures/media/exercises/cobra-stretch.png" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/fixtures/media/exercises/cobra-stretch.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/fixtures/media/exercises/crunches.PNG" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/fixtures/media/exercises/deep-squat.png" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/fixtures/media/exercises/deep-squat.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/fixtures/media/exercises/glute-bridge.png" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/fixtures/media/exercises/glute-bridge.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/fixtures/media/exercises/glute-figure-4-stretch.png" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/fixtures/media/exercises/glute-figure-4-stretch.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/fixtures/media/exercises/hamstring-forward-fold.png" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/fixtures/media/exercises/hamstring-forward-fold.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/fixtures/media/exercises/hip-flexor-lunge-stretch.png" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/fixtures/media/exercises/hip-flexor-lunge-stretch.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/fixtures/media/exercises/it-band-stretch.png" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/fixtures/media/exercises/it-band-stretch.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/fixtures/media/exercises/jumping-jackcs.PNG" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/fixtures/media/exercises/knee-push-up.png" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/fixtures/media/exercises/knee-push-up.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/fixtures/media/exercises/knees-up.png" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/fixtures/media/exercises/knees-up.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/fixtures/media/exercises/lounches.PNG" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/fixtures/media/exercises/neck-side-stretch.png" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/fixtures/media/exercises/neck-side-stretch.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/fixtures/media/exercises/plank.png" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/fixtures/media/exercises/plank.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/fixtures/media/exercises/pull-up-bar.png" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/fixtures/media/exercises/pull-up-bar.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/fixtures/media/exercises/push-up.png" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/fixtures/media/exercises/push-up.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/fixtures/media/exercises/quadriceps-stretch.png" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/fixtures/media/exercises/quadriceps-stretch.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/fixtures/media/exercises/seated-spinal-twist.png" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/fixtures/media/exercises/seated-spinal-twist.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/fixtures/media/exercises/shoulder-cross-body-stretch.png" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/fixtures/media/exercises/shoulder-cross-body-stretch.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/fixtures/media/exercises/single-leg-hamstring-stretch.png" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/fixtures/media/exercises/single-leg-hamstring-stretch.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/fixtures/media/exercises/sit-ups.PNG" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/fixtures/media/exercises/split-squat.png" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/fixtures/media/exercises/split-squat.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/fixtures/media/exercises/squats.PNG" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/fixtures/media/exercises/standing-side-stretch.png" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/fixtures/media/exercises/standing-side-stretch.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/fixtures/media/exercises/superman.png" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/fixtures/media/exercises/superman.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/fixtures/media/exercises/triceps-overhead-stretch.png" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/fixtures/media/exercises/triceps-overhead-stretch.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/fixtures/media/exercises/upper-trapezius-stretch.png" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/fixtures/media/exercises/upper-trapezius-stretch.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/fixtures/media/exercises/wrist-forearm-stretch.png" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/fixtures/media/exercises/wrist-forearm-stretch.png" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/main_app/management/commands/pattern_seed.py" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/management/commands/pattern_seed.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/main_app/models.py" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/models.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/main_app/tests.py" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/tests.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -57,7 +22,7 @@
     <option name="myModuleName" value="BoulderadoTrainer" />
   </component>
   <component name="EmbeddingIndexingInfo">
-    <option name="cachedIndexableFilesCount" value="410" />
+    <option name="cachedIndexableFilesCount" value="412" />
   </component>
   <component name="FileTemplateManagerImpl">
     <option name="RECENT_TEMPLATES">
@@ -76,61 +41,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0003195920705488" />
-      <entry key="S2" value="1.3409459322296942" />
-      <entry key="S5" value="3.091398019068048" />
-      <entry key="S10" value="5.036179355145157" />
-      <entry key="S30" value="7.350255578427694" />
-      <entry key="S60" value="8.136734781373674" />
-      <entry key="M2" value="8.657877111274074" />
-      <entry key="M5" value="9.230179452864542" />
-      <entry key="M10" value="9.740755426545714" />
-      <entry key="M15" value="10.561686085028372" />
-      <entry key="M30" value="14.618310199955804" />
-      <entry key="H1" value="26.80671714153533" />
-      <entry key="H2" value="54.42217484014689" />
-      <entry key="H4" value="96.69246781477021" />
-      <entry key="D1" value="216.80789806148283" />
-      <entry key="W1" value="380.86495164329426" />
+      <entry key="MS100" value="1.0000553905893688" />
+      <entry key="MS500" value="1.1479565305070385" />
+      <entry key="S2" value="2.0522189827628705" />
+      <entry key="S5" value="3.240096643280886" />
+      <entry key="S10" value="4.496590682305979" />
+      <entry key="S30" value="7.456691015379636" />
+      <entry key="S60" value="9.92102382617521" />
+      <entry key="M2" value="13.491495655536816" />
+      <entry key="M5" value="23.84614740263698" />
+      <entry key="M10" value="35.601290558765776" />
+      <entry key="M15" value="42.296699083539515" />
+      <entry key="M30" value="51.3990747130731" />
+      <entry key="H1" value="57.1796285910305" />
+      <entry key="H2" value="61.15753322211181" />
+      <entry key="H4" value="73.68674362866972" />
+      <entry key="D1" value="250.31521532501728" />
+      <entry key="W1" value="498.41612975396754" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="2.9080735367655946E-166" />
-      <entry key="MS500" value="7.811259698091658E-34" />
-      <entry key="S2" value="5.2866464711739926E-9" />
-      <entry key="S5" value="4.889586209528115E-4" />
-      <entry key="S10" value="0.022112412055073877" />
-      <entry key="S30" value="0.2821691565408855" />
-      <entry key="S60" value="0.568377732120027" />
-      <entry key="M2" value="0.9242992432228153" />
-      <entry key="M5" value="1.4022214704825082" />
-      <entry key="M10" value="1.6606791288656797" />
-      <entry key="M15" value="1.7660104574025117" />
-      <entry key="M30" value="1.9998883908385805" />
-      <entry key="H1" value="2.934095825733186" />
-      <entry key="H2" value="5.218608905868985" />
-      <entry key="H4" value="8.847261657743363" />
-      <entry key="D1" value="21.636951956301377" />
-      <entry key="W1" value="33.82192740355957" />
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="4.877980664297209E-156" />
+      <entry key="S5" value="7.55207933038878E-63" />
+      <entry key="S10" value="9.95791471881482E-32" />
+      <entry key="S30" value="1.0424887664501043E-10" />
+      <entry key="S60" value="2.326198382306591E-5" />
+      <entry key="M2" value="0.011757798022511137" />
+      <entry key="M5" value="0.5233282419369913" />
+      <entry key="M10" value="1.8966485002784612" />
+      <entry key="M15" value="2.9243518792226153" />
+      <entry key="M30" value="4.5189236564274085" />
+      <entry key="H1" value="5.623009765885567" />
+      <entry key="H2" value="6.343321517244045" />
+      <entry key="H4" value="7.747082512935431" />
+      <entry key="D1" value="25.853569873493857" />
+      <entry key="W1" value="46.928133782035715" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.9592641193252643" />
-      <entry key="MS500" value="0.9920335117514308" />
-      <entry key="S2" value="1.3379719670134516" />
-      <entry key="S5" value="3.088758944240648" />
-      <entry key="S10" value="5.0545831631973615" />
-      <entry key="S30" value="7.626339210163016" />
-      <entry key="S60" value="8.699444954049703" />
-      <entry key="M2" value="9.577452383445996" />
-      <entry key="M5" value="10.629293277539132" />
-      <entry key="M10" value="11.399511149291188" />
-      <entry key="M15" value="12.326300446256788" />
-      <entry key="M30" value="16.617252267060266" />
-      <entry key="H1" value="29.73944049630113" />
-      <entry key="H2" value="59.63834469866922" />
-      <entry key="H4" value="105.53566895045006" />
-      <entry key="D1" value="238.44175561993472" />
-      <entry key="W1" value="414.6862275251269" />
+      <entry key="MS100" value="0.002649618001080137" />
+      <entry key="MS500" value="0.31801154684499067" />
+      <entry key="S2" value="1.3245185547286211" />
+      <entry key="S5" value="2.6113066199713106" />
+      <entry key="S10" value="3.985092261008917" />
+      <entry key="S30" value="7.16974191268033" />
+      <entry key="S60" value="9.747296289885014" />
+      <entry key="M2" value="13.405118425615221" />
+      <entry key="M5" value="24.323105028306646" />
+      <entry key="M10" value="37.4695710052929" />
+      <entry key="M15" value="45.19973645080209" />
+      <entry key="M30" value="55.90550384715844" />
+      <entry key="H1" value="62.79575552562282" />
+      <entry key="H2" value="67.49716013550112" />
+      <entry key="H4" value="81.43142085460877" />
+      <entry key="D1" value="276.166139175512" />
+      <entry key="W1" value="545.3435181688661" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -141,54 +106,105 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;Django Server.BoulderadoTrainer.executor&quot;: &quot;Debug&quot;,
-    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
-    &quot;Python.Export Exercises.executor&quot;: &quot;Run&quot;,
-    &quot;Python.insert seed.executor&quot;: &quot;Run&quot;,
-    &quot;Python.make js models.executor&quot;: &quot;Run&quot;,
-    &quot;Python.playground.executor&quot;: &quot;Debug&quot;,
-    &quot;RunOnceActivity.MCP Project settings loaded&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.OpenDjangoStructureViewOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.pycharm.django.structure.promotion.once.per.project&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
-    &quot;SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
-    &quot;ai.playground.ignore.import.keys.banner.in.settings&quot;: &quot;true&quot;,
-    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
-    &quot;disable.download.node.interpreter.editor.notification&quot;: &quot;true&quot;,
-    &quot;django.template.preview.state&quot;: &quot;SHOW_EDITOR_AND_PREVIEW&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;master&quot;,
-    &quot;javascript.nodejs.core.library.configured.version&quot;: &quot;22.14.0&quot;,
-    &quot;javascript.nodejs.core.library.typings.version&quot;: &quot;22.14.1&quot;,
-    &quot;javascript.preferred.runtime.type.id&quot;: &quot;node&quot;,
-    &quot;last_opened_file_path&quot;: &quot;/home/martin/Deveolop/private/BoulderadoTrainer&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.standard&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.standard&quot;: &quot;&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_interpreter_path&quot;: &quot;/home/martin/.asdf/installs/nodejs/22.14.0/bin/node&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;yarn&quot;,
-    &quot;npm.develop.executor&quot;: &quot;Run&quot;,
-    &quot;npm.sdc_test.executor&quot;: &quot;Run&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;com.jetbrains.python.configuration.PyActiveSdkModuleConfigurable&quot;,
-    &quot;ts.external.directory.path&quot;: &quot;/home/martin/.local/share/JetBrains/Toolbox/apps/pycharm/plugins/javascript-plugin/jsLanguageServicesImpl/external&quot;,
-    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Django Server.BoulderadoTrainer.executor": "Run",
+    "Django tests.Test: main_app.tests.UserTestCase.executor": "Run",
+    "Django tests.Test: main_app.tests.UserTestCase.test_single_exercise.executor": "Debug",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "Python.Export Exercises.executor": "Run",
+    "Python.insert seed.executor": "Run",
+    "Python.make js models.executor": "Run",
+    "Python.playground.executor": "Debug",
+    "RunOnceActivity.MCP Project settings loaded": "true",
+    "RunOnceActivity.OpenDjangoStructureViewOnStart": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.pycharm.django.structure.promotion.once.per.project": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "SHARE_PROJECT_CONFIGURATION_FILES": "true",
+    "ai.playground.ignore.import.keys.banner.in.settings": "true",
+    "codeWithMe.voiceChat.enabledByDefault": "false",
+    "disable.download.node.interpreter.editor.notification": "true",
+    "django.template.preview.state": "SHOW_EDITOR_AND_PREVIEW",
+    "git-widget-placeholder": "master",
+    "javascript.nodejs.core.library.configured.version": "22.14.0",
+    "javascript.nodejs.core.library.typings.version": "22.14.1",
+    "javascript.preferred.runtime.type.id": "node",
+    "last_opened_file_path": "/home/martin/Deveolop/private/BoulderadoTrainer",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.standard": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.standard": "",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_interpreter_path": "/home/martin/.asdf/installs/nodejs/22.14.0/bin/node",
+    "nodejs_package_manager_path": "yarn",
+    "npm.develop.executor": "Run",
+    "npm.sdc_test.executor": "Run",
+    "settings.editor.selected.configurable": "com.jetbrains.python.configuration.PyActiveSdkModuleConfigurable",
+    "ts.external.directory.path": "/home/martin/.local/share/JetBrains/Toolbox/apps/pycharm/plugins/javascript-plugin/jsLanguageServicesImpl/external",
+    "vue.rearranger.settings.migration": "true"
   }
-}</component>
+}]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
       <recent name="$PROJECT_DIR$/Assets/static/img" />
       <recent name="$PROJECT_DIR$/Assets/static" />
       <recent name="$PROJECT_DIR$/media/exercises" />
     </key>
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/main_app/management/commands" />
+    </key>
   </component>
-  <component name="RunManager" selected="Django Server.BoulderadoTrainer">
+  <component name="RunManager" selected="Django tests.Test: main_app.tests.UserTestCase.test_single_exercise">
+    <configuration name="Test: main_app.tests.UserTestCase" type="DjangoTestsConfigurationType" temporary="true">
+      <module name="boulderadotrainer" />
+      <option name="ENV_FILES" value="" />
+      <option name="INTERPRETER_OPTIONS" value="" />
+      <option name="PARENT_ENVS" value="true" />
+      <envs>
+        <env name="PYTHONUNBUFFERED" value="1" />
+      </envs>
+      <option name="SDK_HOME" value="" />
+      <option name="WORKING_DIRECTORY" value="" />
+      <option name="IS_MODULE_SDK" value="true" />
+      <option name="ADD_CONTENT_ROOTS" value="true" />
+      <option name="ADD_SOURCE_ROOTS" value="true" />
+      <option name="DEBUG_JUST_MY_CODE" value="false" />
+      <EXTENSION ID="PythonCoverageRunConfigurationExtension" runner="coverage.py" />
+      <option name="RUN_TOOL" value="" />
+      <option name="TARGET" value="main_app.tests.UserTestCase" />
+      <option name="SETTINGS_FILE" value="" />
+      <option name="CUSTOM_SETTINGS" value="false" />
+      <option name="USE_OPTIONS" value="false" />
+      <option name="OPTIONS" value="" />
+      <method v="2" />
+    </configuration>
+    <configuration name="Test: main_app.tests.UserTestCase.test_single_exercise" type="DjangoTestsConfigurationType" temporary="true">
+      <module name="boulderadotrainer" />
+      <option name="ENV_FILES" value="" />
+      <option name="INTERPRETER_OPTIONS" value="" />
+      <option name="PARENT_ENVS" value="true" />
+      <envs>
+        <env name="PYTHONUNBUFFERED" value="1" />
+      </envs>
+      <option name="SDK_HOME" value="" />
+      <option name="WORKING_DIRECTORY" value="" />
+      <option name="IS_MODULE_SDK" value="true" />
+      <option name="ADD_CONTENT_ROOTS" value="true" />
+      <option name="ADD_SOURCE_ROOTS" value="true" />
+      <option name="DEBUG_JUST_MY_CODE" value="false" />
+      <EXTENSION ID="PythonCoverageRunConfigurationExtension" runner="coverage.py" />
+      <option name="RUN_TOOL" value="" />
+      <option name="TARGET" value="main_app.tests.UserTestCase.test_single_exercise" />
+      <option name="SETTINGS_FILE" value="" />
+      <option name="CUSTOM_SETTINGS" value="false" />
+      <option name="USE_OPTIONS" value="false" />
+      <option name="OPTIONS" value="" />
+      <method v="2" />
+    </configuration>
     <configuration name="Export Exercises" type="PythonConfigurationType" factoryName="Python">
       <module name="boulderadotrainer" />
       <option name="ENV_FILES" value="" />
@@ -341,16 +357,20 @@
       <method v="2" />
     </configuration>
     <list>
+      <item itemvalue="Django Server.BoulderadoTrainer" />
+      <item itemvalue="Django tests.Test: main_app.tests.UserTestCase" />
+      <item itemvalue="Django tests.Test: main_app.tests.UserTestCase.test_single_exercise" />
+      <item itemvalue="npm.develop" />
+      <item itemvalue="npm.sdc_test" />
       <item itemvalue="Python.Export Exercises" />
       <item itemvalue="Python.insert seed" />
       <item itemvalue="Python.make js models" />
       <item itemvalue="Python.playground" />
-      <item itemvalue="Django Server.BoulderadoTrainer" />
-      <item itemvalue="npm.develop" />
-      <item itemvalue="npm.sdc_test" />
     </list>
     <recent_temporary>
       <list>
+        <item itemvalue="Django tests.Test: main_app.tests.UserTestCase.test_single_exercise" />
+        <item itemvalue="Django tests.Test: main_app.tests.UserTestCase" />
         <item itemvalue="npm.develop" />
         <item itemvalue="npm.sdc_test" />
         <item itemvalue="Python.playground" />
@@ -393,6 +413,7 @@
       <workItem from="1787225293944" duration="1175000" />
       <workItem from="1787284198410" duration="7600000" />
       <workItem from="1787294424999" duration="2822000" />
+      <workItem from="1787311740464" duration="8558000" />
     </task>
     <task id="LOCAL-00001" summary="Added exercises&#10;Update SDC&#10;Update Calender">
       <option name="closed" value="true" />
@@ -474,7 +495,15 @@
       <option name="project" value="LOCAL" />
       <updated>1787291414301</updated>
     </task>
-    <option name="localTasksCounter" value="11" />
+    <task id="LOCAL-00011" summary="New images">
+      <option name="closed" value="true" />
+      <created>1787311811048</created>
+      <option name="number" value="00011" />
+      <option name="presentableId" value="LOCAL-00011" />
+      <option name="project" value="LOCAL" />
+      <updated>1787311811048</updated>
+    </task>
+    <option name="localTasksCounter" value="12" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -486,7 +515,8 @@
     <MESSAGE value="before update" />
     <MESSAGE value="update SDC" />
     <MESSAGE value="Reported images&#10;Fixed register" />
-    <option name="LAST_COMMIT_MESSAGE" value="Reported images&#10;Fixed register" />
+    <MESSAGE value="New images" />
+    <option name="LAST_COMMIT_MESSAGE" value="New images" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
@@ -544,6 +574,11 @@
           <line>258</line>
           <option name="timeStamp" value="34" />
         </line-breakpoint>
+        <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
+          <url>file://$PROJECT_DIR$/main_app/tests.py</url>
+          <line>87</line>
+          <option name="timeStamp" value="35" />
+        </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>
   </component>
@@ -551,6 +586,8 @@
     <SUITE FILE_PATH="coverage/BoulderadoTrainer$Export_Exercises.coverage" NAME="Export Exercises Coverage Results" MODIFIED="1766380919873" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="" />
     <SUITE FILE_PATH="coverage/BoulderadoTrainer$insert_seed.coverage" NAME="insert seed Coverage Results" MODIFIED="1786564412274" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="" />
     <SUITE FILE_PATH="coverage/BoulderadoTrainer$make_js_models.coverage" NAME="make js models Coverage Results" MODIFIED="1786963275305" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="" />
+    <SUITE FILE_PATH="coverage/BoulderadoTrainer$Test__main_app_tests_UserTestCase_test_single_exercise.coverage" NAME="Test: main_app.tests.UserTestCase.test_single_exercise Coverage Results" MODIFIED="1787374158491" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="" />
     <SUITE FILE_PATH="coverage/BoulderadoTrainer$playground.coverage" NAME="playground Coverage Results" MODIFIED="1766381337675" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/BoulderadoTrainer$Test__main_app_tests_UserTestCase.coverage" NAME="Test: main_app.tests.UserTestCase Coverage Results" MODIFIED="1787372571406" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="" />
   </component>
 </project>

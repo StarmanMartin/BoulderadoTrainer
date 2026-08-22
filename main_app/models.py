@@ -19,7 +19,7 @@ from sdc_user.models import SdcUser as AbstractSdcUser
 
 from main_app.options import WORKOUT_SET_TYPE, WORKOUT_TYPE, STRAIN, TIME_CHOICES, FONT_GRADES, FONT_GRADES_CHOICES, UIAA_GRADES, UIAA_GRADES_CHOICES
 
-MAX_POINTS = 220000
+MAX_POINTS = 1000000
 
 
 # Create your models here.#
@@ -262,10 +262,10 @@ class UserSettings(models.Model, SdcModel):
     workout_points = models.IntegerField(default=0, null=True, blank=True)
 
     def calculate_points(self):
-        points_boulder = MAX_POINTS * math.ceil(10 * (self.bouldering_grade + 1) / len(FONT_GRADES))
-        points_climb = MAX_POINTS * math.ceil(10 * (self.climbing_grade + 1) / len(UIAA_GRADES))
+        points_boulder = (self.bouldering_grade + 1) / len(FONT_GRADES)
+        points_climb = (self.climbing_grade + 1) / len(UIAA_GRADES)
 
-        self.workout_points = int(max(points_boulder, points_climb) // 10)
+        self.workout_points = math.ceil(MAX_POINTS * max(points_boulder, points_climb))
 
     def organize_week(self):
         my_week = [self.monday, self.tuesday, self.wednesday, self.thursday, self.friday, self.saturday,
@@ -449,7 +449,7 @@ class ExerciseDay(models.Model, SdcModel):
         DEFAULT_CHOICES = CHOICES[0][0]
         SEARCH_FIELDS = ("id",)
 
-    class _SdcMeta:
+    class SdcMeta:
         """Meta data information needed to manage all SDC operations."""
         edit_form = "main_app.forms.ExerciseDayForm"
         create_form = "main_app.forms.ExerciseDayForm"
@@ -514,6 +514,20 @@ class Exercise(models.Model, SdcModel):
 
         return self.name_en
 
+    @classmethod
+    def get_all(cls, user_settings, set_type):
+        if set_type == 'main':
+            current_state = max(user_settings.bouldering_grade / len(FONT_GRADES),
+                                user_settings.climbing_grade / len(UIAA_GRADES))
+            mid_intensity_factor = math.floor((current_state * 10) + 0.5)
+            min_intensity, max_intensity = max(0, mid_intensity_factor - 2), min(11, mid_intensity_factor + 2)
+        else:
+            min_intensity = 0
+            max_intensity = 11
+
+        return cls.objects.filter(intensity_factor__gt=min_intensity, intensity_factor__lt=max_intensity,
+                                        e_type__in=['r', 's'], **{set_type: True})
+
     def points(self, exercise_type: Optional[Literal['endurance', 'maximum_strength']] = None,
                strain: Optional[Literal['arms', 'legs', 'core']] = None):
         points = 100 * self.intensity_factor
@@ -542,7 +556,7 @@ class Exercise(models.Model, SdcModel):
         DEFAULT_CHOICES = CHOICES[0][0]
         SEARCH_FIELDS = ("id",)
 
-    class _SdcMeta:
+    class SdcMeta:
         """Meta data information needed to manage all SDC operations."""
         edit_form = "main_app.forms.ExerciseForm"
         create_form = "main_app.forms.ExerciseForm"
@@ -593,7 +607,7 @@ class ExercisePlan(models.Model, SdcModel):
         DEFAULT_CHOICES = CHOICES[0][0]
         SEARCH_FIELDS = ("id",)
 
-    class _SdcMeta:
+    class SdcMeta:
         """Meta data information needed to manage all SDC operations."""
         edit_form = "main_app.forms.ExercisePlanForm"
         create_form = "main_app.forms.ExercisePlanForm"
@@ -623,7 +637,7 @@ class ExercisePlan(models.Model, SdcModel):
         return sets
 
     def new_set(self, user_settings: UserSettings, points):
-        ExerciseSet.create_new(user_settings, self, points // 2, 'warm')
+        ExerciseSet.create_new(user_settings, self, MAX_POINTS // 5, 'warm')
         ExerciseSet.create_new(user_settings, self, points, 'main')
         ExerciseSet.create_new(user_settings, self, MAX_POINTS // 5, 'cool')
 
@@ -693,7 +707,7 @@ class ExerciseSet(models.Model, SdcModel):
         DEFAULT_CHOICES = CHOICES[0][0]
         SEARCH_FIELDS = ("id",)
 
-    class _SdcMeta:
+    class SdcMeta:
         """Meta data information needed to manage all SDC operations."""
         edit_form = "main_app.forms.ExerciseSetForm"
         create_form = "main_app.forms.ExerciseSetForm"
@@ -745,16 +759,11 @@ class ExerciseSet(models.Model, SdcModel):
     @classmethod
     def create_new(cls, user_settings: UserSettings, exercise_day: ExercisePlan, points: int, set_type: Literal['warm', 'cool', 'main']):
         pattern = WorkoutPattern.objects.filter(**{set_type:True}).order_by('?').first()
+        if not pattern:
+            return
         np = pattern.get_normalized_pattern(points)
-        if set_type == 'main':
-            current_state = max(user_settings.bouldering_grade / len(FONT_GRADES), user_settings.climbing_grade / len(UIAA_GRADES))
-            mid_intensity_factor = math.floor((current_state * 10) + 0.5)
-            min_intensity, max_intensity = max(0, mid_intensity_factor - 2), min(11, mid_intensity_factor +  2)
-        else:
-            min_intensity = 0
-            max_intensity = 11
 
-        all_e = Exercise.objects.filter(intensity_factor__gt=min_intensity, intensity_factor__lt=max_intensity, e_type__in=['r', 's'], **{set_type:True})
+        all_e = Exercise.get_all(user_settings, set_type)
         if not all_e.exists():
             # No exercise matches the grade-derived intensity window; fall back to the
             # whole set-type pool so the user still gets a workout.
