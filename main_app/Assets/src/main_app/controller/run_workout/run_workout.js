@@ -47,7 +47,7 @@ class RunWorkoutController extends AbstractSDC {
   //-------------------------------------------------//
 
   onInit(workout) {
-    this.model = this.newModel('ExercisePlan', {pk: workout});
+    this.model = this.querySet('ExercisePlan', {pk: workout});
     this.$workoutContent = this.model.detailView(-1, () => {
       this._isLoaded = true;
       this.refresh();

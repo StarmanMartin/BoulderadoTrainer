@@ -108,7 +108,9 @@ class RegisterController extends AbstractSDC {
   async _gotToNext(idx) {
     this._state = idx;
     this._maxState = Math.max(idx, this._maxState);
-    trigger('goTo', `/*/${RegisterController.registration_process[this._state]}?model=model`);
+    setTimeout(()=> {
+      trigger('goTo', `/*/${RegisterController.registration_process[this._state]}?model=model`);
+    }, 10);
     this.refresh();
 
   }

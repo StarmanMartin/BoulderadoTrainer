@@ -30,7 +30,7 @@ export default class Exercise extends SdcModel {
         "remote_field": null,
         "reverse_relation": false
       },
-      "name": {
+      "name_en": {
         "type": "CharField",
         "required": true,
         "max_length": 255,
@@ -43,7 +43,33 @@ export default class Exercise extends SdcModel {
         "remote_field": null,
         "reverse_relation": false
       },
-      "help_text": {
+      "help_text_en": {
+        "type": "TextField",
+        "required": false,
+        "max_length": null,
+        "is_relation": false,
+        "many_to_many": null,
+        "one_to_many": null,
+        "many_to_one": null,
+        "one_to_one": null,
+        "related_model": null,
+        "remote_field": null,
+        "reverse_relation": false
+      },
+      "name_de": {
+        "type": "CharField",
+        "required": false,
+        "max_length": 255,
+        "is_relation": false,
+        "many_to_many": null,
+        "one_to_many": null,
+        "many_to_one": null,
+        "one_to_one": null,
+        "related_model": null,
+        "remote_field": null,
+        "reverse_relation": false
+      },
+      "help_text_de": {
         "type": "TextField",
         "required": false,
         "max_length": null,
@@ -209,8 +235,10 @@ export default class Exercise extends SdcModel {
     this._used_in = new SdcQuerySet('ExerciseElement', { exercise: this.id });
     this._toManyFields.push([this._used_in, 'exercise']);
     this._id = null;
-    this._name = null;
-    this._help_text = null;
+    this._name_en = null;
+    this._help_text_en = null;
+    this._name_de = null;
+    this._help_text_de = null;
     this._image = null;
     this._strain_arms = null;
     this._strain_legs = null;
@@ -236,10 +264,16 @@ export default class Exercise extends SdcModel {
       this.id = data.id ?? null;
     } catch {} 
     try {
-      this.name = data.name ?? null;
+      this.name_en = data.name_en ?? null;
     } catch {} 
     try {
-      this.help_text = data.help_text ?? null;
+      this.help_text_en = data.help_text_en ?? null;
+    } catch {} 
+    try {
+      this.name_de = data.name_de ?? null;
+    } catch {} 
+    try {
+      this.help_text_de = data.help_text_de ?? null;
     } catch {} 
     try {
       this.image = data.image ?? null;
@@ -287,14 +321,24 @@ export default class Exercise extends SdcModel {
     this._updateForm('id');
   }
 
-  set name(value){
-    this.setname(value);
-    this._updateForm('name');
+  set name_en(value){
+    this.setname_en(value);
+    this._updateForm('name_en');
   }
 
-  set help_text(value){
-    this.sethelp_text(value);
-    this._updateForm('help_text');
+  set help_text_en(value){
+    this.sethelp_text_en(value);
+    this._updateForm('help_text_en');
+  }
+
+  set name_de(value){
+    this.setname_de(value);
+    this._updateForm('name_de');
+  }
+
+  set help_text_de(value){
+    this.sethelp_text_de(value);
+    this._updateForm('help_text_de');
   }
 
   set image(value){
@@ -364,14 +408,24 @@ export default class Exercise extends SdcModel {
     this._id = this.parseValue(value, Exercise.fields.id);
   }
 
-  setname(value){
-    this.validate(value, Exercise.fields.name);
-    this._name = this.parseValue(value, Exercise.fields.name);
+  setname_en(value){
+    this.validate(value, Exercise.fields.name_en);
+    this._name_en = this.parseValue(value, Exercise.fields.name_en);
   }
 
-  sethelp_text(value){
-    this.validate(value, Exercise.fields.help_text);
-    this._help_text = this.parseValue(value, Exercise.fields.help_text);
+  sethelp_text_en(value){
+    this.validate(value, Exercise.fields.help_text_en);
+    this._help_text_en = this.parseValue(value, Exercise.fields.help_text_en);
+  }
+
+  setname_de(value){
+    this.validate(value, Exercise.fields.name_de);
+    this._name_de = this.parseValue(value, Exercise.fields.name_de);
+  }
+
+  sethelp_text_de(value){
+    this.validate(value, Exercise.fields.help_text_de);
+    this._help_text_de = this.parseValue(value, Exercise.fields.help_text_de);
   }
 
   setimage(value){
@@ -438,12 +492,20 @@ export default class Exercise extends SdcModel {
     return this._id;
   }
 
-  get name(){
-    return this._name;
+  get name_en(){
+    return this._name_en;
   }
 
-  get help_text(){
-    return this._help_text;
+  get help_text_en(){
+    return this._help_text_en;
+  }
+
+  get name_de(){
+    return this._name_de;
+  }
+
+  get help_text_de(){
+    return this._help_text_de;
   }
 
   get image(){

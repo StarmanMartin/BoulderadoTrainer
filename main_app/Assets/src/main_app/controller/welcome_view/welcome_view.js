@@ -12,7 +12,7 @@ class WelcomeViewController extends AbstractSDC {
          * of this controller is not cached and reloaded for every instance
          * of this controller.
          */
-        // this.contentReload = true;
+        this.contentReload = true;
 
         /**
          * Uncomment the following line to make this controller asynchronous.
