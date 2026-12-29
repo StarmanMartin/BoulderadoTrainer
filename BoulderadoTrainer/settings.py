@@ -12,6 +12,7 @@ from urllib.parse import urlparse
 from django.core.exceptions import ImproperlyConfigured
 
 from BoulderadoTrainer.base_settings import *
+from BoulderadoTrainer.env import env_bool
 
 
 def _parse_allowed_host(value):
@@ -44,6 +45,13 @@ else:
 
 # Base URL used in links of e-mails (confirmation, password reset) when it cannot be taken from the request.
 HOME_URL = os.environ.get('HOME_URL', _default_home_url)
+
+if not DEBUG:
+    # Cookies only over https, unless the site itself is configured with http (e.g. a local test of the server).
+    SESSION_COOKIE_SECURE = CSRF_COOKIE_SECURE = all(host.scheme == 'https' for host in _hosts)
+    if env_bool('DJANGO_SSL_REDIRECT'):
+        SECURE_SSL_REDIRECT = True
+        SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
 
 if 'VERSION' not in locals():
     VERSION = 0.0
@@ -138,10 +146,12 @@ SDC_USER_IS_AUTHORISED = "sdc_user.models.sdc_user_is_authorised"
 SDC_USER_FIELDS = "__all__"
 SDC_USER_FIELDS_EXCLUDE = None
 
-EMAIL_BACKEND='django.core.mail.backends.smtp.EmailBackend'
+# Without a password, development prints the e-mails to the console.
+EMAIL_BACKEND = 'django.core.mail.backends.%s.EmailBackend' % (
+    'console' if DEBUG and not os.environ.get('EMAIL_HOST_PASSWORD') else 'smtp')
 EMAIL_HOST ='smtp.1und1.de'
 EMAIL_PORT = 587
 EMAIL_HOST_USER = 'noreplay@sport.martin-starman.com'
 DEFAULT_FROM_EMAIL = 'noreplay@sport.martin-starman.com'
-EMAIL_HOST_PASSWORD = 'REMOVED' #This is not your gmail password.
+EMAIL_HOST_PASSWORD = os.environ.get('EMAIL_HOST_PASSWORD', '')
 EMAIL_USE_TLS = True

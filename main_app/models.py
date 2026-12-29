@@ -15,9 +15,10 @@ from django.template.loader import render_to_string
 from sdc_core.sdc_extentions.search import handle_search_form
 from django.db import models
 from django.utils.translation import gettext_lazy as _, get_language
-from sdc_user.models import SdcUser as AbstractSdcUser
+from sdc_user.models import SdcUser as AbstractSdcUser, sdc_user_get_queryset, sdc_user_is_authorised
 
 from main_app.options import WORKOUT_SET_TYPE, WORKOUT_TYPE, STRAIN, TIME_CHOICES, FONT_GRADES, FONT_GRADES_CHOICES, UIAA_GRADES, UIAA_GRADES_CHOICES
+from main_app.permissions import EDIT_ACTIONS, READ_ACTIONS, OwnerOnly, PublicReadOnly, SuperuserOnly
 
 MAX_POINTS = 1000000
 
@@ -25,7 +26,7 @@ MAX_POINTS = 1000000
 # Create your models here.#
 
 
-class Gym(models.Model, SdcModel):
+class Gym(PublicReadOnly, models.Model, SdcModel):
     name = models.CharField(max_length=100)
     url = models.URLField()
 
@@ -65,14 +66,6 @@ class Gym(models.Model, SdcModel):
             sf = cls.SearchForm(data=context.get("filter", {}))
             context = context | handle_search_form(context["instances"], sf, range=10)
         return render_to_string(template_name=template_name, context=context, request=request, using=using)
-
-    @classmethod
-    def is_authorised(cls, user, action, obj):
-        return True
-
-    @classmethod
-    def get_queryset(cls, user, action, obj):
-        return cls.objects.all()
 
 
 class SdcUserManager(BaseUserManager):
@@ -143,17 +136,17 @@ class SdcUser(AbstractBaseUser, PermissionsMixin, SdcModel):
             context = context | handle_search_form(context["instances"], sf, range=10)
         return render_to_string(template_name=template_name, context=context, request=request, using=using)
 
+    # SDC's rules: anyone may register, users read and edit only themselves, only superusers delete.
     @classmethod
     def is_authorised(cls, user, action, obj):
-        return True
+        return sdc_user_is_authorised(user, action, obj)
 
     @classmethod
     def get_queryset(cls, user, action, obj):
-        return cls.objects.all()
+        return sdc_user_get_queryset(cls, user, action, obj)
 
 
-
-class SportsEquipment(models.Model, SdcModel):
+class SportsEquipment(PublicReadOnly, models.Model, SdcModel):
     name_en = models.CharField(_("Name of equipment"), max_length=255)
     name_de = models.CharField(_("Name of equipment (DE)"), blank=True, default="", max_length=255)
     weight = models.FloatField(_("Weight in KG"), null=True, blank=True)
@@ -196,16 +189,8 @@ class SportsEquipment(models.Model, SdcModel):
             context = context | handle_search_form(context["instances"], sf, range=10)
         return render_to_string(template_name=template_name, context=context, request=request, using=using)
 
-    @classmethod
-    def is_authorised(cls, user, action, obj):
-        return True
 
-    @classmethod
-    def get_queryset(cls, user, action, obj):
-        return cls.objects.all()
-
-
-class WorkoutGroup(models.Model, SdcModel):
+class WorkoutGroup(SuperuserOnly, models.Model, SdcModel):
     class SearchForm(AbstractSearchForm):
         """A default search form used in the list view. You can delete it if you dont need it"""
         CHOICES = (("id", "Id"),)
@@ -232,16 +217,10 @@ class WorkoutGroup(models.Model, SdcModel):
             context = context | handle_search_form(context["instances"], sf, range=10)
         return render_to_string(template_name=template_name, context=context, request=request, using=using)
 
-    @classmethod
-    def is_authorised(cls, user, action, obj):
-        return True
 
-    @classmethod
-    def get_queryset(cls, user, action, obj):
-        return cls.objects.all()
+class UserSettings(OwnerOnly, models.Model, SdcModel):
+    owner_actions = READ_ACTIONS + EDIT_ACTIONS
 
-
-class UserSettings(models.Model, SdcModel):
     user = models.OneToOneField(SdcUser, null=True, on_delete=models.CASCADE, related_name='settings')
     gyms = models.ManyToManyField(Gym, blank=True, related_name="guests")
     equipment = models.ManyToManyField(SportsEquipment, blank=True, related_name="guests")
@@ -415,14 +394,6 @@ class UserSettings(models.Model, SdcModel):
                 last_monday += timedelta(days=7)
         return {'week_iterator': week_iterator}
 
-    @classmethod
-    def is_authorised(cls, user, action, obj):
-        return True
-
-    @classmethod
-    def get_queryset(cls, user, action, obj):
-        return cls.objects.all()
-
     def save(self, *args, **kwargs):
 
         if self.pk:
@@ -442,7 +413,7 @@ class UserSettings(models.Model, SdcModel):
 
 
 
-class ExerciseDay(models.Model, SdcModel):
+class ExerciseDay(OwnerOnly, models.Model, SdcModel):
     user = models.ForeignKey(SdcUser, on_delete=models.CASCADE)
     days = models.IntegerField()
     planed_date = models.DateField()
@@ -472,16 +443,8 @@ class ExerciseDay(models.Model, SdcModel):
             context = context | handle_search_form(context["instances"], sf, range=10)
         return render_to_string(template_name=template_name, context=context, request=request, using=using)
 
-    @classmethod
-    def is_authorised(cls, user, action, obj):
-        return True
 
-    @classmethod
-    def get_queryset(cls, user, action, obj):
-        return cls.objects.all()
-
-
-class Exercise(models.Model, SdcModel):
+class Exercise(PublicReadOnly, models.Model, SdcModel):
     name_en = models.CharField(_('Name'), max_length=255, unique=True)
     help_text_en = models.TextField(_('Help text'), default='', blank=True)
     name_de = models.CharField(_('Name (DE)'), max_length=255, default='', blank=True)
@@ -582,16 +545,10 @@ class Exercise(models.Model, SdcModel):
             context = context | handle_search_form(context["instances"], sf, range=10)
         return render_to_string(template_name=template_name, context=context, request=request, using=using)
 
-    @classmethod
-    def is_authorised(cls, user, action, obj):
-        return True
 
-    @classmethod
-    def get_queryset(cls, user, action, obj):
-        return cls.objects.all()
+class ExercisePlan(OwnerOnly, models.Model, SdcModel):
+    owner_lookup = 'plan__user'
 
-
-class ExercisePlan(models.Model, SdcModel):
     e_type = models.CharField(max_length=2,
                               choices=WORKOUT_TYPE)
     strain = models.CharField(max_length=2, choices=STRAIN)
@@ -630,14 +587,6 @@ class ExercisePlan(models.Model, SdcModel):
             sf = cls.SearchForm(data=context.get("filter", {}))
             context = context | handle_search_form(context["instances"], sf, range=10)
         return render_to_string(template_name=template_name, context=context, request=request, using=using)
-
-    @classmethod
-    def is_authorised(cls, user, action, obj):
-        return True
-
-    @classmethod
-    def get_queryset(cls, user, action, obj):
-        return cls.objects.all()
 
     @property
     def sets(self):
@@ -687,7 +636,9 @@ class WorkoutPattern(models.Model):
 
 
 
-class ExerciseSet(models.Model, SdcModel):
+class ExerciseSet(OwnerOnly, models.Model, SdcModel):
+    owner_lookup = 'day__plan__user'
+
     start_time = models.DateTimeField(null=True, blank=True)
     set_type = models.CharField(default='main', choices=WORKOUT_SET_TYPE, max_length=5)
     day = models.ForeignKey(ExercisePlan, on_delete=models.CASCADE)
@@ -729,14 +680,6 @@ class ExerciseSet(models.Model, SdcModel):
             sf = cls.SearchForm(data=context.get("filter", {}))
             context = context | handle_search_form(context["instances"], sf, range=10)
         return render_to_string(template_name=template_name, context=context, request=request, using=using)
-
-    @classmethod
-    def is_authorised(cls, user, action, obj):
-        return True
-
-    @classmethod
-    def get_queryset(cls, user, action, obj):
-        return cls.objects.all()
 
     @classmethod
     def random_pick_exercises(cls, qs, strain, e_type = '', number_of_picks = 1):

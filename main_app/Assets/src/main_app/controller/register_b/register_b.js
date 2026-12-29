@@ -41,7 +41,7 @@ class RegisterBController extends AbstractSDC {
 
   async onLoad($html) {
     if ( this.parentController.check(this)) {
-      this.model = await this.params.model[0].settings.get();
+      this.model = await sdcUser.user.settings.get();
     }
 
     return super.onLoad($html);

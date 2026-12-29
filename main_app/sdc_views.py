@@ -1,5 +1,6 @@
 from datetime import timedelta
 
+from django.core.exceptions import PermissionDenied
 from django.utils import timezone
 from sdc_core.sdc_extentions.views import SDCView, SdcLoginRequiredMixin
 from django.shortcuts import render
@@ -33,6 +34,14 @@ class RegisterB(SDCView):
 
 class RegisterC(SDCView):
     template_name='main_app/sdc/register_c.html'
+
+    def confirm_registration(self, channel, **kwargs):
+        """Marks the registration of the logged-in user as completed."""
+        user = channel.user if hasattr(channel, 'user') else channel.scope['user']
+        if not user.is_authenticated:
+            raise PermissionDenied
+        user.is_confirmed = True
+        user.save(update_fields=['is_confirmed'])
 
     def get_content(self, request, *args, **kwargs):
         return render(request, self.template_name)

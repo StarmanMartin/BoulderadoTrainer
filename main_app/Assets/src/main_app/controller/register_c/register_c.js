@@ -54,9 +54,7 @@ class RegisterCController extends AbstractSDC {
     }
 
     confirm() {
-        this.model.is_confirmed = true;
-        this.model.save();
-        trigger('goTo', ['', 'welcome-view']);
+        return this.serverCall('confirm_registration').then(() => trigger('goTo', '/~main-view'));
     }
 
 }

@@ -6,7 +6,6 @@ class RegisterAController extends AbstractSDC {
     constructor() {
         super();
         this.contentUrl = "/sdc_view/main_app/register_a"; //<register-a></register-a>
-        this.isKeepEditing = true;
 
         /**
          * Uncomment the following line to make sure the HTML template
@@ -52,8 +51,18 @@ class RegisterAController extends AbstractSDC {
         return super.onRefresh();
     }
 
-    on_update() {
-        this.parentController.registrationDone(this, true);
+    submitModelForm($form, e) {
+        const isNew = this.type === 'create';
+        const username = $form.find('[name=email]').val();
+        const password = $form.find('[name=password1]').val();
+        return this.defaultSubmitModelForm($form, e).then(() => {
+            if (isNew) {
+                return this.parentController.login(username, password);
+            }
+            return this.parentController.registrationDone(this, true);
+        }).catch(() => {
+            // The form already shows the errors.
+        });
     }
 
 }

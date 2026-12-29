@@ -12,13 +12,14 @@ from main_app.models import Gym
 from main_app.models import SdcUser
 from django.forms.models import ModelForm
 from django import forms
-from django.contrib.auth.forms import ReadOnlyPasswordHashField
+from django.contrib.auth.password_validation import password_validators_help_text_html, validate_password
 
 from sdc_tools.widgets import SearchableSelect
 
 
 class SdcUserCreationForm(ModelForm):
-    password1 = forms.CharField(label="Password", widget=forms.PasswordInput)
+    password1 = forms.CharField(label="Password", widget=forms.PasswordInput,
+                                help_text=password_validators_help_text_html())
     password2 = forms.CharField(label="Confirm Password", widget=forms.PasswordInput)
 
     class Meta:
@@ -27,6 +28,11 @@ class SdcUserCreationForm(ModelForm):
         widgets = {
             "main_gym": SearchableSelect(choices=Gym),
         }
+
+    def clean_password1(self):
+        password1 = self.cleaned_data.get("password1")
+        validate_password(password1, user=SdcUser(email=self.cleaned_data.get("email", "")))
+        return password1
 
     def clean_password2(self):
         password1 = self.cleaned_data.get("password1")
@@ -45,32 +51,33 @@ class SdcUserCreationForm(ModelForm):
 
 
 class SdcUserChangeForm(forms.ModelForm):
-    password = forms.Field(widget=ReadOnlyPassword())
+    # Only shows the link to the password form. Never add "password" or "is_confirmed" to Meta.fields: the client
+    # could then set them directly.
+    password = forms.Field(widget=ReadOnlyPassword(), required=False)
 
     class Meta:
         model = SdcUser
-        fields = ("email", "main_gym", "account_number", "password", "is_confirmed")
+        fields = ("email", "main_gym", "account_number")
         widgets = {
             "main_gym": SearchableSelect(choices=Gym),
-            "is_confirmed": forms.HiddenInput()
         }
 
     def __init__(self, *args, **kwargs):
-
         super().__init__(*args, **kwargs)
-        instance = kwargs.get("instance")
-        if instance and not instance.is_confirmed:
-            del self.fields['password']
+        if self.instance.is_confirmed:
+            self.fields['password'].widget.user = self.instance
         else:
-            self.fields['password'].widget.user = instance
+            del self.fields['password']
 
     def save(self, commit=True):
-        if self.instance.email != self.cleaned_data["email"]:
-            send_confirm_email(self.instance)
-
+        email_changed = 'email' in self.changed_data
         user = super().save(commit=False)
+        if email_changed:
+            user.email_confirmed = False
         if commit:
             user.save()
+            if email_changed:
+                send_confirm_email(user)
         return user
 
 

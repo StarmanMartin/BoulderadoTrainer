@@ -25,6 +25,10 @@ yarn build          # production bundle
 yarn sdc_test       # jest (see caveat below)
 yarn sdc_test -t "Load Content"   # single test by name
 
+# Configuration: secrets and DEBUG come from .env (not in git). Without DJANGO_DEBUG=1 the
+# production settings apply, which need SECRET_KEY and ALLOWED_HOST.
+cp .env.example .env
+
 # Seeding (the two seeds are independent; test_seed creates the admin)
 ./manage.py test_seed            # admin@example.com / 1234qweR! + ~100 gyms
 ./manage.py pattern_seed         # exercises, stretches, WorkoutPatterns
@@ -60,7 +64,7 @@ So a controller directory holds a real `.js` and `.scss` plus a **symlinked `.ht
 
 Registration derives a custom element from the class name: `CalenderViewController` → `<calender-view>`. Controllers use lifecycle hooks (`onLoad`, `willShow`, `onRefresh`, `onRemove`) and may return JSX from methods. `onInit` is no longer called by SDC: read the tag's `data-*` parameters from `this.params` in `onLoad`. The navigator re-shows a view it already loaded; set `this.navReuse = false` in views whose content goes stale (`run_workout`, `register_c`). Mixins are attached via `.addMixin('sdc-detail-view')`.
 
-**Models are mirrored into JS.** Every Django model inheriting `SdcModel` declares an `SdcMeta` or `_SdcMeta` (form paths, list/detail/select template paths) plus `is_authorised`/`get_queryset` classmethods, which SDC uses to serve CRUD over the wire. In this app those classmethods currently allow everything (`True` / `objects.all()`), so there is no per-user isolation to rely on. `WorkoutPattern` and `ExerciseElement` are plain Django models with no JS mirror. `./manage.py sdc_make_model_js` generates the matching `Assets/src/models/*.js` — **these are generated; never hand-edit them.** Regenerate after any model field change, and register new ones in `Assets/src/models/src.js`. Controllers query them with `this.querySet('UserSettings', {user__id: id})`.
+**Models are mirrored into JS.** Every Django model inheriting `SdcModel` declares an `SdcMeta` or `_SdcMeta` (form paths, list/detail/select template paths) plus `is_authorised`/`get_queryset` classmethods, which SDC uses to serve CRUD over the wire. In this app they come from the mixins in `main_app/permissions.py` (list the mixin before `models.Model`): `PublicReadOnly` (gyms, equipment, exercises), `OwnerOnly` (settings and workouts, via `owner_lookup`) and `SuperuserOnly`; `SdcUser` uses SDC's own rules. A client can send any socket request, so never put fields like `password` or `is_confirmed` into a form's `Meta.fields`. `WorkoutPattern` and `ExerciseElement` are plain Django models with no JS mirror. `./manage.py sdc_make_model_js` generates the matching `Assets/src/models/*.js` — **these are generated; never hand-edit them.** Regenerate after any model field change, and register new ones in `Assets/src/models/src.js`. Controllers query them with `this.querySet('UserSettings', {user__id: id})`.
 
 `BoulderadoTrainer/settings.py` extends `base_settings.py` (not the reverse) and adds the SDC/channels/daphne stack. `SERVER_CALL_VIA_WEB_SOCKET = False`, so SDC calls go over HTTP.
 
@@ -102,5 +106,6 @@ Only `e` and `m` days get an `ExercisePlan`; `a`, `+` and `-` days get a bare `E
 
 - Model choice constants live in `main_app/options.py` (`WORKOUT_TYPE`, `STRAIN`, `FONT_GRADES`, `UIAA_GRADES`) — grades are stored as **indices into those lists**, with `-1` meaning "I don't climb/boulder".
 - `SdcUser` is the custom auth model, keyed on email; saving a new one auto-creates its `UserSettings`.
+- Registration: `register-a` creates the account, then `register.js` logs the user in and reloads the page, because steps b and c edit the user's own data. `is_confirmed` (registration completed) is set by the server call `confirm_registration`; `email_confirmed` is set by the link in the e-mail.
 - Never delete rows in an `SdcMeta.on_disconnected` hook: SDC calls it with every row matching the socket's filter, not just the ones that client created (guarded by `SdcIntegrationTestCase`).
 - User-facing strings use `gettext_lazy as _`. Translatable DB content uses paired `*_en` / `*_de` fields behind a property (`Exercise.name`, `SportsEquipment.name`); query and order by the real fields, not the property.

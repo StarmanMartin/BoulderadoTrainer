@@ -27,8 +27,17 @@ describe('Register', () => {
             account_number:'1234qweR!11',
             main_gym: 1
         }});
-        expect(user.id).toBeGreaterThan(0);
-        const settings = await user.settings.get();
+
+        // An anonymous visitor must not read users, not even the new one.
+        await expect(controller.querySet('SdcUser').load()).rejects.toMatchObject({is_error: true});
+
+        await $.post('/sdc_view/sdc_user/sdc_login', {
+            _method: 'api',
+            csrfmiddlewaretoken: window.CSRF_TOKEN,
+            username: 'test@example.com',
+            password: 'securepassword123'
+        }).catch(() => null); // The answer is a redirect with status 301.
+        const settings = await controller.querySet('UserSettings').get();
         expect(settings.id).toBeGreaterThan(0);
         expect(settings.monday).toBe('no');
 

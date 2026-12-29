@@ -46,7 +46,32 @@ class RegisterController extends AbstractSDC {
 
 
   onLoad($html) {
+    const user = sdcUser.user;
+    if (user) {
+      // The account exists (see login()): go on with the training data.
+      this._model = this.querySet('SdcUser', {id: user.id});
+      this._done[0] = true;
+      this._state = this._maxState = 1;
+      $html.filter('.sdc_detail_view').add($html.find('.sdc_detail_view'))
+        .attr('data-default-controller', 'register-b?model=model');
+    }
     return super.onLoad($html);
+  }
+
+  /**
+   * Logs the new user in. The other steps edit the user's own data, which needs a login. The page is loaded again,
+   * because the open sockets and the CSRF token still belong to the anonymous visitor.
+   */
+  login(username, password) {
+    const data = {
+      _method: 'api',
+      csrfmiddlewaretoken: window.CSRF_TOKEN,
+      username,
+      password,
+      next: '/~register'
+    };
+    return app.post(this, '/sdc_view/sdc_user/sdc_login', data)
+      .then(() => location.assign('/~register'), () => location.assign('/~sdc-login'));
   }
 
   willShow() {
@@ -62,8 +87,9 @@ class RegisterController extends AbstractSDC {
     let regIdx = RegisterController.registration_process.indexOf(controller._tagName);
     if (regIdx >= 0) {
       if (regIdx > 0 && !this._done[regIdx - 1]) {
-        this._maxState = this._state = 0;
-        this._gotToNext(0);
+        const firstOpen = this._done.indexOf(false);
+        this._maxState = firstOpen;
+        this._gotToNext(firstOpen);
         return false;
       }
       this._state = regIdx;
