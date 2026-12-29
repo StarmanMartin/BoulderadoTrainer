@@ -251,7 +251,7 @@ export default class Exercise extends SdcModel {
     this._main = null;
     this._equipment = new SdcQuerySet('SportsEquipment');
     this._toManyFields.push([this._equipment, 'exercise']);
-    this.setValues(data);
+    this.setValues(data || {});
   }
 
   setValues(data = {}) {

@@ -23,7 +23,7 @@ export default class WorkoutGroup extends SdcModel {
     super("WorkoutGroup");
     this._toManyFields = [];
     this._id = null;
-    this.setValues(data);
+    this.setValues(data || {});
   }
 
   setValues(data = {}) {

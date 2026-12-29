@@ -221,7 +221,7 @@ export default class UserSettings extends SdcModel {
     this._toManyFields.push([this._gyms, 'guests']);
     this._equipment = new SdcQuerySet('SportsEquipment');
     this._toManyFields.push([this._equipment, 'guests']);
-    this.setValues(data);
+    this.setValues(data || {});
   }
 
   setValues(data = {}) {

@@ -6,7 +6,8 @@ class RunWorkoutController extends AbstractSDC {
   constructor() {
     super();
     this.contentUrl = "/sdc_view/main_app/run_workout/%(workout)s"; //<run-workout data-workout=""></run-workout>
-    this._isLoaded = false;
+    // A workout always starts from the beginning: the navigator must not show a previous run again.
+    this.navReuse = false;
     this._clountdownDone = false;
     this._setCounter = 0;
     this._repCounter = 0;
@@ -38,21 +39,12 @@ class RunWorkoutController extends AbstractSDC {
 
   //-------------------------------------------------//
   // Lifecycle handler                               //
-  // - onInit (tag parameter)                        //
   // - onLoad (DOM not set)                          //
   // - willShow  (DOM set)                           //
   // - onRefresh  (recalled on reload)              //
   //-------------------------------------------------//
   // - onRemove                                      //
   //-------------------------------------------------//
-
-  onInit(workout) {
-    this.model = this.querySet('ExercisePlan', {pk: workout});
-    this.$workoutContent = this.model.detailView(-1, () => {
-      this._isLoaded = true;
-      this.refresh();
-    });
-  }
 
   onLoad($html) {
     return super.onLoad($html);

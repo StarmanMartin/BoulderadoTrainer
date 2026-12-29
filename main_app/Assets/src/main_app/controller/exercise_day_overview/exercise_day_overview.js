@@ -31,7 +31,6 @@ class ExerciseDayOverviewController extends AbstractSDC {
 
     //-------------------------------------------------//
     // Lifecycle handler                               //
-    // - onInit (tag parameter)                        //
     // - onLoad (DOM not set)                          //
     // - willShow  (DOM set)                           //
     // - onRefresh  (recalled on reload)              //
@@ -39,14 +38,8 @@ class ExerciseDayOverviewController extends AbstractSDC {
     // - onRemove                                      //
     //-------------------------------------------------//
 
-    onInit({ pk }) {
-      this.pk = pk;
-      this.model = this.querySet('ExerciseDay',  {pk});
-
-    }
-
     onLoad($html) {
-        this.onInit(this.params);
+        this.model = this.querySet('ExerciseDay', {pk: this.params.pk});
         return super.onLoad($html);
     }
 

@@ -94,7 +94,7 @@ export default class ExerciseSet extends SdcModel {
     this._set_type = null;
     this._day = new SdcQuerySet('ExercisePlan');
     this._pattern = new SdcQuerySet('WorkoutPattern');
-    this.setValues(data);
+    this.setValues(data || {});
   }
 
   setValues(data = {}) {

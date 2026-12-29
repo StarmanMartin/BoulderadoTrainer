@@ -48,3 +48,5 @@
 /Assets/bin/main_app
 # generated analysis sheets
 *.xlsx
+/main_app/Assets/src/main_app/models/SportsEquipment/SportsEquipment_search_select.html
+/.sdc_agent/

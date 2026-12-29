@@ -90,6 +90,7 @@ class UserSettingsForm(ModelForm):
         exclude = ('user', 'workout_plan', 'workout_points')
         widgets = {
             "gyms": SearchableSelect(choices=Gym, multiple=True),
+            "equipment": SearchableSelect(choices=SportsEquipment, multiple=True),
         }
 
     def clean(self):

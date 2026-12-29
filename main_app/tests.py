@@ -1,7 +1,11 @@
+import json
 import math
 from datetime import timedelta
 
-from django.test import TestCase
+from asgiref.sync import async_to_sync
+from channels.testing import WebsocketCommunicator
+from django.template.loader import render_to_string
+from django.test import TestCase, TransactionTestCase
 
 from .management.commands.pattern_seed import fill_pattern
 from .management.commands.test_seed import fill_gyms
@@ -493,3 +497,30 @@ class UserTestCase(TestCase):
                 if grade == 'XI' and e.name_de == 'Split Squat':
                     assert amount_min == 23
                     assert amount_max == 68
+
+
+class SdcIntegrationTestCase(TransactionTestCase):
+    """Behaviour that depends on the SDC version."""
+
+    def test_socket_disconnect_keeps_unconfirmed_users(self):
+        """SDC calls SdcMeta.on_disconnected with all rows of the socket's filter: it must not delete users."""
+        from BoulderadoTrainer.asgi import application
+
+        User.objects.create_superuser(email="admin@example.com", password="x")
+        User.objects.create_user(email="user@example.com", password="x", account_number="2")
+
+        async def connect_and_leave():
+            socket = WebsocketCommunicator(application, "/sdc_ws/model/SdcUser",
+                                           headers=[(b"origin", b"http://testserver")])
+            connected, _ = await socket.connect()
+            self.assertTrue(connected)
+            await socket.send_to(text_data=json.dumps(
+                {"event": "model", "event_type": "connect", "event_id": "1", "args": {"model_query": {}}}))
+            self.assertFalse(json.loads(await socket.receive_from())["is_error"])
+            await socket.disconnect()
+
+        async_to_sync(connect_and_leave)()
+        self.assertEqual(User.objects.count(), 2)
+
+    def test_run_workout_template(self):
+        self.assertIn("text-count-down", render_to_string("main_app/sdc/run_workout.html", {"plan": None}))

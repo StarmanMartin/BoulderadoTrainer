@@ -1,5 +1,5 @@
-import {AbstractSDC, app, trigger} from 'sdc_client';
-import {textToColor, scrollToX} from '../utils/html_stylings.js';
+import { AbstractSDC, app, trigger } from 'sdc_client';
+import { textToColor, scrollToX } from '../utils/html_stylings.js';
 
 
 class CalenderViewController extends AbstractSDC {
@@ -34,7 +34,6 @@ class CalenderViewController extends AbstractSDC {
 
   //-------------------------------------------------//
   // Lifecycle handler                               //
-  // - onInit (tag parameter)                        //
   // - onLoad (DOM not set)                          //
   // - willShow  (DOM set)                           //
   // - onRefresh  (recalled on reload)              //
@@ -42,12 +41,8 @@ class CalenderViewController extends AbstractSDC {
   // - onRemove                                      //
   //-------------------------------------------------//
 
-  onInit() {
-    this.model = sdcUser.user.settings;
-  }
-
   onLoad($html) {
-    this.onInit();
+    this.model = sdcUser.user.settings;
     return super.onLoad($html);
   }
 
@@ -57,14 +52,21 @@ class CalenderViewController extends AbstractSDC {
       let $this = $(this);
       $this.css('backgroundColor', textToColor($this.text().trim()));
     });
-    if (this._isFirst) {
+    if (this._isFirst && this.find('.calender-super-container').length) {
+      this._isFirst = false;
       scrollToX(this.find('.calender-super-container'), this.find('.is-today'));
     }
 
-    this._isFirst = false;
+
   }
 
   willShow() {
+    // Drop the shown day with the modal: saving the settings deletes all planned days, so a day kept here
+    // would be requested again although it no longer exists.
+    this.$container.on('hidden.bs.modal', () => {
+      this._openPk = null;
+      this.refresh();
+    });
     return super.willShow();
   }
 
@@ -79,7 +81,10 @@ class CalenderViewController extends AbstractSDC {
   }
 
   modal_content() {
-    return <exercise-day-overview data-pk={this._openPk}></exercise-day-overview>
+    if(Number.isFinite(this._openPk)) {
+      return <exercise-day-overview data-pk={this._openPk}></exercise-day-overview>;
+    }
+    return <div></div>;
   }
 }
 

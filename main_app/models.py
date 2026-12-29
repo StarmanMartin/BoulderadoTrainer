@@ -7,7 +7,7 @@ from django.contrib.auth.base_user import AbstractBaseUser, BaseUserManager
 from django.contrib.auth.models import PermissionsMixin
 from django.core.exceptions import ObjectDoesNotExist
 from django.core.validators import MinValueValidator, MaxValueValidator
-from django.db.models import Sum, QuerySet
+from django.db.models import Sum
 from django.utils import timezone
 from sdc_core.sdc_extentions.models import SdcModel
 from sdc_core.sdc_extentions.forms import AbstractSearchForm
@@ -133,11 +133,8 @@ class SdcUser(AbstractBaseUser, PermissionsMixin, SdcModel):
         edit_form = "main_app.forms.SdcUserChangeForm"
         create_form = "main_app.forms.SdcUserCreationForm"
         html_detail_template = "main_app/models/SdcUser/SdcUser_details.html"
-
-
-        @classmethod
-        def on_disconnected(cls, qs: QuerySet):
-            qs.filter(is_confirmed = False).delete()
+        # Do not delete unconfirmed users in on_disconnected(): SDC >= 0.159 calls it on every closed socket with
+        # all rows of the socket's filter, which for an unfiltered socket are all users.
 
     @classmethod
     def render(cls, template_name, context=None, request=None, using=None):
@@ -157,13 +154,24 @@ class SdcUser(AbstractBaseUser, PermissionsMixin, SdcModel):
 
 
 class SportsEquipment(models.Model, SdcModel):
-    name = models.CharField(_("Name of equipment"), max_length=255)
-    addition = models.CharField(_("Additional info (weight, size, etc.)"), null=True, blank=True, max_length=255)
+    name_en = models.CharField(_("Name of equipment"), max_length=255)
+    name_de = models.CharField(_("Name of equipment (DE)"), blank=True, default="", max_length=255)
+    weight = models.FloatField(_("Weight in KG"), null=True, blank=True)
     image = models.ImageField(upload_to="equipment/", null=True, blank=True)
 
+
+    @property
+    def name(self):
+        language = get_language()
+        if language == 'de':
+            return self.name_de
+
+        return self.name_en
+
+
     def full_name(self):
-        if self.addition is not None:
-            return f'${self.name} {self.addition}'
+        if self.weight is not None:
+            return f'{self.name} ({self.weight:g} kg)'
         return self.name
 
     class SearchForm(AbstractSearchForm):
@@ -179,6 +187,7 @@ class SportsEquipment(models.Model, SdcModel):
         create_form = "main_app.forms.SportsEquipmentForm"
         html_list_template = "main_app/models/SportsEquipment/SportsEquipment_list.html"
         html_detail_template = "main_app/models/SportsEquipment/SportsEquipment_details.html"
+        html_select_template = "main_app/models/SportsEquipment/SportsEquipment_search_select.html"
 
     @classmethod
     def render(cls, template_name, context=None, request=None, using=None):

@@ -38,7 +38,6 @@ class RegisterAController extends AbstractSDC {
     //-------------------------------------------------//
     // - onRemove                                      //
     //-------------------------------------------------//
-x
 
     onLoad($html) {
         this.parentController.check(this);

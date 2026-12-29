@@ -6,6 +6,8 @@ class RegisterCController extends AbstractSDC {
     constructor() {
         super();
         this.contentUrl = "/sdc_view/main_app/register_c"; //<register-c></register-c>
+        // The summary shows the settings of step b, so load it again instead of re-showing the old one.
+        this.navReuse = false;
 
         /**
          * Uncomment the following line to make sure the HTML template
@@ -31,7 +33,6 @@ class RegisterCController extends AbstractSDC {
 
     //-------------------------------------------------//
     // Lifecycle handler                               //
-    // - onInit (tag parameter)                        //
     // - onLoad (DOM not set)                          //
     // - willShow  (DOM set)                           //
     // - onRefresh  (recalled on reload)              //

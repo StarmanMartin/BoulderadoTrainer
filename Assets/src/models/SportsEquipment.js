@@ -43,7 +43,7 @@ export default class SportsEquipment extends SdcModel {
         "remote_field": null,
         "reverse_relation": false
       },
-      "name": {
+      "name_en": {
         "type": "CharField",
         "required": true,
         "max_length": 255,
@@ -56,10 +56,23 @@ export default class SportsEquipment extends SdcModel {
         "remote_field": null,
         "reverse_relation": false
       },
-      "addition": {
+      "name_de": {
         "type": "CharField",
         "required": false,
         "max_length": 255,
+        "is_relation": false,
+        "many_to_many": null,
+        "one_to_many": null,
+        "many_to_one": null,
+        "one_to_one": null,
+        "related_model": null,
+        "remote_field": null,
+        "reverse_relation": false
+      },
+      "weight": {
+        "type": "FloatField",
+        "required": false,
+        "max_length": null,
         "is_relation": false,
         "many_to_many": null,
         "one_to_many": null,
@@ -94,10 +107,11 @@ export default class SportsEquipment extends SdcModel {
     this._exercise_set = new SdcQuerySet('Exercise', { equipment: this.id });
     this._toManyFields.push([this._exercise_set, 'equipment']);
     this._id = null;
-    this._name = null;
-    this._addition = null;
+    this._name_en = null;
+    this._name_de = null;
+    this._weight = null;
     this._image = null;
-    this.setValues(data);
+    this.setValues(data || {});
   }
 
   setValues(data = {}) {
@@ -114,10 +128,13 @@ export default class SportsEquipment extends SdcModel {
       this.id = data.id ?? null;
     } catch {} 
     try {
-      this.name = data.name ?? null;
+      this.name_en = data.name_en ?? null;
     } catch {} 
     try {
-      this.addition = data.addition ?? null;
+      this.name_de = data.name_de ?? null;
+    } catch {} 
+    try {
+      this.weight = data.weight ?? null;
     } catch {} 
     try {
       this.image = data.image ?? null;
@@ -139,14 +156,19 @@ export default class SportsEquipment extends SdcModel {
     this._updateForm('id');
   }
 
-  set name(value){
-    this.setname(value);
-    this._updateForm('name');
+  set name_en(value){
+    this.setname_en(value);
+    this._updateForm('name_en');
   }
 
-  set addition(value){
-    this.setaddition(value);
-    this._updateForm('addition');
+  set name_de(value){
+    this.setname_de(value);
+    this._updateForm('name_de');
+  }
+
+  set weight(value){
+    this.setweight(value);
+    this._updateForm('weight');
   }
 
   set image(value){
@@ -171,14 +193,19 @@ export default class SportsEquipment extends SdcModel {
     this._id = this.parseValue(value, SportsEquipment.fields.id);
   }
 
-  setname(value){
-    this.validate(value, SportsEquipment.fields.name);
-    this._name = this.parseValue(value, SportsEquipment.fields.name);
+  setname_en(value){
+    this.validate(value, SportsEquipment.fields.name_en);
+    this._name_en = this.parseValue(value, SportsEquipment.fields.name_en);
   }
 
-  setaddition(value){
-    this.validate(value, SportsEquipment.fields.addition);
-    this._addition = this.parseValue(value, SportsEquipment.fields.addition);
+  setname_de(value){
+    this.validate(value, SportsEquipment.fields.name_de);
+    this._name_de = this.parseValue(value, SportsEquipment.fields.name_de);
+  }
+
+  setweight(value){
+    this.validate(value, SportsEquipment.fields.weight);
+    this._weight = this.parseValue(value, SportsEquipment.fields.weight);
   }
 
   setimage(value){
@@ -199,12 +226,16 @@ export default class SportsEquipment extends SdcModel {
     return this._id;
   }
 
-  get name(){
-    return this._name;
+  get name_en(){
+    return this._name_en;
   }
 
-  get addition(){
-    return this._addition;
+  get name_de(){
+    return this._name_de;
+  }
+
+  get weight(){
+    return this._weight;
   }
 
   get image(){

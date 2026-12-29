@@ -43,23 +43,23 @@ export default class SdcUser extends SdcModel {
         "remote_field": "user",
         "reverse_relation": true
       },
+      "sdc_api_tokens": {
+        "type": "ForeignKey",
+        "required": false,
+        "max_length": null,
+        "is_relation": true,
+        "many_to_many": false,
+        "one_to_many": true,
+        "many_to_one": false,
+        "one_to_one": false,
+        "related_model": "ApiToken",
+        "remote_field": "user",
+        "reverse_relation": true
+      },
       "id": {
         "type": "BigAutoField",
         "required": false,
         "max_length": null,
-        "is_relation": false,
-        "many_to_many": null,
-        "one_to_many": null,
-        "many_to_one": null,
-        "one_to_one": null,
-        "related_model": null,
-        "remote_field": null,
-        "reverse_relation": false
-      },
-      "password": {
-        "type": "CharField",
-        "required": true,
-        "max_length": 128,
         "is_relation": false,
         "many_to_many": null,
         "one_to_many": null,
@@ -223,8 +223,9 @@ export default class SdcUser extends SdcModel {
     this._toManyFields.push([this._settings, 'user']);
     this._exerciseday_set = new SdcQuerySet('ExerciseDay', { user: this.id });
     this._toManyFields.push([this._exerciseday_set, 'user']);
+    this._sdc_api_tokens = new SdcQuerySet('ApiToken', { user: this.id });
+    this._toManyFields.push([this._sdc_api_tokens, 'user']);
     this._id = null;
-    this._password = null;
     this._last_login = null;
     this._is_superuser = null;
     this._email = null;
@@ -238,7 +239,7 @@ export default class SdcUser extends SdcModel {
     this._toManyFields.push([this._groups, 'user']);
     this._user_permissions = new SdcQuerySet('Permission');
     this._toManyFields.push([this._user_permissions, 'user']);
-    this.setValues(data);
+    this.setValues(data || {});
   }
 
   setValues(data = {}) {
@@ -256,10 +257,11 @@ export default class SdcUser extends SdcModel {
     this.exerciseday_set = data.exerciseday_set || [];
     } catch {} 
     try {
-      this.id = data.id ?? null;
+    this.sdc_api_tokens.setFilter({ user:  data.id });
+    this.sdc_api_tokens = data.sdc_api_tokens || [];
     } catch {} 
     try {
-      this.password = data.password ?? null;
+      this.id = data.id ?? null;
     } catch {} 
     try {
       this.last_login = data.last_login ?? null;
@@ -313,14 +315,14 @@ export default class SdcUser extends SdcModel {
     this._updateForm('exerciseday_set');
   }
 
+  set sdc_api_tokens(value){
+    this.setsdc_api_tokens(value);
+    this._updateForm('sdc_api_tokens');
+  }
+
   set id(value){
     this.setid(value);
     this._updateForm('id');
-  }
-
-  set password(value){
-    this.setpassword(value);
-    this._updateForm('password');
   }
 
   set last_login(value){
@@ -394,15 +396,15 @@ export default class SdcUser extends SdcModel {
     this._exerciseday_set.setIds(this.parseValue(value, SdcUser.fields.exerciseday_set));
   }
 
+  setsdc_api_tokens(value){
+    this.validate(value, SdcUser.fields.sdc_api_tokens);
+    this._sdc_api_tokens.setIds(this.parseValue(value, SdcUser.fields.sdc_api_tokens));
+  }
+
   setid(value){
     this.validate(value, SdcUser.fields.id);
     this._toManyFields.forEach(([x, fn]) => x.setFilter({[fn]: value}));
     this._id = this.parseValue(value, SdcUser.fields.id);
-  }
-
-  setpassword(value){
-    this.validate(value, SdcUser.fields.password);
-    this._password = this.parseValue(value, SdcUser.fields.password);
   }
 
   setlast_login(value){
@@ -473,12 +475,12 @@ export default class SdcUser extends SdcModel {
     return this._exerciseday_set;
   }
 
-  get id(){
-    return this._id;
+  get sdc_api_tokens(){
+    return this._sdc_api_tokens;
   }
 
-  get password(){
-    return this._password;
+  get id(){
+    return this._id;
   }
 
   get last_login(){

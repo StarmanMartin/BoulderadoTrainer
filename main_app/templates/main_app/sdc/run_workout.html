@@ -9,7 +9,6 @@
     <div class="workout-container workout-container-{{ forloop.counter0 }}" data-pk="{{ set.pk }}">
         <div class="workout-start-title">
             <h1 class="set-title">{{ set.get_set_type_display }}</h1>
-            <p>{{ set. }}</p>
         </div>
         {% for ex in set.all_exercises %}
             <div class="exercise-container exercise-container-{{ ex.pk }}">

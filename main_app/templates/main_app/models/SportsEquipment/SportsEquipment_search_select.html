@@ -1,0 +1,5 @@
+{% for instance in instances %}
+    <div data-value="{{ instance.pk }}" data-search="{{ instance.name_en }},{{ instance.name_de }}" class="option-container">
+        <h5>{{ instance.full_name }}</h5>
+    </div>
+{% endfor %}

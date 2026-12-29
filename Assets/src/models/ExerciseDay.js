@@ -94,7 +94,7 @@ export default class ExerciseDay extends SdcModel {
     this._days = null;
     this._planed_date = null;
     this._start_time = null;
-    this.setValues(data);
+    this.setValues(data || {});
   }
 
   setValues(data = {}) {

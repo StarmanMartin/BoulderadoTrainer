@@ -1,11 +1,13 @@
-import {jest} from '@jest/globals';
+import { jest } from '@jest/globals';
 import * as _sdc from 'sdc_client';
 import $ from 'jquery';
 import _ from 'lodash';
 
-import {TextEncoder, TextDecoder} from 'util';
+import { TextEncoder, TextDecoder } from 'util';
 
-global.SCRIPT_OUTPUT = process.env.SCRIPT_OUTPUT?.split("\n") ?? "";
+// SCRIPT_OUTPUT is only set when DB_PYTHON_SCRIPT is configured in Assets/.sdc_env.
+global.SCRIPT_OUTPUT = (process.env.SCRIPT_OUTPUT || "").split("\n");
+global.SDC_TEST_USER = Object.fromEntries(SCRIPT_OUTPUT.filter((ol) => ol.startsWith('USER_FOR_SDC_TESTS$$$')).map((ol) => ol.replace(/^USER_FOR_SDC_TESTS\$\$\$/, '').split('$$$')));
 global.gettext = (x) => x;
 
 if (!File.prototype.arrayBuffer) {
@@ -34,7 +36,8 @@ if (!File.prototype.text) {
   };
 }
 
-await new Promise(resolve => {
+// Read the window.* settings (CSRF token, DEBUG, ...) from the index page of the test server.
+await new Promise((resolve, reject) => {
   $.get('/').then((res) => {
     for (let line of res.split('\n')) {
       line = line.trim();
@@ -44,8 +47,9 @@ await new Promise(resolve => {
     }
     resolve();
   }).catch((e) => {
-    console.error(e);
+    reject(new Error(`The test server did not answer GET / (status ${e?.status}). ` +
+      'See the server log in Assets/tests/logs/.'));
   });
 });
 
-Object.assign(global, {TextDecoder, TextEncoder, $, jest, _sdc, _});
+Object.assign(global, { TextDecoder, TextEncoder, $, jest, _sdc, _ });

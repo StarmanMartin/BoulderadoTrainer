@@ -27,10 +27,10 @@ describe('Register', () => {
             account_number:'1234qweR!11',
             main_gym: 1
         }});
-        console.log(user.id);
-        const settings = await user.settings.querySet.deref().get();
-        console.log(user.settings.querySet.deref());
-        console.log(settings);
+        expect(user.id).toBeGreaterThan(0);
+        const settings = await user.settings.get();
+        expect(settings.id).toBeGreaterThan(0);
+        expect(settings.monday).toBe('no');
 
         const $div = $('body').find('register');
         expect($div.length).toBeGreaterThan(0);

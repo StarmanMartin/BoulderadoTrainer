@@ -34,7 +34,10 @@
     ],
     "testMatch": [
       "<rootDir>/*/Assets/tests/*.test.js?(x)"
-    ]
+    ],
+    "moduleNameMapper": {
+      "^sdc_client$": "<rootDir>/node_modules/sdc_client"
+    }
   },
   "keywords": [],
   "author": "",
@@ -79,6 +82,6 @@
     "esm": "^3.2.25",
     "jquery": "^3.7.0",
     "lodash": "^4.17.23",
-    "sdc_client": "^0.158.7"
+    "sdc_client": "^0.175.1"
   }
 }

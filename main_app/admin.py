@@ -35,7 +35,7 @@ class ExerciseSetAdmin(admin.ModelAdmin):
 admin.site.register(ExerciseSet, ExerciseSetAdmin)
 
 class SportsEquipmentAdmin(admin.ModelAdmin):
-    list_display = ("name",)
+    list_display = ("full_name",)
     #fieldsets = UserAdmin.fieldsets + (
     #    (None, {"fields": ("birthday", "bio")}),
     #)

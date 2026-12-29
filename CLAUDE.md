@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-A Django 5 + SimpleDomControl (SDC) app that generates personalized climbing/bouldering training plans. Users declare their weekly availability and climbing grade; the app generates a week of workouts and the exercises that fill them.
+A Django 6 + SimpleDomControl (SDC) app that generates personalized climbing/bouldering training plans. Users declare their weekly availability and climbing grade; the app generates a week of workouts and the exercises that fill them.
 
 Python is managed by Poetry (>=3.13), JS by Yarn (Node 22, ESM). The frontend is **not** a SPA framework — it is SDC, a Django-integrated controller system described below.
 
@@ -16,20 +16,27 @@ poetry install --no-root
 ./manage.py migrate
 ./manage.py runserver
 ./manage.py test main_app                              # all Django tests
-./manage.py test main_app.tests.UserTestCase.test_week  # single test
+./manage.py test main_app.tests.UserTestCase.test_week  # single test (tests call fill_pattern(), which overwrites media/exercises/)
 
 # Frontend
 yarn install
-yarn develop        # gulp watch: scss + webpack, rebuilds on change
+yarn develop        # gulp watch + browser-sync on :3000, proxying a runserver you start yourself on :8000
 yarn build          # production bundle
 yarn sdc_test       # jest (see caveat below)
 yarn sdc_test -t "Load Content"   # single test by name
 
-# Seeding (order matters — pattern_seed depends on nothing, test_seed creates the admin)
+# Seeding (the two seeds are independent; test_seed creates the admin)
 ./manage.py test_seed            # admin@example.com / 1234qweR! + ~100 gyms
 ./manage.py pattern_seed         # exercises, stretches, WorkoutPatterns
-./manage.py create_exercise_seed # regenerate main_app/fixtures/Exercise.json FROM the current DB
+./manage.py create_exercise_seed # regenerate main_app/fixtures/Exercise.json (+ images from media/) FROM the current DB
+
+# Analysis / reset
+./manage.py create_exercises_sheet # xlsx of rep counts per pattern × UIAA grade; use it to check point/intensity tuning
+./manage.py sdc_agent check        # SDC consistency check; its "html_select_template ... cannot be imported" errors are false positives
+./manage.py clean_exercises        # deletes every ExercisePlan, but not the ExerciseDays (see plan_day below)
 ```
+
+`test_points` and `test_plan_day` currently fail: they still assert the older stepped `calculate_points()` and smaller `MAX_POINTS`. Don't read those two as regressions from your change.
 
 `yarn sdc_test` is not a plain unit-test run. Its `globalSetup` (`Assets/tests/config/pre-test-setup.js`) dumps the default DB, spawns a **real Django dev server on port 8765** against a separate `jest` SQLite database (`test_db.sqlite3`, selected via `DJANGO_DATABASE=jest`), migrates, flushes, and reloads the dump. It requires `Assets/.sdc_python_env` to contain a valid `PYTHON` path — that file is gitignored, so on a fresh checkout run `./manage.py sdc_init` first. Server logs land in `Assets/tests/logs/`.
 
@@ -51,9 +58,9 @@ So a controller directory holds a real `.js` and `.scss` plus a **symlinked `.ht
 3. `main_app/Assets/src/main_app/controller/<name>/<name>.js` — an `AbstractSDC` subclass whose `contentUrl` must match that path, ending in `app.register(Controller)`
 4. `main_app/Assets/src/main_app/main_app.organizer.js` — the import that makes it load
 
-Registration derives a custom element from the class name: `CalenderViewController` → `<calender-view>`. Controllers use lifecycle hooks (`onInit`, `onLoad`, `willShow`, `onRefresh`, `onRemove`) and may return JSX from methods. Mixins are attached via `.addMixin('sdc-detail-view')`.
+Registration derives a custom element from the class name: `CalenderViewController` → `<calender-view>`. Controllers use lifecycle hooks (`onLoad`, `willShow`, `onRefresh`, `onRemove`) and may return JSX from methods. `onInit` is no longer called by SDC: read the tag's `data-*` parameters from `this.params` in `onLoad`. The navigator re-shows a view it already loaded; set `this.navReuse = false` in views whose content goes stale (`run_workout`, `register_c`). Mixins are attached via `.addMixin('sdc-detail-view')`.
 
-**Models are mirrored into JS.** Every Django model inheriting `SdcModel` declares a `_SdcMeta` (form paths, list/detail template paths) plus `is_authorised`/`get_queryset` classmethods, which SDC uses to serve CRUD over the wire. `./manage.py sdc_make_model_js` generates the matching `Assets/src/models/*.js` — **these are generated; never hand-edit them.** Regenerate after any model field change, and register new ones in `Assets/src/models/src.js`. Controllers query them with `this.querySet('UserSettings', {user__id: id})`.
+**Models are mirrored into JS.** Every Django model inheriting `SdcModel` declares an `SdcMeta` or `_SdcMeta` (form paths, list/detail/select template paths) plus `is_authorised`/`get_queryset` classmethods, which SDC uses to serve CRUD over the wire. In this app those classmethods currently allow everything (`True` / `objects.all()`), so there is no per-user isolation to rely on. `WorkoutPattern` and `ExerciseElement` are plain Django models with no JS mirror. `./manage.py sdc_make_model_js` generates the matching `Assets/src/models/*.js` — **these are generated; never hand-edit them.** Regenerate after any model field change, and register new ones in `Assets/src/models/src.js`. Controllers query them with `this.querySet('UserSettings', {user__id: id})`.
 
 `BoulderadoTrainer/settings.py` extends `base_settings.py` (not the reverse) and adds the SDC/channels/daphne stack. `SERVER_CALL_VIA_WEB_SOCKET = False`, so SDC calls go over HTTP.
 
@@ -63,35 +70,37 @@ This is the domain core and it spans `main_app/models.py` end to end. Reading on
 
 `UserSettings` holds per-weekday availability (`no` / `home` / `gym` / `outdoor`) and climbing grades. Two derived fields drive everything:
 
-- **`calculate_points()`** → `workout_points`, scaled from `bouldering_grade`/`climbing_grade` against `MAX_POINTS = 220000`.
-- **`organize_week()`** → `workout_plan`, an encoded string `"<factor>:<7 comma-separated codes>"`. Codes: `a` alternating, `m` max strength, `e` endurance, `-` climbing, `+` climbing+workout, `_` rest. Gym days alternate `+`/`-`; home days between gym days alternate `e`/`m`; the factor decays as the week gets fuller (floor 0.8).
+- **`calculate_points()`** → `workout_points`, scaled from `bouldering_grade`/`climbing_grade` linearly against `MAX_POINTS` (top of `models.py`), using the better of the two.
+- **`organize_week()`** → `workout_plan`, an encoded string `"<factor>:<7 comma-separated codes>"`. Codes: `a` alternating, `m` max strength, `e` endurance, `-` climbing, `+` climbing+workout, `_` rest. Gym days alternate `+`/`-`; home days between gym days alternate `e`/`m`; a lone home day between gym days gets `a`; `outdoor` is ignored and ends up as rest. The factor decays as the week gets fuller (floor 0.8).
+
+`UserSettings.save()` recomputes both when grades or weekdays change.
 
 `plan_day(day)` reads that plan and builds the object graph:
 
 ```
 ExerciseDay (one per user per date, unique_together)
 └── ExercisePlan (e_type from the plan code, strain rotating a→l→c across days)
-    └── ExerciseSet ×3 — warm (points//2), main (points), cool (MAX_POINTS//5)
+    └── ExerciseSet ×3 — warm (MAX_POINTS//5), main (points), cool (MAX_POINTS//5)
         └── ExerciseElement ×N (exercise + amount + order)
 ```
 
-`ExerciseSet.create_new()` picks a random `WorkoutPattern` matching the set type, expands `pattern`×`repetition` into per-exercise point shares via `get_normalized_pattern()`, then calls `random_pick_exercises()` — a **weighted** random walk where an exercise's weight is its strain value for the day's target region, biased by `endurance_to_maximum_strength` in the direction of the day's `e_type`. Repetition count is `ceil(share / exercise.points())`.
+Only `e` and `m` days get an `ExercisePlan`; `a`, `+` and `-` days get a bare `ExerciseDay`, and rest days return `None`. `plan_day()` returns an existing `ExerciseDay` untouched, so changes to settings or generator code only affect dates without one; delete the `ExerciseDay` to regenerate. It is also called while *rendering* `UserSettings_details.html` (via `_prepare_detail_context()`), so viewing the calendar writes rows for two weeks.
 
-`Exercise.points()` is the unit that ties it together: `100 × intensity_factor`, scaled by the endurance/max-strength ratio, then split across arms/legs/core by that exercise's strain share. Changing a strain value changes both selection probability and rep counts.
+`ExerciseSet.create_new()` picks a random `WorkoutPattern` matching the set type, expands `pattern`×`repetition` into per-exercise point shares via `get_normalized_pattern()`, takes candidates from `Exercise.get_all()` (main sets: only an `intensity_factor` window around the user's grade; the user's `equipment` is not considered), then calls `random_pick_exercises()` — a **weighted** random walk where an exercise's weight is its strain value for the day's target region *plus* its `endurance_to_maximum_strength` fit (0–10) for the day's `e_type`, so zero strain lowers the odds without excluding it. Repetition count is `ceil(share / exercise.points())`.
+
+`Exercise.points()` is the unit that ties it together: `100 × intensity_factor`. Its optional arguments scale by endurance/max-strength ratio and strain share, but the generator calls it with none, so rep counts depend only on `intensity_factor`; strain values affect selection only.
+
+`docs/exercise-set-generation.md` (selection math, known quirks) and `docs/db-map.md` (schema, cascades) go deeper, but are hand-written and partly outdated (e.g. `MAX_POINTS = 220000`, warm budget, seed flags, `SportsEquipment` fields). The code wins.
 
 ## Exercise seed data
 
-Two sources feed the same table, and they disagree — know which wins:
+`main_app/fixtures/Exercise.json` is the only source: a `dumpdata` snapshot of 36 exercises (16 main, 20 cooldown stretches), with images in `main_app/fixtures/media/exercises/`. To change exercises, edit them in the DB (e.g. via admin) and run `create_exercise_seed`.
 
-- `main_app/fixtures/Exercise.json` — a `dumpdata` snapshot of someone's dev DB (28 rows: 8 main exercises, 20 stretches), with images under `main_app/fixtures/media/exercises/`. It is *generated*, not curated.
-- `main_app/management/commands/utils/strtchings.py` — the authored source for the 20 stretches.
-
-`pattern_seed.fill_pattern()` loads the fixture first, then overwrites every stretch from `strtchings.py`, so for stretches the Python file wins and a stale fixture is harmless. The 8 main exercises exist only in the fixture. Images are written on creation only — re-saving them would mint new randomly-suffixed files and orphan the old ones.
-
-`fill_pattern()` also recomputes `warm`/`cool`/`main` on all exercises after loading, so those booleans in the fixture are discarded.
+`pattern_seed.fill_pattern()` loads the fixture over existing rows with the same pk and copies its images over `media/exercises/`, so export local edits first. It then recomputes `warm` from `points()`, discarding the fixture's value; `main` and `cool` are kept. If no exercise is flagged for a set type, `create_new()` raises `ValueError`.
 
 ## Conventions
 
 - Model choice constants live in `main_app/options.py` (`WORKOUT_TYPE`, `STRAIN`, `FONT_GRADES`, `UIAA_GRADES`) — grades are stored as **indices into those lists**, with `-1` meaning "I don't climb/boulder".
 - `SdcUser` is the custom auth model, keyed on email; saving a new one auto-creates its `UserSettings`.
-- User-facing strings use `gettext_lazy as _`.
+- Never delete rows in an `SdcMeta.on_disconnected` hook: SDC calls it with every row matching the socket's filter, not just the ones that client created (guarded by `SdcIntegrationTestCase`).
+- User-facing strings use `gettext_lazy as _`. Translatable DB content uses paired `*_en` / `*_de` fields behind a property (`Exercise.name`, `SportsEquipment.name`); query and order by the real fields, not the property.

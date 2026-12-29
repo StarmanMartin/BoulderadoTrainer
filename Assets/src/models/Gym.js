@@ -207,7 +207,7 @@ export default class Gym extends SdcModel {
     this._climbing = null;
     this._training_area = null;
     this._scale_boulder = null;
-    this.setValues(data);
+    this.setValues(data || {});
   }
 
   setValues(data = {}) {
