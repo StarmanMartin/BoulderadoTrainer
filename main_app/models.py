@@ -17,7 +17,7 @@ from django.db import models
 from django.utils.translation import gettext_lazy as _, get_language
 from sdc_user.models import SdcUser as AbstractSdcUser, sdc_user_get_queryset, sdc_user_is_authorised
 
-from main_app.options import WORKOUT_SET_TYPE, WORKOUT_TYPE, STRAIN, TIME_CHOICES, FONT_GRADES, FONT_GRADES_CHOICES, UIAA_GRADES, UIAA_GRADES_CHOICES
+from main_app.options import AMOUNT_LIMITS, WORKOUT_SET_TYPE, WORKOUT_TYPE, STRAIN, TIME_CHOICES, FONT_GRADES, FONT_GRADES_CHOICES, UIAA_GRADES, UIAA_GRADES_CHOICES
 from main_app.permissions import EDIT_ACTIONS, READ_ACTIONS, OwnerOnly, PublicReadOnly, SuperuserOnly
 
 MAX_POINTS = 1000000
@@ -47,10 +47,10 @@ class Gym(PublicReadOnly, models.Model, SdcModel):
 
     class SearchForm(AbstractSearchForm):
         """A default search form used in the list view. You can delete it if you dont need it"""
-        CHOICES = (("id", "Id"),)
+        CHOICES = (("name", _("Name")), ("city", _("City")))
         PLACEHOLDER = ""
         DEFAULT_CHOICES = CHOICES[0][0]
-        SEARCH_FIELDS = ("id",)
+        SEARCH_FIELDS = ("name", "city", "postal_code")
 
     class _SdcMeta:
         """Meta data information needed to manage all SDC operations."""
@@ -169,10 +169,10 @@ class SportsEquipment(PublicReadOnly, models.Model, SdcModel):
 
     class SearchForm(AbstractSearchForm):
         """A default search form used in the list view. You can delete it if you dont need it"""
-        CHOICES = (("id", "Id"),)
+        CHOICES = (("name_en", _("Name")),)
         PLACEHOLDER = ""
         DEFAULT_CHOICES = CHOICES[0][0]
-        SEARCH_FIELDS = ("id",)
+        SEARCH_FIELDS = ("name_en", "name_de")
 
     class _SdcMeta:
         """Meta data information needed to manage all SDC operations."""
@@ -314,20 +314,23 @@ class UserSettings(OwnerOnly, models.Model, SdcModel):
             return None
         points = int(self.workout_points * float(factor))
         ep_obj = ExerciseDay.objects.create(user=self.user, days=day, planed_date=for_day, start_time=None)
-        if workout_type in ['e', 'm']:
+        if workout_type in ['e', 'm', 'a', '+']:
             strain_order = ['a', 'l', 'c']
             try:
-                last_plan = ExerciseDay.objects.filter(day_plan__strain__in=strain_order, user=self.user, planed_date__lt=for_day).latest(
+                last_day = ExerciseDay.objects.filter(day_plan__strain__in=strain_order, user=self.user, planed_date__lt=for_day).latest(
                     'planed_date')
-                last_strain = last_plan.day_plan.first().strain
+                last_plan = last_day.day_plan.first()
+                last_strain, last_type = last_plan.strain, last_plan.e_type
             except ObjectDoesNotExist:
-                last_strain = 'c'
+                last_strain, last_type = 'c', 'm'
             # ('a', 'Arms'), ('l', 'Legs'), ('c', 'Core')
 
             strain_idx = strain_order.index(last_strain)
             next_strain = strain_order[(strain_idx + 1) % len(strain_order)]
-            new_day = ExercisePlan.objects.create(e_type=workout_type, strain=next_strain, plan=ep_obj)
-            new_day.new_set(self, points)
+            # Alternating days and the workout after climbing take turns with the last workout.
+            e_type = workout_type if workout_type in ['e', 'm'] else ('m' if last_type == 'e' else 'e')
+            new_day = ExercisePlan.objects.create(e_type=e_type, strain=next_strain, plan=ep_obj)
+            new_day.new_set(self, points, short=workout_type == '+')
         return ep_obj
 
     class SearchForm(AbstractSearchForm):
@@ -362,6 +365,12 @@ class UserSettings(OwnerOnly, models.Model, SdcModel):
                 (self.saturday, self.get_saturday_display()),
                 (self.sunday, self.get_sunday_display())]
         week = [{'v': v, 'd': d} for v, d in week]
+        labels = dict(TIME_CHOICES)
+
+        def past_label(day_setting, content):
+            # The settings may have changed since that day: only say what the kept day still shows.
+            kind = 'gym' if not content else ('gym' if day_setting['v'] == 'gym' else 'home')
+            return {'v': kind, 'd': labels[kind]}
 
         def week_iterator():
             now = timezone.now().date()
@@ -370,7 +379,12 @@ class UserSettings(OwnerOnly, models.Model, SdcModel):
             def day_iterator(week_day):
 
                 for day in range(7):
-                    exercise_day: ExerciseDay = self.plan_day(week_day)
+                    is_past = week_day < now
+                    if is_past:
+                        # Past days are history: show them, but do not plan them afterwards.
+                        exercise_day = ExerciseDay.objects.filter(user=self.user, planed_date=week_day).first()
+                    else:
+                        exercise_day = self.plan_day(week_day)
                     if exercise_day is None:
                         content = []
                         expected_day = None
@@ -378,12 +392,14 @@ class UserSettings(OwnerOnly, models.Model, SdcModel):
                     else:
                         content = list(exercise_day.day_plan.all().values_list('id', flat=True))
                         expected_day = week[week_day.weekday()]
+                        if is_past:
+                            expected_day = past_label(expected_day, content)
                         pk = exercise_day.pk
                     yield {
                         'pk': pk,
                         'date': week_day,
                         'is_today': now == week_day,
-                        'is_past': week_day < now,
+                        'is_past': is_past,
                         'content': content,
                         'expected_day': expected_day,
                     }
@@ -518,6 +534,13 @@ class Exercise(PublicReadOnly, models.Model, SdcModel):
                 points = self.strain_core * points / total_strain
         return math.ceil(points)
 
+    def amount(self, share: float, set_type: Literal['warm', 'cool', 'main']) -> int:
+        """Repetitions or seconds worth ``share`` points, within AMOUNT_LIMITS. Seconds are multiples of 5."""
+        minimum, maximum, scale = AMOUNT_LIMITS[set_type][self.e_type]
+        amount = scale * share / self.points()
+        amount = 5 * round(amount / 5) if self.e_type == 's' else math.ceil(amount)
+        return min(maximum, max(minimum, amount))
+
     def __str__(self):
         return self.name
 
@@ -594,9 +617,9 @@ class ExercisePlan(OwnerOnly, models.Model, SdcModel):
         sets.sort(key=lambda o: o.get_idx())
         return sets
 
-    def new_set(self, user_settings: UserSettings, points):
+    def new_set(self, user_settings: UserSettings, points, short=False):
         ExerciseSet.create_new(user_settings, self, MAX_POINTS // 5, 'warm')
-        ExerciseSet.create_new(user_settings, self, points, 'main')
+        ExerciseSet.create_new(user_settings, self, points, 'main', short)
         ExerciseSet.create_new(user_settings, self, MAX_POINTS // 5, 'cool')
 
 
@@ -708,8 +731,22 @@ class ExerciseSet(OwnerOnly, models.Model, SdcModel):
                     if len(r_s) == 0:
                         return res
 
+    @staticmethod
+    def number_of_rounds(pattern_rounds: int, points: int, set_type: Literal['warm', 'cool', 'main'], short=False) -> int:
+        """
+        Main sets get more rounds the better the user is: from half of the pattern's rounds up to 125 %, half of that
+        after climbing (``short``).
+        """
+        if set_type != 'main':
+            return pattern_rounds
+        factor = 0.5 + 0.75 * min(1, points / MAX_POINTS)
+        if short:
+            return max(1, round(pattern_rounds * factor / 2))
+        return max(2, round(pattern_rounds * factor))
+
     @classmethod
-    def create_new(cls, user_settings: UserSettings, exercise_day: ExercisePlan, points: int, set_type: Literal['warm', 'cool', 'main']):
+    def create_new(cls, user_settings: UserSettings, exercise_day: ExercisePlan, points: int,
+                   set_type: Literal['warm', 'cool', 'main'], short=False):
         pattern = WorkoutPattern.objects.filter(**{set_type:True}).order_by('?').first()
         if not pattern:
             return
@@ -724,9 +761,11 @@ class ExerciseSet(OwnerOnly, models.Model, SdcModel):
         if not exercises:
             raise ValueError(f"No exercise available for a '{set_type}' set - seed the Exercise table.")
         exercise_set = cls.objects.create(day=exercise_day, set_type=set_type, pattern=pattern)
-        for idx, e_points in enumerate(np):
+        rounds = cls.number_of_rounds(len(pattern.repetition_list), points, set_type, short)
+        for idx in range(rounds * pattern.number_of_exercises):
             exercise = exercises[idx % len(exercises)]
-            amount = math.ceil(e_points / exercise.points())
+            # Additional rounds start the pattern again.
+            amount = exercise.amount(np[idx % len(np)], set_type)
             ExerciseElement.objects.create(exercise=exercise, exerciseSet=exercise_set, mode=exercise.e_type, amount=amount,order=idx)
 
 

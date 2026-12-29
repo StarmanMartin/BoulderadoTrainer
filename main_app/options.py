@@ -1,6 +1,16 @@
 from django.utils.translation import gettext_lazy as _
 
 WORKOUT_SET_TYPE = [('warm', _('Warmup')), ('main', _('Main')), ('cool', _('Cooldown'))]
+
+# What one exercise of a set may ask for: (minimum, maximum, amount per point ratio) for repetitions (r) and seconds (s).
+# The ratio is the exercise's share of the set's points divided by Exercise.points(). Harder grades get harder exercises
+# and more rounds (ExerciseSet.number_of_rounds), not more repetitions.
+AMOUNT_LIMITS = {
+    'warm': {'r': (10, 20, 0.22), 's': (20, 40, 0.66)},
+    'main': {'r': (5, 25, 0.3), 's': (15, 60, 1)},
+    'cool': {'r': (10, 20, 0.22), 's': (20, 45, 0.22)},
+}
+
 WORKOUT_TYPE = [('e', 'Endurance'), ('m', 'Maximum strength'), ('g', 'Gym'), ('g+', 'Gym+')]
 STRAIN = [('a', 'Arms'), ('l', 'Legs'), ('c', 'Core')]
 

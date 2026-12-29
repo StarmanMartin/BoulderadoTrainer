@@ -1,4 +1,4 @@
-import {AbstractSDC, app} from 'sdc_client';
+import {AbstractSDC, app, trigger} from 'sdc_client';
 
 
 class RunWorkoutController extends AbstractSDC {
@@ -15,6 +15,8 @@ class RunWorkoutController extends AbstractSDC {
     this._$currentSetContainer = null;
     this._$currentRepContainer = null;
     this._$exContainer =  null;
+    this._timers = new Set();
+    this._wasShown = false;
     /**
      * Uncomment the following line to make sure the HTML template
      * of this controller is not cached and reloaded for every instance
@@ -55,6 +57,39 @@ class RunWorkoutController extends AbstractSDC {
     return super.willShow();
   }
 
+  onRemove() {
+    this._timers.forEach((timer) => clearTimeout(timer));
+    this._timers.clear();
+    return super.onRemove();
+  }
+
+  /** Like setTimeout, but the workout stops when the user leaves this view. */
+  _later(callback, ms) {
+    const timer = setTimeout(() => {
+      this._timers.delete(timer);
+      if (!this._isLeft()) {
+        callback();
+      }
+    }, ms);
+    this._timers.add(timer);
+  }
+
+  /** The navigator keeps a view for a while after the user left it, without the class 'active'. */
+  _isLeft() {
+    const isHidden = this.$container.parents('.sdc_sub_detail_container').not('.active').length > 0;
+    this._wasShown ||= !isHidden;
+    return isHidden && this._wasShown;
+  }
+
+  finishWorkout() {
+    this.find('.workout-container, .div-count-down-container').removeClass('active');
+    this.find('.workout-finished').addClass('active');
+  }
+
+  closeWorkout() {
+    trigger('goTo', '/~main-view');
+  }
+
   nextExercise() {
     if (!this._$currentRepContainer) {
       this._$currentSetContainer.find(`.exercise-rep-meta-container`).removeClass('active');
@@ -79,18 +114,21 @@ class RunWorkoutController extends AbstractSDC {
     this._$currentSetContainer.find('.exercise-container.active').removeClass('active');
     this._$currentSetContainer.find(`.exercise-container-${pk}`).addClass('active');
     this._$exContainer.find('.btn-control').hide();
-    setTimeout(()=> {
+    this._later(()=> {
       this._$exContainer.find('.btn-control').fadeIn(200);
     }, 500);
 
   }
 
   startWorkout() {
+    if (this.find(`.workout-container-${this._setCounter}`).length === 0) {
+      return this.finishWorkout();
+    }
     let $span = this.find('.text-count-down');
     let val = 1;
     $span.text(val);
     let countDown = () => {
-      setTimeout(() => {
+      this._later(() => {
         val -= 1;
         $span.text(val);
         if (val === -1) {
@@ -124,9 +162,9 @@ class RunWorkoutController extends AbstractSDC {
     $btn.hide();
     const $amountSpan = this._$exContainer.find('.amount .value');
     const nextStep = ()=> {
-      setTimeout(()=> {
+      this._later(()=> {
         amount--;
-        if(amount === 0) {
+        if(amount <= 0) {
           this.nextExercise();
           return;
         }

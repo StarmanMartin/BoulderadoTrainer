@@ -40,8 +40,6 @@ cp .env.example .env
 ./manage.py clean_exercises        # deletes every ExercisePlan, but not the ExerciseDays (see plan_day below)
 ```
 
-`test_points` and `test_plan_day` currently fail: they still assert the older stepped `calculate_points()` and smaller `MAX_POINTS`. Don't read those two as regressions from your change.
-
 `yarn sdc_test` is not a plain unit-test run. Its `globalSetup` (`Assets/tests/config/pre-test-setup.js`) migrates and flushes a separate `jest` SQLite database (`test_db.sqlite3`, not in git, selected via `DJANGO_DATABASE=jest`), fills it with the made-up data of `Assets/tests/config/test_data.py` and spawns a **real Django dev server on port 8765** against it. Do not switch `COPY_DEFAULT_DB` on in `Assets/.sdc_env`: it copies the accounts of the development DB into a dump. It requires `Assets/.sdc_python_env` to contain a valid `PYTHON` path — that file is gitignored, so on a fresh checkout run `./manage.py sdc_init` first. Server logs land in `Assets/tests/logs/`.
 
 ## SDC architecture
@@ -88,9 +86,9 @@ ExerciseDay (one per user per date, unique_together)
         └── ExerciseElement ×N (exercise + amount + order)
 ```
 
-Only `e` and `m` days get an `ExercisePlan`; `a`, `+` and `-` days get a bare `ExerciseDay`, and rest days return `None`. `plan_day()` returns an existing `ExerciseDay` untouched, so changes to settings or generator code only affect dates without one; delete the `ExerciseDay` to regenerate. It is also called while *rendering* `UserSettings_details.html` (via `_prepare_detail_context()`), so viewing the calendar writes rows for two weeks.
+`e`, `m`, `a` and `+` days get an `ExercisePlan`; `a` and `+` take the opposite type of the last workout, and `+` gets a shorter main set. `-` days get a bare `ExerciseDay`, and rest days return `None`. `plan_day()` returns an existing `ExerciseDay` untouched, so changes to settings or generator code only affect dates without one; delete the `ExerciseDay` to regenerate. It is also called while *rendering* `UserSettings_details.html` (via `_prepare_detail_context()`), so viewing the calendar writes rows from today on; past days are only read, never planned afterwards. `UserSettingsForm.save()` deletes the days from today on when a grade or weekday changed (`PLAN_FIELDS`) and keeps past days as history.
 
-`ExerciseSet.create_new()` picks a random `WorkoutPattern` matching the set type, expands `pattern`×`repetition` into per-exercise point shares via `get_normalized_pattern()`, takes candidates from `Exercise.get_all()` (main sets: only an `intensity_factor` window around the user's grade; the user's `equipment` is not considered), then calls `random_pick_exercises()` — a **weighted** random walk where an exercise's weight is its strain value for the day's target region *plus* its `endurance_to_maximum_strength` fit (0–10) for the day's `e_type`, so zero strain lowers the odds without excluding it. Repetition count is `ceil(share / exercise.points())`.
+`ExerciseSet.create_new()` picks a random `WorkoutPattern` matching the set type, expands `pattern`×`repetition` into per-exercise point shares via `get_normalized_pattern()`, takes candidates from `Exercise.get_all()` (main sets: only an `intensity_factor` window around the user's grade; the user's `equipment` is not considered), then calls `random_pick_exercises()` — a **weighted** random walk where an exercise's weight is its strain value for the day's target region *plus* its `endurance_to_maximum_strength` fit (0–10) for the day's `e_type`, so zero strain lowers the odds without excluding it. `Exercise.amount(share, set_type)` turns the share into repetitions or seconds within `AMOUNT_LIMITS` (`options.py`). Better users get more rounds (`ExerciseSet.number_of_rounds()`), not more repetitions.
 
 `Exercise.points()` is the unit that ties it together: `100 × intensity_factor`. Its optional arguments scale by endurance/max-strength ratio and strain share, but the generator calls it with none, so rep counts depend only on `intensity_factor`; strain values affect selection only.
 
@@ -98,7 +96,7 @@ Only `e` and `m` days get an `ExercisePlan`; `a`, `+` and `-` days get a bare `E
 
 ## Exercise seed data
 
-`main_app/fixtures/Exercise.json` is the only source: a `dumpdata` snapshot of 36 exercises (16 main, 20 cooldown stretches), with images in `main_app/fixtures/media/exercises/`. To change exercises, edit them in the DB (e.g. via admin) and run `create_exercise_seed`.
+`main_app/fixtures/Exercise.json` is the only source: a `dumpdata` snapshot of 44 exercises (24 main, 20 cooldown stretches), with images in `main_app/fixtures/media/exercises/`. To change exercises, edit them in the DB (e.g. via admin) and run `create_exercise_seed`.
 
 `pattern_seed.fill_pattern()` loads the fixture over existing rows with the same pk and copies its images over `media/exercises/`, so export local edits first. It then recomputes `warm` from `points()`, discarding the fixture's value; `main` and `cool` are kept. If no exercise is flagged for a set type, `create_new()` raises `ValueError`.
 

@@ -9,14 +9,16 @@ from django.core import mail
 from django.template.loader import render_to_string
 from django.test import TestCase, TransactionTestCase
 
-from .forms import SdcUserChangeForm, SdcUserCreationForm
+from .forms import SdcUserChangeForm, SdcUserCreationForm, UserSettingsForm
 from .management.commands.pattern_seed import fill_pattern
 from .management.commands.test_seed import fill_gyms
-from .models import SdcUser as User, Gym, UserSettings, ExerciseDay, ExercisePlan, FONT_GRADES_CHOICES, MAX_POINTS, \
+from .models import SdcUser as User, Gym, UserSettings, ExerciseDay, ExercisePlan, ExerciseSet, FONT_GRADES_CHOICES, MAX_POINTS, \
     FONT_GRADES, WorkoutPattern, Exercise
 from django.utils import timezone
 
-from .options import UIAA_GRADES
+from sdc_core.sdc_extentions.search import handle_search_form
+
+from .options import AMOUNT_LIMITS, UIAA_GRADES
 
 
 class UserTestCase(TestCase):
@@ -61,19 +63,17 @@ class UserTestCase(TestCase):
         self.assertTrue(login_successful)
 
     def test_points(self):
-        """Test the points calculation."""
-        self.settings.bouldering_grade = FONT_GRADES_CHOICES[1][0]
-        self.settings.climbing_grade = FONT_GRADES_CHOICES[1][0]
-        self.settings.calculate_points()
-        self.assertEqual(self.settings.workout_points, MAX_POINTS / 10)
-        for (idx,name) in FONT_GRADES_CHOICES[1:]:
+        """The points grow evenly with the better of the two grades."""
+        self.settings.climbing_grade = -1
+        for idx, name in FONT_GRADES_CHOICES:
             self.settings.bouldering_grade = idx
             self.settings.calculate_points()
-            expected_points = (MAX_POINTS * math.ceil(10 * (idx + 1) / len(FONT_GRADES))) // 10
-            # print(f"{name}: {self.settings.workout_points}")
-            self.assertEqual(self.settings.workout_points, expected_points)
+            self.assertEqual(self.settings.workout_points, math.ceil(MAX_POINTS * (idx + 1) / len(FONT_GRADES)), name)
         self.assertEqual(self.settings.workout_points, MAX_POINTS)
-        self.settings.save()
+        self.settings.bouldering_grade = -1
+        self.settings.climbing_grade = len(UIAA_GRADES) - 1
+        self.settings.calculate_points()
+        self.assertEqual(self.settings.workout_points, MAX_POINTS)
 
     def test_week(self):
         """Test the points calculation."""
@@ -82,33 +82,77 @@ class UserTestCase(TestCase):
         self.assertEqual(self.settings.workout_plan, '0.8:m,e,+,a,-,_,_')
 
     def test_plan_day(self):
-        """Test the points calculation."""
-        for w in WorkoutPattern.objects.all():
-            if w.id not in [3, 5]:
-                w.delete()
-
-        # Points of one exerciser in a set decided by max Points of one exercise should not be more the 15 repetitions
-        a = WorkoutPattern.objects.all()[0].get_normalized_pattern(MAX_POINTS)[0 - 1] / 1000
-        self.assertGreater(a, 12)
-        self.assertLessEqual(a, 15)
-        # Same for minimal points
-        b = WorkoutPattern.objects.all()[0].get_normalized_pattern(MAX_POINTS/10)[0 - 1] / 100
-        self.assertGreater(b, 12)
-        self.assertLessEqual(b, 15)
-
-
-        self.settings.organize_week()
-        self.settings.save()
-        self.assertEqual(self.settings.workout_plan, '0.8:m,e,+,a,-,_,_')
-
+        """A day gets a warmup, a main set and a cooldown, with whole rounds of the pattern."""
         ed: ExerciseDay = self.settings.plan_day(0)
-        plans = ed.day_plan.all()
-        self.assertEqual(len(plans), 1)
-        sets = plans[0].exerciseset_set.all()
-        self.assertEqual(len(sets), 3)
-        assert len(sets[0].exercises.all()) == 9
-        assert len(sets[1].exercises.all()) == 24
-        assert len(sets[2].exercises.all()) == 9
+        plan = ed.day_plan.get()
+        self.assertEqual([s.set_type for s in plan.sets], ['warm', 'main', 'cool'])
+        for exercise_set in plan.sets:
+            pattern = exercise_set.pattern
+            rounds, rest = divmod(exercise_set.exercises.count(), pattern.number_of_exercises)
+            self.assertEqual(rest, 0)
+            if exercise_set.set_type == 'main':
+                self.assertGreaterEqual(rounds, 2)
+            else:
+                self.assertEqual(rounds, len(pattern.repetition_list))
+
+    def test_amounts_stay_within_limits(self):
+        for bouldering, climbing in ((-1, -1), (3, 3), (14, 14), (27, 29)):
+            self.settings.bouldering_grade, self.settings.climbing_grade = bouldering, climbing
+            self.settings.save()
+            for _ in range(5):
+                ExerciseDay.objects.filter(user=self.user, planed_date__gte=timezone.now().date()).delete()
+                for exercise_set in self.settings.plan_day(0).day_plan.get().sets:
+                    for element in exercise_set.exercises.all():
+                        minimum, maximum, _scale = AMOUNT_LIMITS[exercise_set.set_type][element.mode]
+                        self.assertTrue(minimum <= element.amount <= maximum,
+                                        f'{exercise_set.set_type} {element.exercise}: {element.amount}')
+
+    def test_better_users_get_more_rounds(self):
+        rounds = [ExerciseSet.number_of_rounds(4, points, 'main') for points in (0, MAX_POINTS // 2, MAX_POINTS)]
+        self.assertEqual(rounds, sorted(rounds))
+        self.assertLess(rounds[0], rounds[-1])
+        self.assertLess(ExerciseSet.number_of_rounds(4, MAX_POINTS, 'main', short=True), rounds[-1])
+
+    def test_every_training_day_has_a_workout(self):
+        """'+' (climbing and workout, Wednesday) and 'a' (single day at home, Thursday) take turns in type."""
+        self.assertEqual(self.settings.workout_plan, '0.8:m,e,+,a,-,_,_')
+        monday = timezone.now().date() + timedelta(days=7 - timezone.now().weekday())
+        plans = [self.settings.plan_day(monday + timedelta(days=i)) for i in range(7)]
+        self.assertEqual([None if day is None else [p.e_type for p in day.day_plan.all()] for day in plans],
+                         [['m'], ['e'], ['m'], ['e'], [], None, None])
+
+    def save_settings(self, **changes):
+        fields = ('bouldering_grade', 'climbing_grade', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday',
+                  'saturday', 'sunday')
+        settings = UserSettings.objects.get(user=self.user)
+        form = UserSettingsForm({**{f: getattr(settings, f) for f in fields}, **changes}, instance=settings)
+        self.assertTrue(form.is_valid(), form.errors)
+        form.save()
+
+    def test_settings_keep_past_days(self):
+        today = timezone.now().date()
+        days = [ExerciseDay.objects.get_or_create(user=self.user, planed_date=today + timedelta(days=i),
+                                                  defaults={'days': 0})[0].pk for i in (-30, 0, 3)]
+        exists = lambda: [ExerciseDay.objects.filter(pk=pk).exists() for pk in days]
+        self.save_settings(gyms=[1])
+        self.assertEqual(exists(), [True, True, True])
+        self.save_settings(sunday='home')
+        self.assertEqual(exists(), [True, False, False])
+        self.assertEqual(UserSettings.objects.get(user=self.user).workout_plan.split(',')[-1], 'e')
+
+    def test_calendar_does_not_plan_past_days(self):
+        ExerciseDay.objects.all().delete()
+        UserSettings.render(UserSettings.SdcMeta.html_detail_template, {'instance': self.settings})
+        self.assertFalse(ExerciseDay.objects.filter(planed_date__lt=timezone.now().date()).exists())
+        self.assertTrue(ExerciseDay.objects.exists())
+
+    def test_gym_search(self):
+        def search(text):
+            return list(handle_search_form(Gym.objects.all(), Gym.SearchForm({'search': text}))['instances'])
+
+        gym = Gym.objects.get(name='Summit Lab')
+        self.assertEqual(search('Summit Lab'), [gym])
+        self.assertIn(gym, search(gym.city))
 
     def test_single_exercise(self):
         for idx, grade in enumerate(UIAA_GRADES):

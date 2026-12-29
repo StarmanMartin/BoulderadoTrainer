@@ -81,9 +81,7 @@ class Command(BaseCommand):
             amounts = {}
             for exercise in self._exercises_for_grade(idx, set_type):
                 exercises.setdefault(exercise.id, exercise)
-                exercise_points = exercise.points()
-                amounts[exercise.id] = (math.ceil(min_share / exercise_points),
-                                        math.ceil(max_share / exercise_points))
+                amounts[exercise.id] = (exercise.amount(min_share, set_type), exercise.amount(max_share, set_type))
             rows.append((grade, points, min_share, max_share, amounts))
 
         ordered = sorted(exercises.values(), key=lambda e: self._exercise_name(e).lower())

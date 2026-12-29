@@ -12,6 +12,7 @@ from main_app.models import Gym
 from main_app.models import SdcUser
 from django.forms.models import ModelForm
 from django import forms
+from django.utils import timezone
 from django.contrib.auth.password_validation import password_validators_help_text_html, validate_password
 
 from sdc_tools.widgets import SearchableSelect
@@ -92,6 +93,10 @@ class GymForm(ModelForm):
 # Form Model UserSettings
 
 class UserSettingsForm(ModelForm):
+    # Changes of these fields change the planned workouts.
+    PLAN_FIELDS = {'bouldering_grade', 'climbing_grade', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday',
+                   'saturday', 'sunday'}
+
     class Meta:
         model = UserSettings
         exclude = ('user', 'workout_plan', 'workout_points')
@@ -105,9 +110,11 @@ class UserSettingsForm(ModelForm):
 
     def save(self, commit=True):
         userSettings = super().save(commit=False)
-        ExerciseDay.objects.filter(user=userSettings.user).delete()
-        userSettings.calculate_points()
         if commit:
+            if not self.PLAN_FIELDS.isdisjoint(self.changed_data):
+                # Plan again from today on; past days are the user's history. Before save(), because that makes the
+                # open calendars load again.
+                ExerciseDay.objects.filter(user=userSettings.user, planed_date__gte=timezone.now().date()).delete()
             userSettings.save()
             self.save_m2m()
         return userSettings

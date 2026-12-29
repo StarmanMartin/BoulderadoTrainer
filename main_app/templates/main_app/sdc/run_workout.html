@@ -44,3 +44,11 @@
         {% endfor %}
     </div>
 {% endfor %}
+
+<div class="workout-container workout-finished">
+    <div class="workout-finished-content">
+        <h1>{% trans 'Workout finished' %}</h1>
+        <p>{% trans 'Well done!' %}</p>
+        <button type="button" sdc_click="closeWorkout" class="btn btn-light btn-lg">{% trans 'Back to the calendar' %}</button>
+    </div>
+</div>
