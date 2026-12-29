@@ -42,7 +42,7 @@ cp .env.example .env
 
 `test_points` and `test_plan_day` currently fail: they still assert the older stepped `calculate_points()` and smaller `MAX_POINTS`. Don't read those two as regressions from your change.
 
-`yarn sdc_test` is not a plain unit-test run. Its `globalSetup` (`Assets/tests/config/pre-test-setup.js`) dumps the default DB, spawns a **real Django dev server on port 8765** against a separate `jest` SQLite database (`test_db.sqlite3`, selected via `DJANGO_DATABASE=jest`), migrates, flushes, and reloads the dump. It requires `Assets/.sdc_python_env` to contain a valid `PYTHON` path — that file is gitignored, so on a fresh checkout run `./manage.py sdc_init` first. Server logs land in `Assets/tests/logs/`.
+`yarn sdc_test` is not a plain unit-test run. Its `globalSetup` (`Assets/tests/config/pre-test-setup.js`) migrates and flushes a separate `jest` SQLite database (`test_db.sqlite3`, not in git, selected via `DJANGO_DATABASE=jest`), fills it with the made-up data of `Assets/tests/config/test_data.py` and spawns a **real Django dev server on port 8765** against it. Do not switch `COPY_DEFAULT_DB` on in `Assets/.sdc_env`: it copies the accounts of the development DB into a dump. It requires `Assets/.sdc_python_env` to contain a valid `PYTHON` path — that file is gitignored, so on a fresh checkout run `./manage.py sdc_init` first. Server logs land in `Assets/tests/logs/`.
 
 ## SDC architecture
 
