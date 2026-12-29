@@ -754,5 +754,173 @@
     "main": true,
     "equipment": []
   }
+},
+{
+  "model": "main_app.exercise",
+  "pk": 137,
+  "fields": {
+    "name_en": "Side Plank",
+    "help_text_en": "1) Lie on your side with your elbow under your shoulder and your feet stacked.\n2) Press into your forearm and lift your hips until your body forms a straight line.\n3) Hold for half the time, then switch sides.\nTip: Keep your hips facing forward.",
+    "name_de": "Seitstütz",
+    "help_text_de": "1) Lege dich auf die Seite und stütze den Ellenbogen unter der Schulter auf. Lege die Füße übereinander.\n2) Drücke den Unterarm in den Boden und hebe die Hüfte, bis dein Körper eine gerade Linie bildet.\n3) Wechsle nach der Hälfte der Zeit die Seite.\nTipp: Lass die Hüfte nicht nach hinten kippen.",
+    "image": "exercises/side-plank.png",
+    "strain_arms": 5,
+    "strain_legs": 3,
+    "strain_core": 10,
+    "endurance_to_maximum_strength": 3,
+    "intensity_factor": 6,
+    "e_type": "s",
+    "warm": false,
+    "cool": false,
+    "main": true,
+    "equipment": []
+  }
+},
+{
+  "model": "main_app.exercise",
+  "pk": 138,
+  "fields": {
+    "name_en": "Bird Dog",
+    "help_text_en": "1) Start on all fours with hands under shoulders and knees under hips.\n2) Reach one arm forward and the opposite leg back until both are level with your torso.\n3) Return to all fours and alternate sides. Each extension counts as one rep.\nTip: Keep your hips level throughout.",
+    "name_de": "Arm- und Beinheben im Vierfüßlerstand",
+    "help_text_de": "1) Beginne im Vierfüßlerstand mit den Händen unter den Schultern und den Knien unter der Hüfte.\n2) Strecke einen Arm nach vorn und das gegenüberliegende Bein nach hinten, bis beide auf Rumpfhöhe sind.\n3) Kehre in den Vierfüßlerstand zurück und wechsle die Seite. Jedes Ausstrecken zählt als eine Wiederholung.\nTipp: Halte das Becken waagerecht.",
+    "image": "exercises/bird-dog.png",
+    "strain_arms": 3,
+    "strain_legs": 4,
+    "strain_core": 8,
+    "endurance_to_maximum_strength": 3,
+    "intensity_factor": 3,
+    "e_type": "r",
+    "warm": true,
+    "cool": false,
+    "main": true,
+    "equipment": []
+  }
+},
+{
+  "model": "main_app.exercise",
+  "pk": 139,
+  "fields": {
+    "name_en": "Mountain Climbers",
+    "help_text_en": "1) Start in a high plank with your hands under your shoulders.\n2) Draw one knee toward your chest while keeping the other leg extended.\n3) Return the foot and switch legs. Count each knee drive as one rep.\nTip: Keep your shoulders over your hands.",
+    "name_de": "Bergsteiger",
+    "help_text_de": "1) Beginne im hohen Stütz mit den Händen unter den Schultern.\n2) Ziehe ein Knie zur Brust und halte das andere Bein gestreckt.\n3) Setze den Fuß zurück und wechsle das Bein. Jedes Heranziehen zählt als eine Wiederholung.\nTipp: Halte die Schultern über den Händen.",
+    "image": "exercises/mountain-climber.png",
+    "strain_arms": 5,
+    "strain_legs": 7,
+    "strain_core": 8,
+    "endurance_to_maximum_strength": 2,
+    "intensity_factor": 6,
+    "e_type": "r",
+    "warm": false,
+    "cool": false,
+    "main": true,
+    "equipment": []
+  }
+},
+{
+  "model": "main_app.exercise",
+  "pk": 140,
+  "fields": {
+    "name_en": "Wall Sit",
+    "help_text_en": "1) Lean your back against a wall and step both feet forward, hip-width apart.\n2) Slide down until your thighs are close to horizontal and your knees are above your ankles.\n3) Hold this position, then press through your feet to stand.\nTip: Keep both heels on the floor.",
+    "name_de": "Wandsitz",
+    "help_text_de": "1) Lehne den Rücken an eine Wand und stelle die Füße hüftbreit ein Stück vor die Wand.\n2) Gleite nach unten, bis die Oberschenkel fast waagerecht und die Knie über den Sprunggelenken sind.\n3) Halte die Position und drücke dich dann über die Füße wieder hoch.\nTipp: Lass beide Fersen am Boden.",
+    "image": "exercises/wall-sit.png",
+    "strain_arms": 0,
+    "strain_legs": 10,
+    "strain_core": 3,
+    "endurance_to_maximum_strength": 3,
+    "intensity_factor": 5,
+    "e_type": "s",
+    "warm": false,
+    "cool": false,
+    "main": true,
+    "equipment": []
+  }
+},
+{
+  "model": "main_app.exercise",
+  "pk": 141,
+  "fields": {
+    "name_en": "Standing Calf Raise",
+    "help_text_en": "1) Stand tall with your feet hip-width apart.\n2) Raise both heels and balance on the balls of your feet.\n3) Pause briefly and slowly lower your heels to the floor.\nTip: Keep your weight evenly distributed across both feet.",
+    "name_de": "Wadenheben im Stand",
+    "help_text_de": "1) Stelle dich aufrecht und hüftbreit hin.\n2) Hebe beide Fersen und verlagere dein Gewicht auf die Fußballen.\n3) Halte kurz inne und senke die Fersen langsam zum Boden.\nTipp: Verteile dein Gewicht gleichmäßig auf beide Füße.",
+    "image": "exercises/calf-raise.png",
+    "strain_arms": 0,
+    "strain_legs": 8,
+    "strain_core": 1,
+    "endurance_to_maximum_strength": 4,
+    "intensity_factor": 2,
+    "e_type": "r",
+    "warm": true,
+    "cool": false,
+    "main": true,
+    "equipment": []
+  }
+},
+{
+  "model": "main_app.exercise",
+  "pk": 142,
+  "fields": {
+    "name_en": "Lateral Lunge",
+    "help_text_en": "1) Stand tall and take a wide step to one side.\n2) Push your hips back and bend the stepping knee while keeping the other leg straight.\n3) Push off the bent leg to return to standing. Alternate sides and count each step as one rep.\nTip: Keep both feet flat as you lower.",
+    "name_de": "Seitlicher Ausfallschritt",
+    "help_text_de": "1) Stehe aufrecht und mache einen großen Schritt zur Seite.\n2) Schiebe die Hüfte zurück und beuge das Knie des aussteigenden Beins. Das andere Bein bleibt gestreckt.\n3) Drücke dich mit dem gebeugten Bein zurück in den Stand. Wechsle die Seite und zähle jeden Schritt als eine Wiederholung.\nTipp: Lass beim Absenken beide Füße flach am Boden.",
+    "image": "exercises/lateral-lunge.png",
+    "strain_arms": 1,
+    "strain_legs": 9,
+    "strain_core": 4,
+    "endurance_to_maximum_strength": 5,
+    "intensity_factor": 5,
+    "e_type": "r",
+    "warm": false,
+    "cool": false,
+    "main": true,
+    "equipment": []
+  }
+},
+{
+  "model": "main_app.exercise",
+  "pk": 143,
+  "fields": {
+    "name_en": "Single-Leg Balance",
+    "help_text_en": "1) Stand tall and extend your arms out to the sides.\n2) Shift your weight onto one foot and lift the opposite knee to hip height.\n3) Balance for half the time, then switch legs.\nTip: Focus on a fixed point in front of you.",
+    "name_de": "Einbeinstand",
+    "help_text_de": "1) Stehe aufrecht und strecke die Arme seitlich aus.\n2) Verlagere das Gewicht auf einen Fuß und hebe das andere Knie auf Hüfthöhe.\n3) Halte das Gleichgewicht und wechsle nach der Hälfte der Zeit das Bein.\nTipp: Fixiere einen Punkt vor dir.",
+    "image": "exercises/single-leg-balance.png",
+    "strain_arms": 1,
+    "strain_legs": 5,
+    "strain_core": 4,
+    "endurance_to_maximum_strength": 1,
+    "intensity_factor": 1,
+    "e_type": "s",
+    "warm": true,
+    "cool": false,
+    "main": true,
+    "equipment": []
+  }
+},
+{
+  "model": "main_app.exercise",
+  "pk": 144,
+  "fields": {
+    "name_en": "Plank Shoulder Taps",
+    "help_text_en": "1) Start in a high plank with your hands under your shoulders and feet slightly wider than your hips.\n2) Shift your weight onto one hand and tap the opposite shoulder with your free hand.\n3) Replace your hand and alternate sides. Each tap counts as one rep.\nTip: Keep your hips as still as possible.",
+    "name_de": "Schultertippen im hohen Stütz",
+    "help_text_de": "1) Beginne im hohen Stütz mit den Händen unter den Schultern und den Füßen etwas weiter als hüftbreit auseinander.\n2) Verlagere das Gewicht auf eine Hand und berühre mit der freien Hand die gegenüberliegende Schulter.\n3) Setze die Hand wieder auf und wechsle die Seite. Jede Berührung zählt als eine Wiederholung.\nTipp: Halte die Hüfte möglichst ruhig.",
+    "image": "exercises/plank-shoulder-tap.png",
+    "strain_arms": 7,
+    "strain_legs": 2,
+    "strain_core": 9,
+    "endurance_to_maximum_strength": 5,
+    "intensity_factor": 6,
+    "e_type": "r",
+    "warm": false,
+    "cool": false,
+    "main": true,
+    "equipment": []
+  }
 }
 ]
