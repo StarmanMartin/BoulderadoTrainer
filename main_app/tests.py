@@ -1,6 +1,8 @@
 import json
 import math
+import re
 from datetime import UTC, date, datetime, timedelta
+from pathlib import Path
 from unittest import mock
 
 from asgiref.sync import async_to_sync
@@ -8,9 +10,11 @@ from channels.testing import WebsocketCommunicator
 from django.contrib.auth.hashers import make_password
 from django.core import mail
 from django.template.loader import render_to_string
-from django.test import TestCase, TransactionTestCase
+from django.test import SimpleTestCase, TestCase, TransactionTestCase
+from django.utils import translation
+from django.utils.translation import trans_real
 
-from .forms import SdcUserChangeForm, SdcUserCreationForm, UserSettingsForm
+from .forms import SdcUserChangeForm, SdcUserCreationForm, SdcUserPasswordForm, UserSettingsForm
 from .management.commands.pattern_seed import fill_pattern
 from .management.commands.test_seed import fill_gyms
 from .models import SdcUser as User, Gym, UserSettings, ExerciseDay, ExercisePlan, ExerciseSet, FONT_GRADES_CHOICES, MAX_POINTS, \
@@ -896,3 +900,80 @@ class EquipmentTestCase(TestCase):
                                              planed_date=timezone.localdate() + timedelta(days=1)).pk
         save()
         self.assertEqual(exists(), [True, True])
+
+
+class TranslationCatalogTestCase(SimpleTestCase):
+    """Fails for texts without a German translation, and when compilemessages was forgotten."""
+
+    def assert_translated(self, texts, catalog):
+        self.assertTrue(texts)
+        self.assertEqual(sorted(text for text in texts if text not in catalog), [])
+
+    def find(self, pattern, *globs):
+        texts = set()
+        for glob in globs:
+            for path in Path('.').glob(glob):
+                texts |= {text for _quote, text in re.findall(pattern, path.read_text(encoding='utf-8'))}
+        return texts
+
+    def test_templates_and_python(self):
+        catalog = trans_real.DjangoTranslation('de')._catalog
+        self.assert_translated(self.find(r"""\{% trans(?:late)? (['"])(.+?)\1""", 'templates/**/*.html',
+                                         'main_app/templates/**/*.html'), catalog)
+        self.assert_translated(self.find(r"""\b_\(\s*(['"])(.+?)\1\s*\)""", 'main_app/*.py'), catalog)
+
+    def test_javascript(self):
+        catalog = trans_real.DjangoTranslation('de', domain='djangojs')._catalog
+        self.assert_translated(self.find(r"""gettext\((['"])(.+?)\1\)""",
+                                         'main_app/Assets/src/main_app/controller/**/*.js'), catalog)
+
+
+class LanguageTestCase(TransactionTestCase):
+    def test_browser_language(self):
+        for header, language in (('de-AT,de;q=0.9,en;q=0.8', 'de'), ('en-US', 'en'), ('fr', 'en')):
+            page = self.client.get('/', headers={'accept-language': header}).content.decode()
+            self.assertIn(f'<html lang="{language}">', page)
+
+    def test_language_switch(self):
+        for path in ('/~stats', '/~register~register-a~&2.model=model'):
+            answer = self.client.post('/i18n/setlang/', {'language': 'de'},
+                                      headers={'referer': 'http://testserver' + path})
+            self.assertEqual(answer.url, 'http://testserver' + path)
+        page = self.client.get('/', headers={'accept-language': 'en'}).content.decode()
+        self.assertIn('<html lang="de">', page)
+
+    def test_socket_language(self):
+        """The model sockets render forms and the calendar: they need the language of the visitor, too."""
+        from BoulderadoTrainer.asgi import application
+
+        async def refused_message(*headers):
+            socket = WebsocketCommunicator(application, "/sdc_ws/model/WorkoutGroup",
+                                           headers=[(b"origin", b"http://testserver"), *headers])
+            await socket.connect()
+            await socket.send_to(text_data=json.dumps(
+                {"event": "model", "event_type": "load", "event_id": "1", "args": {"model_query": {}}}))
+            answer = json.loads(await socket.receive_from())
+            await socket.disconnect()
+            return answer["msg"]
+
+        message = async_to_sync(refused_message)
+        self.assertEqual(message(), "403 Not allowed!")
+        self.assertEqual(message((b"accept-language", b"de")), "Das ist nicht erlaubt (403).")
+        self.assertEqual(message((b"accept-language", b"en"), (b"cookie", b"django_language=de")),
+                         "Das ist nicht erlaubt (403).")
+        self.assertEqual(message(), "403 Not allowed!")
+
+    def test_missing_german_name(self):
+        equipment = SportsEquipment(name_en="Rings", name_de="", weight=None)
+        exercise = Exercise(name_en="Pull-up", name_de="Klimmzug", help_text_en="Pull", help_text_de="")
+        with translation.override('de'):
+            self.assertEqual((equipment.name, exercise.name, exercise.help_text), ("Rings", "Klimmzug", "Pull"))
+
+    def test_password_form(self):
+        user = User(email="user@example.com", password=make_password("climb-Hard-42"))
+        form = SdcUserPasswordForm({"password_old": "wrong", "password1": "climb-Hard-43", "password2": "other"},
+                                   instance=user)
+        with translation.override('de'):
+            self.assertEqual(form.errors["password_old"], ["Das aktuelle Passwort ist falsch."])
+            self.assertEqual(form.errors["password2"], ["Die Passwörter stimmen nicht überein."])
+            self.assertEqual(form["password1"].label, "Neues Passwort")

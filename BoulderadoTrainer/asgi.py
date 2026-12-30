@@ -20,6 +20,7 @@ from channels.auth import AuthMiddlewareStack
 from channels.routing import ProtocolTypeRouter, URLRouter
 from channels.security.websocket import AllowedHostsOriginValidator
 from . import routing
+from .socket_locale import SocketLocaleMiddleware
 from django.core.asgi import get_asgi_application
 
 application = ProtocolTypeRouter({
@@ -28,8 +29,10 @@ application = ProtocolTypeRouter({
     # visitor's session
     "websocket": AllowedHostsOriginValidator(
         AuthMiddlewareStack(
-            URLRouter(
-                routing.websocket_urlpatterns
+            SocketLocaleMiddleware(
+                URLRouter(
+                    routing.websocket_urlpatterns
+                )
             )
         )
     ),

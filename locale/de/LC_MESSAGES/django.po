@@ -1,0 +1,437 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BoulderadoTrainer\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "ClimbUP!!"
+msgstr "ClimbUP!!"
+
+msgid "loading..."
+msgstr "Lädt …"
+
+msgid "Home"
+msgstr "Start"
+
+msgid "My Settings"
+msgstr "Einstellungen"
+
+msgid "Stats"
+msgstr "Statistik"
+
+msgid "Language"
+msgstr "Sprache"
+
+msgid "Edit"
+msgstr "Bearbeiten:"
+
+msgid "Login"
+msgstr "Anmelden"
+
+msgid "Logout"
+msgstr "Abmelden"
+
+msgid "Register"
+msgstr "Registrieren"
+
+msgid "Welcome"
+msgstr "Willkommen"
+
+msgid "Mon"
+msgstr "Mo"
+
+msgid "Tue"
+msgstr "Di"
+
+msgid "Wed"
+msgstr "Mi"
+
+msgid "Thu"
+msgstr "Do"
+
+msgid "Fri"
+msgstr "Fr"
+
+msgid "Sat"
+msgstr "Sa"
+
+msgid "Sun"
+msgstr "So"
+
+msgid "Type"
+msgstr "Art"
+
+msgid "Focus on"
+msgstr "Schwerpunkt"
+
+msgid "Run"
+msgstr "Starten"
+
+msgid "Close"
+msgstr "Schließen"
+
+msgid "Warmup"
+msgstr "Aufwärmen"
+
+msgid "Main"
+msgstr "Hauptteil"
+
+msgid "Cooldown"
+msgstr "Cool-down"
+
+msgid "Too easy"
+msgstr "Zu leicht"
+
+msgid "Just right"
+msgstr "Genau richtig"
+
+msgid "Too hard"
+msgstr "Zu schwer"
+
+msgid "Endurance"
+msgstr "Ausdauer"
+
+msgid "Maximum strength"
+msgstr "Maximalkraft"
+
+msgid "Gym"
+msgstr "Halle"
+
+msgid "Gym+"
+msgstr "Halle+"
+
+msgid "Arms"
+msgstr "Arme"
+
+msgid "Legs"
+msgstr "Beine"
+
+msgid "Core"
+msgstr "Rumpf"
+
+msgid "No time!"
+msgstr "Keine Zeit!"
+
+msgid "Training at home"
+msgstr "Training zu Hause"
+
+msgid "Boulder or Climbing at the gym"
+msgstr "Bouldern oder Klettern in der Halle"
+
+msgid "Boulder or Climbing outdoor"
+msgstr "Bouldern oder Klettern am Fels"
+
+msgid "I don`t boulder"
+msgstr "Ich bouldere nicht"
+
+msgid "I don`t climb"
+msgstr "Ich klettere nicht"
+
+msgid "Name"
+msgstr "Name"
+
+msgid "City"
+msgstr "Stadt"
+
+msgid "Name of equipment"
+msgstr "Name des Geräts"
+
+msgid "Name of equipment (DE)"
+msgstr "Name des Geräts (DE)"
+
+msgid "Weight in KG"
+msgstr "Gewicht in kg"
+
+msgid "E-mail"
+msgstr "E-Mail"
+
+msgid "Account"
+msgstr "Mitgliedsnummer"
+
+msgid "Account number"
+msgstr "Mitgliedsnummer"
+
+msgid "My Gym"
+msgstr "Meine Halle"
+
+msgid "Gyms"
+msgstr "Hallen"
+
+msgid "Equipment"
+msgstr "Ausrüstung"
+
+msgid "Your Project boulder grade"
+msgstr "Dein Projektgrad beim Bouldern"
+
+msgid "Your Project climbing grade"
+msgstr "Dein Projektgrad beim Klettern"
+
+msgid "Bouldering grade"
+msgstr "Bouldergrad"
+
+msgid "Climbing grade"
+msgstr "Klettergrad"
+
+msgid "Monday"
+msgstr "Montag"
+
+msgid "Tuesday"
+msgstr "Dienstag"
+
+msgid "Wednesday"
+msgstr "Mittwoch"
+
+msgid "Thursday"
+msgstr "Donnerstag"
+
+msgid "Friday"
+msgstr "Freitag"
+
+msgid "Saturday"
+msgstr "Samstag"
+
+msgid "Sunday"
+msgstr "Sonntag"
+
+msgid "Help text"
+msgstr "Beschreibung"
+
+msgid "Name (DE)"
+msgstr "Name (DE)"
+
+msgid "Help text (DE)"
+msgstr "Beschreibung (DE)"
+
+msgid "Image"
+msgstr "Bild"
+
+msgid "The ratio given here indicates whether an exercise is purely for endurance or only for maximum strength. A ratio of 0 means the exercise is purely for endurance, while a ratio of 10 means the exercise is only for maximum strength."
+msgstr "Gibt an, ob eine Übung eher die Ausdauer oder die Maximalkraft trainiert: 0 bedeutet nur Ausdauer, 10 nur Maximalkraft."
+
+msgid "It is a number between 1 and 10. It indicates the intensity of the exercise."
+msgstr "Eine Zahl von 1 bis 10. Sie gibt an, wie intensiv die Übung ist."
+
+msgid "Type of how the exercise is execute"
+msgstr "Art der Ausführung"
+
+msgid "per Second"
+msgstr "pro Sekunde"
+
+msgid "Repetition"
+msgstr "Wiederholung"
+
+msgid "Repetitions"
+msgstr "Wiederholungen"
+
+msgid "Outdoor"
+msgstr "Draußen"
+
+msgid "Seconds"
+msgstr "Sekunden"
+
+msgid "Password"
+msgstr "Passwort"
+
+msgid "Confirm password"
+msgstr "Passwort bestätigen"
+
+msgid "Current password"
+msgstr "Aktuelles Passwort"
+
+msgid "New password"
+msgstr "Neues Passwort"
+
+msgid "Repeat password"
+msgstr "Passwort wiederholen"
+
+msgid "Passwords do not match."
+msgstr "Die Passwörter stimmen nicht überein."
+
+msgid "The current password is wrong."
+msgstr "Das aktuelle Passwort ist falsch."
+
+msgid "Search"
+msgstr "Suche"
+
+msgid "Account information"
+msgstr "Dein Konto"
+
+msgid "Fitness information"
+msgstr "Dein Training"
+
+msgid "Next"
+msgstr "Weiter"
+
+msgid "Confirm"
+msgstr "Bestätigen"
+
+msgid "Thank you for registering"
+msgstr "Danke für deine Registrierung"
+
+msgid "We have sent you an e-mail to confirm your address."
+msgstr "Wir haben dir eine E-Mail geschickt. Bitte bestätige damit deine Adresse."
+
+msgid "Please check your data and confirm."
+msgstr "Bitte prüfe deine Angaben und bestätige sie."
+
+msgid "Pause"
+msgstr "Pause"
+
+msgid "times"
+msgstr "Mal"
+
+msgid "Done"
+msgstr "Fertig"
+
+msgid "sec."
+msgstr "Sek."
+
+msgid "Start"
+msgstr "Los"
+
+msgid "Workout finished"
+msgstr "Workout geschafft"
+
+msgid "Well done! How was it?"
+msgstr "Gut gemacht! Wie war es?"
+
+msgid "Rating"
+msgstr "Bewertung"
+
+msgid "Save again"
+msgstr "Noch einmal speichern"
+
+msgid "Back to the calendar"
+msgstr "Zurück zum Kalender"
+
+msgid "j M"
+msgstr "j. M"
+
+msgid "Your workouts"
+msgstr "Deine Workouts"
+
+msgid "Weeks in a row"
+msgstr "Wochen in Folge"
+
+msgid "This week"
+msgstr "Diese Woche"
+
+msgid "All workouts"
+msgstr "Alle Workouts"
+
+msgid "Workouts per week"
+msgstr "Workouts pro Woche"
+
+msgid "Week from"
+msgstr "Woche ab"
+
+msgid "min"
+msgstr "Min."
+
+msgid "Show as table"
+msgstr "Als Tabelle zeigen"
+
+msgid "Workouts"
+msgstr "Workouts"
+
+msgid "Minutes"
+msgstr "Minuten"
+
+msgid "You have not finished a workout yet. Start one from the calendar."
+msgstr "Du hast noch kein Workout abgeschlossen. Starte eins im Kalender."
+
+msgid "Go to the calendar"
+msgstr "Zum Kalender"
+
+msgid "Create"
+msgstr "Erstellen"
+
+msgid "Change password"
+msgstr "Passwort ändern"
+
+msgid "Password forgotten"
+msgstr "Passwort vergessen"
+
+msgid "Reset Password"
+msgstr "Passwort zurücksetzen"
+
+msgid "Reset your password"
+msgstr "Setze dein Passwort zurück"
+
+msgid "Request a reset-password token"
+msgstr "Neues Passwort anfordern"
+
+msgid "Send E-mail"
+msgstr "E-Mail senden"
+
+msgid "Username or E-mail"
+msgstr "E-Mail"
+
+msgid "You`ll get an E-mail with a link. Just follow this link in the mail to reset your password. The link is only valid for the next three days."
+msgstr "Du bekommst eine E-Mail mit einem Link, über den du dein Passwort zurücksetzen kannst. Der Link ist drei Tage gültig."
+
+msgid "E-Mail successfully confirmed"
+msgstr "Deine E-Mail-Adresse ist bestätigt."
+
+msgid "Confirmation"
+msgstr "Bitte bestätige deine E-Mail-Adresse"
+
+msgid "Thank you"
+msgstr "Vielen Dank"
+
+msgid "Please confirm your E-Mail."
+msgstr "Bitte bestätige deine E-Mail-Adresse über diesen Link:"
+
+msgid "Best Regards"
+msgstr "Viele Grüße"
+
+msgid "Just follow this link to reset the password for the user: "
+msgstr "Über diesen Link kannst du dein Passwort zurücksetzen."
+
+msgid "Please confirm your e-mail address first. We have sent you a new confirmation e-mail."
+msgstr "Bitte bestätige zuerst deine E-Mail-Adresse. Wir haben dir eine neue E-Mail geschickt."
+
+msgid "No valid token."
+msgstr "Der Link ist ungültig."
+
+msgid "Your token has expired. A new one is on its way!"
+msgstr "Der Link ist abgelaufen. Ein neuer ist unterwegs!"
+
+msgid "Registration has been canceled. Please register new!"
+msgstr "Die Registrierung wurde abgebrochen. Bitte registriere dich neu."
+
+msgid "User not found"
+msgstr "Konto nicht gefunden"
+
+msgid "The e-mail could not be sent. Please try again later."
+msgstr "Die E-Mail konnte nicht gesendet werden. Bitte versuche es später noch einmal."
+
+msgid "E-mail has been sent."
+msgstr "Die E-Mail wurde gesendet."
+
+msgid "Password has been reset."
+msgstr "Dein Passwort wurde geändert."
+
+msgid "Please log in."
+msgstr "Bitte melde dich an."
+
+msgid "403 Not allowed!"
+msgstr "Das ist nicht erlaubt (403)."
+
+msgid "Upps!!"
+msgstr "Hoppla!"
+
+msgid "Something went wrong"
+msgstr "Etwas ist schiefgelaufen"
+
+msgid "Something went wrong!"
+msgstr "Etwas ist schiefgelaufen!"
+
+#, python-format
+msgid "<b>%(counter)s</b> workout"
+msgid_plural "<b>%(counter)s</b> workouts"
+msgstr[0] "<b>%(counter)s</b> Workout"
+msgstr[1] "<b>%(counter)s</b> Workouts"

@@ -15,10 +15,7 @@
         <div class="calender-week-row">
             {% for day_plan in day_iterator %}
                 <div class="div-day-container{% if day_plan.is_today %} is-today{% endif %}">
-                    <p>{{ day_plan.date }}</p>{% if not day_plan.is_past %}
-                    <button class="btn btn-success btn-add-new btn-add-element btn-nav-element icon-btn btn btn-success"
-                            href="schedule-list/scheduler-planer"
-                            data-nav-params="pk=-1&dayidx={{ day_plan.day_idx }}">{% trans 'add new' %}</button>{% endif %}
+                    <p>{{ day_plan.date }}</p>
                     {% if day_plan.expected_day %}
                         <button data-scheduler="{{ day_plan.expected_day.v }}" data-instance-pk="{{ day_plan.pk }}"
                                 class="btn-add-element btn-open-modal div-calender-marker{% if day_plan.is_completed %} is-completed{% endif %}"

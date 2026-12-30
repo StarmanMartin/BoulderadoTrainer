@@ -1,0 +1,41 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BoulderadoTrainer\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Saving..."
+msgstr "Wird gespeichert …"
+
+msgid "Your workout is saved."
+msgstr "Dein Workout ist gespeichert."
+
+msgid "Your next workouts get more rounds."
+msgstr "Deine nächsten Workouts bekommen mehr Runden."
+
+msgid "Your next workouts get fewer rounds."
+msgstr "Deine nächsten Workouts bekommen weniger Runden."
+
+msgid "Your workout could not be saved."
+msgstr "Dein Workout konnte nicht gespeichert werden."
+
+msgid "1) Account"
+msgstr "1) Konto"
+
+msgid "2) Training"
+msgstr "2) Training"
+
+msgid "3) Final"
+msgstr "3) Abschluss"
+
+msgid "Save"
+msgstr "Speichern"
+
+msgid "Loading..."
+msgstr "Lädt …"
+
+msgid "Search & select..."
+msgstr "Suchen und auswählen …"

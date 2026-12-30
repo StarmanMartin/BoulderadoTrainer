@@ -77,20 +77,6 @@
     font-weight: bold;
   }
 
-  .btn-add-new-extern {
-    display: none;
-  }
-
-
-  .btn-add-new {
-    display: none;
-    position: absolute;
-    right: 0;
-    top: 0;
-    padding: 2px;
-    width: auto !important;
-  }
-
   .row.single_open_share_requests_container {
     text-align: center;
     border: 1px solid red;
@@ -98,23 +84,7 @@
     padding-bottom: 14px;
   }
 
-  .div-day-container:hover .btn-add-new {
-    display: block;
-  }
-
   @media only screen and (max-width: 811px) {
-    .div-day-container .btn-add-new {
-      display: none;
-    }
-
-    .btn-add-new-extern {
-      display: block;
-      padding: 5px;
-      position: absolute;
-      top: 11px;
-      right: 22px;
-    }
-
     .div-calender-marker {
       padding: 15px 0;
     }

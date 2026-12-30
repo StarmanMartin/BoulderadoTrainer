@@ -86,8 +86,8 @@ class SdcUserManager(BaseUserManager):
 
 
 class SdcUser(AbstractBaseUser, PermissionsMixin, SdcModel):
-    email = models.EmailField(unique=True)
-    account_number = models.CharField(max_length=20)
+    email = models.EmailField(_('E-mail'), unique=True)
+    account_number = models.CharField(_('Account number'), max_length=20)
 
     is_active = models.BooleanField(default=True)
     is_staff = models.BooleanField(default=False)
@@ -97,7 +97,7 @@ class SdcUser(AbstractBaseUser, PermissionsMixin, SdcModel):
     USERNAME_FIELD = "email"
     REQUIRED_FIELDS = []
 
-    main_gym = models.ForeignKey(Gym, null=True, on_delete=models.SET_NULL)
+    main_gym = models.ForeignKey(Gym, null=True, on_delete=models.SET_NULL, verbose_name=_('My Gym'))
 
     objects = SdcUserManager()
 
@@ -125,6 +125,7 @@ class SdcUser(AbstractBaseUser, PermissionsMixin, SdcModel):
         """Meta data information needed to manage all SDC operations."""
         edit_form = "main_app.forms.SdcUserChangeForm"
         create_form = "main_app.forms.SdcUserCreationForm"
+        password_form = "main_app.forms.SdcUserPasswordForm"
         html_detail_template = "main_app/models/SdcUser/SdcUser_details.html"
         # Do not delete unconfirmed users in on_disconnected(): SDC >= 0.159 calls it on every closed socket with
         # all rows of the socket's filter, which for an unfiltered socket are all users.
@@ -173,7 +174,7 @@ class SportsEquipment(PublicReadOnly, models.Model, SdcModel):
     def name(self):
         language = get_language()
         if language == 'de':
-            return self.name_de
+            return self.name_de or self.name_en
 
         return self.name_en
 
@@ -238,8 +239,9 @@ class UserSettings(OwnerOnly, models.Model, SdcModel):
     owner_actions = READ_ACTIONS + EDIT_ACTIONS
 
     user = models.OneToOneField(SdcUser, null=True, on_delete=models.CASCADE, related_name='settings')
-    gyms = models.ManyToManyField(Gym, blank=True, related_name="guests")
-    equipment = models.ManyToManyField(SportsEquipment, blank=True, related_name="guests")
+    gyms = models.ManyToManyField(Gym, blank=True, related_name="guests", verbose_name=_('Gyms'))
+    equipment = models.ManyToManyField(SportsEquipment, blank=True, related_name="guests",
+                                       verbose_name=_('Equipment'))
     bouldering_grade = models.IntegerField(_('Your Project boulder grade'), choices=FONT_GRADES_CHOICES, default=3)
     climbing_grade = models.IntegerField(_('Your Project climbing grade'), choices=UIAA_GRADES_CHOICES, default=3)
     monday = models.CharField(_('Monday'), choices=TIME_CHOICES, max_length=7, default='no')
@@ -504,7 +506,7 @@ class Exercise(PublicReadOnly, models.Model, SdcModel):
         help_text=_('It is a number between 1 and 10. It indicates the intensity of the exercise.'),
         validators=[MinValueValidator(1), MaxValueValidator(10)])
     e_type = models.CharField(_('Type of how the exercise is execute'),
-                              choices=(('s', _('per Second')), ('r', 'Repetition'), ('g', _('Gym')),
+                              choices=(('s', _('per Second')), ('r', _('Repetition')), ('g', _('Gym')),
                                        ('o', _('Outdoor'))),
                               default='r', max_length=2)
     warm = models.BooleanField(default=True)
@@ -516,7 +518,7 @@ class Exercise(PublicReadOnly, models.Model, SdcModel):
     def help_text(self):
         language = get_language()
         if language == 'de':
-            return self.help_text_de
+            return self.help_text_de or self.help_text_en
 
         return self.help_text_en
 
@@ -525,7 +527,7 @@ class Exercise(PublicReadOnly, models.Model, SdcModel):
     def name(self):
         language = get_language()
         if language == 'de':
-            return self.name_de
+            return self.name_de or self.name_en
 
         return self.name_en
 

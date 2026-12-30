@@ -1,3 +1,4 @@
+from sdc_user.forms import SdcUserPassword
 from sdc_user.mails import send_confirm_email
 from sdc_user.widgets import ReadOnlyPassword
 
@@ -12,15 +13,16 @@ from main_app.models import Gym
 from main_app.models import SdcUser
 from django.forms.models import ModelForm
 from django import forms
+from django.utils.translation import gettext_lazy as _
 from django.contrib.auth.password_validation import password_validators_help_text_html, validate_password
 
 from sdc_tools.widgets import SearchableSelect
 
 
 class SdcUserCreationForm(ModelForm):
-    password1 = forms.CharField(label="Password", widget=forms.PasswordInput,
+    password1 = forms.CharField(label=_('Password'), widget=forms.PasswordInput,
                                 help_text=password_validators_help_text_html())
-    password2 = forms.CharField(label="Confirm Password", widget=forms.PasswordInput)
+    password2 = forms.CharField(label=_('Confirm password'), widget=forms.PasswordInput)
 
     class Meta:
         model = SdcUser
@@ -38,7 +40,7 @@ class SdcUserCreationForm(ModelForm):
         password1 = self.cleaned_data.get("password1")
         password2 = self.cleaned_data.get("password2")
         if password1 and password2 and password1 != password2:
-            raise forms.ValidationError("Passwords don’t match")
+            raise forms.ValidationError(_('Passwords do not match.'))
         return password2
 
     def save(self, commit=True):
@@ -53,7 +55,7 @@ class SdcUserCreationForm(ModelForm):
 class SdcUserChangeForm(forms.ModelForm):
     # Only shows the link to the password form. Never add "password" or "is_confirmed" to Meta.fields: the client
     # could then set them directly.
-    password = forms.Field(widget=ReadOnlyPassword(), required=False)
+    password = forms.Field(label=_('Password'), widget=ReadOnlyPassword(), required=False)
 
     class Meta:
         model = SdcUser
@@ -79,6 +81,28 @@ class SdcUserChangeForm(forms.ModelForm):
             if email_changed:
                 send_confirm_email(user)
         return user
+
+
+class SdcUserPasswordForm(SdcUserPassword):
+    """SDC's form has fixed English texts."""
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields['password_old'].label = _('Current password')
+        self.fields['password1'].label = _('New password')
+        self.fields['password2'].label = _('Confirm password')
+
+    def clean_password_old(self):
+        try:
+            return super().clean_password_old()
+        except forms.ValidationError:
+            raise forms.ValidationError(_('The current password is wrong.'))
+
+    def clean_password2(self):
+        try:
+            return super().clean_password2()
+        except forms.ValidationError:
+            raise forms.ValidationError(_('Passwords do not match.'))
 
 
 # Form Model Gym

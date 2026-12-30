@@ -1,4 +1,6 @@
-<h2>Fitness information</h2>
+{% load i18n %}
+
+<h2>{% trans 'Fitness information' %}</h2>
 
 
 <div class="container-fluid">
@@ -6,6 +8,6 @@
         <div class="form-container">
 
         </div>
-        <button type="button" sdc_click="done_and_next" class="btn btn-success">Next</button>
+        <button type="button" sdc_click="done_and_next" class="btn btn-success">{% trans 'Next' %}</button>
     </form>
 </div>

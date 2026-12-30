@@ -1,4 +1,5 @@
 {% load i18n %}
+{% trans 'j M' as day_format %}
 
 <div class="container py-4 stats-content">
     <h1>{% trans 'Your workouts' %}</h1>
@@ -21,14 +22,14 @@
             <figcaption>{% trans 'Workouts per week' %}</figcaption>
             <div class="week-bars">
                 {% for week in weeks %}
-                    <div class="week-slot" tabindex="0" aria-label="{% trans 'Week from' %} {{ week.monday|date:'j M' }}: {{ week.count }}">
+                    <div class="week-slot" tabindex="0" aria-label="{% trans 'Week from' %} {{ week.monday|date:day_format }}: {{ week.count }}">
                         <div class="week-plot">
                             <div class="week-bar" style="height: {{ week.height }}%">
                                 {% if week.count and week.count == highest or week.count and forloop.last %}<span class="week-value">{{ week.count }}</span>{% endif %}
                             </div>
                         </div>
-                        <div class="week-label">{{ week.monday|date:'j M' }}</div>
-                        <div class="week-tooltip" aria-hidden="true">{% blocktrans count counter=week.count %}<b>{{ counter }}</b> workout{% plural %}<b>{{ counter }}</b> workouts{% endblocktrans %}, <b>{{ week.minutes }}</b> min</div>
+                        <div class="week-label">{{ week.monday|date:day_format }}</div>
+                        <div class="week-tooltip" aria-hidden="true">{% blocktrans count counter=week.count %}<b>{{ counter }}</b> workout{% plural %}<b>{{ counter }}</b> workouts{% endblocktrans %}, <b>{{ week.minutes }}</b> {% trans 'min' %}</div>
                     </div>
                 {% endfor %}
             </div>

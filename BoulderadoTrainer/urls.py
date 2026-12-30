@@ -29,11 +29,13 @@ urlpatterns = [
 
     path('admin/', admin.site.urls),
 ]
-def index(request):
+def index(request, sdc_path=None):
     return render(request, 'index.html', {'VERSION': settings.VERSION, 'debug': settings.DEBUG, 'server_call_via_web_socket': settings.SERVER_CALL_VIA_WEB_SOCKET})
 
 urlpatterns += [
     re_path(r'^jsi18n/$', JavaScriptCatalog.as_view(), name='javascript-catalog'),
+    path('i18n/', include('django.conf.urls.i18n')),
     path('', index, name='sdc_index'),
-    re_path('~.*', index, name='sdc_index_2'),
+    # The path is an argument, because set_language builds the address of the page again from it.
+    re_path(r'^(?P<sdc_path>.*~.*)$', index, name='sdc_index_2'),
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

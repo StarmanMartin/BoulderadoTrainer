@@ -11,7 +11,7 @@ AMOUNT_LIMITS = {
     'cool': {'r': (10, 20, 0.22), 's': (20, 45, 0.22)},
 }
 
-WORKOUT_TYPE = [('e', 'Endurance'), ('m', 'Maximum strength'), ('g', 'Gym'), ('g+', 'Gym+')]
+WORKOUT_TYPE = [('e', _('Endurance')), ('m', _('Maximum strength')), ('g', _('Gym')), ('g+', _('Gym+'))]
 # How a finished workout felt; positive means too hard.
 WORKOUT_RATING = [(-1, _('Too easy')), (0, _('Just right')), (1, _('Too hard'))]
 
@@ -19,7 +19,7 @@ WORKOUT_RATING = [(-1, _('Too easy')), (0, _('Just right')), (1, _('Too hard'))]
 RATINGS_IN_A_ROW = 2
 EXTRA_ROUNDS_LIMITS = (-3, 2)
 
-STRAIN = [('a', 'Arms'), ('l', 'Legs'), ('c', 'Core')]
+STRAIN = [('a', _('Arms')), ('l', _('Legs')), ('c', _('Core'))]
 
 TIME_CHOICES = (
     ("no", _("No time!")),

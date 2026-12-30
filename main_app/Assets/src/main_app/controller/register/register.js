@@ -102,21 +102,21 @@ class RegisterController extends AbstractSDC {
     switch (this._maxState) {
       case 0:
         return <div className="state-bar">
-          <a className="navigation-links" href="/*/register-a?model=model">1) Account</a>
-          <span>2) Training</span>
-          <span>3) Final</span>
+          <a className="navigation-links" href="/*/register-a?model=model">{gettext('1) Account')}</a>
+          <span>{gettext('2) Training')}</span>
+          <span>{gettext('3) Final')}</span>
         </div>
       case 1:
         return <div className="state-bar">
-          <a className="navigation-links" href="/*/register-a?model=model">1) Account</a>
-          <a className="navigation-links" href="/*/register-b?model=model">2) Training</a>
-          <span>3) Final</span>
+          <a className="navigation-links" href="/*/register-a?model=model">{gettext('1) Account')}</a>
+          <a className="navigation-links" href="/*/register-b?model=model">{gettext('2) Training')}</a>
+          <span>{gettext('3) Final')}</span>
         </div>
       case 2:
         return <div className="state-bar">
-          <a className="navigation-links" href="/*/register-a?model=model">1) Account</a>
-          <a className="navigation-links" href="/*/register-b?model=model">2) Training</a>
-          <a className="navigation-links" href="/*/register-c?model=model">3) Final</a>
+          <a className="navigation-links" href="/*/register-a?model=model">{gettext('1) Account')}</a>
+          <a className="navigation-links" href="/*/register-b?model=model">{gettext('2) Training')}</a>
+          <a className="navigation-links" href="/*/register-c?model=model">{gettext('3) Final')}</a>
         </div>
     }
   }
