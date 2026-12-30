@@ -17,7 +17,7 @@ from django.db import models
 from django.utils.translation import gettext_lazy as _, get_language
 from sdc_user.models import SdcUser as AbstractSdcUser, sdc_user_get_queryset, sdc_user_is_authorised
 
-from main_app.options import AMOUNT_LIMITS, WORKOUT_RATING, WORKOUT_SET_TYPE, WORKOUT_TYPE, STRAIN, TIME_CHOICES, FONT_GRADES, FONT_GRADES_CHOICES, UIAA_GRADES, UIAA_GRADES_CHOICES
+from main_app.options import AMOUNT_LIMITS, EXTRA_ROUNDS_LIMITS, RATINGS_IN_A_ROW, WORKOUT_RATING, WORKOUT_SET_TYPE, WORKOUT_TYPE, STRAIN, TIME_CHOICES, FONT_GRADES, FONT_GRADES_CHOICES, UIAA_GRADES, UIAA_GRADES_CHOICES
 from main_app.permissions import EDIT_ACTIONS, READ_ACTIONS, OwnerOnly, PublicReadOnly, SuperuserOnly
 
 MAX_POINTS = 1000000
@@ -287,8 +287,16 @@ class UserSettings(OwnerOnly, models.Model, SdcModel):
         factor = max(0.8, 1 / (1 + factor_decreaser))
         self.workout_plan = f"{factor}:{','.join(workout_plan)}"
 
+    def replan(self):
+        """
+        Removes the days from today on, so that they are planned again. Past days and finished workouts are the
+        user's history. Call it before save(), because that makes the open calendars load again.
+        """
+        days = ExerciseDay.objects.filter(user=self.user, planed_date__gte=timezone.localdate())
+        days.exclude(day_plan__logs__isnull=False).delete()
+
     def plan_day(self, for_day=None) -> 'ExerciseDay':
-        today = timezone.now()
+        today = timezone.localdate()
         if not self.workout_plan:
             self.organize_week()
         if not self.workout_points:
@@ -373,7 +381,7 @@ class UserSettings(OwnerOnly, models.Model, SdcModel):
             return {'v': kind, 'd': labels[kind]}
 
         def week_iterator():
-            now = timezone.now().date()
+            now = timezone.localdate()
             last_monday = now - timedelta(days=now.weekday())
 
             def day_iterator(week_day):
@@ -647,9 +655,26 @@ class WorkoutLog(models.Model):
         return f'{self.user} {self.date}'
 
     @classmethod
+    def extra_rounds(cls, user) -> int:
+        """
+        How many rounds the ratings add to the main sets: one more after RATINGS_IN_A_ROW times 'too easy', one less
+        after as many 'too hard'. Always counted from all ratings, so a corrected rating also corrects the result.
+        Workouts without a rating are skipped.
+        """
+        lowest, highest = EXTRA_ROUNDS_LIMITS
+        extra, last, in_a_row = 0, 0, 0
+        for rating in cls.objects.filter(user=user, rating__isnull=False).order_by('date', 'pk').values_list('rating', flat=True):
+            in_a_row = in_a_row + 1 if rating == last else 1
+            last = rating
+            if rating != 0 and in_a_row == RATINGS_IN_A_ROW:
+                extra = max(lowest, min(highest, extra - rating))
+                in_a_row = 0
+        return extra
+
+    @classmethod
     def statistics(cls, user, weeks=8):
         """Workouts of the last weeks (oldest first), the totals and the weeks in a row with a workout."""
-        today = timezone.now().date()
+        today = timezone.localdate()
         this_monday = today - timedelta(days=today.weekday())
         per_week = {}
         total = 0
@@ -816,6 +841,8 @@ class ExerciseSet(OwnerOnly, models.Model, SdcModel):
             raise ValueError(f"No exercise available for a '{set_type}' set - seed the Exercise table.")
         exercise_set = cls.objects.create(day=exercise_day, set_type=set_type, pattern=pattern)
         rounds = cls.number_of_rounds(len(pattern.repetition_list), points, set_type, short)
+        if set_type == 'main':
+            rounds = max(1, rounds + WorkoutLog.extra_rounds(user_settings.user))
         for idx in range(rounds * pattern.number_of_exercises):
             exercise = exercises[idx % len(exercises)]
             # Additional rounds start the pattern again.

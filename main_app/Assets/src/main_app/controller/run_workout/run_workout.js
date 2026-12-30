@@ -99,8 +99,14 @@ class RunWorkoutController extends AbstractSDC {
     const $status = this.find('.save-status').text(gettext('Saving...'));
     const $retry = this.find('.btn-save-again').hide();
     const args = {plan_id: parseInt(this.params.workout), duration: this._duration, rating: this._rating};
-    return this.serverCall('save_workout', args).then(() => {
-      $status.text(gettext('Your workout is saved.'));
+    return this.serverCall('save_workout', args).then((result) => {
+      let text = gettext('Your workout is saved.');
+      if (result?.rounds_change > 0) {
+        text += ' ' + gettext('Your next workouts get more rounds.');
+      } else if (result?.rounds_change < 0) {
+        text += ' ' + gettext('Your next workouts get fewer rounds.');
+      }
+      $status.text(text);
     }, () => {
       $status.text(gettext('Your workout could not be saved.'));
       $retry.show();

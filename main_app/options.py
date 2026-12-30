@@ -15,6 +15,10 @@ WORKOUT_TYPE = [('e', 'Endurance'), ('m', 'Maximum strength'), ('g', 'Gym'), ('g
 # How a finished workout felt; positive means too hard.
 WORKOUT_RATING = [(-1, _('Too easy')), (0, _('Just right')), (1, _('Too hard'))]
 
+# Ratings change the rounds of the main sets: how many equal ratings in a row, and the lowest and highest change.
+RATINGS_IN_A_ROW = 2
+EXTRA_ROUNDS_LIMITS = (-3, 2)
+
 STRAIN = [('a', 'Arms'), ('l', 'Legs'), ('c', 'Core')]
 
 TIME_CHOICES = (

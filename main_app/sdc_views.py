@@ -97,9 +97,15 @@ class RunWorkout(SdcLoginRequiredMixin, SDCView):
         values = {'user': user, 'duration': max(0, min(duration, WorkoutLog.MAX_DURATION))}
         if rating is not None:
             values['rating'] = rating
-        WorkoutLog.objects.update_or_create(plan=plan, date=timezone.now().date(), defaults=values)
+        rounds_before = WorkoutLog.extra_rounds(user)
+        WorkoutLog.objects.update_or_create(plan=plan, date=timezone.localdate(), defaults=values)
+        rounds_change = WorkoutLog.extra_rounds(user) - rounds_before
+        settings = user.settings
+        if rounds_change:
+            settings.replan()
         # Open calendars listen to the settings: this makes them load again and show the mark.
-        user.settings.save()
+        settings.save()
+        return {'rounds_change': rounds_change}
 
     def get_content(self, request, workout, *args, **kwargs):
         ep = ExercisePlan.objects.get(pk=workout, plan__user=request.user)

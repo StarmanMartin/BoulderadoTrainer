@@ -12,7 +12,6 @@ from main_app.models import Gym
 from main_app.models import SdcUser
 from django.forms.models import ModelForm
 from django import forms
-from django.utils import timezone
 from django.contrib.auth.password_validation import password_validators_help_text_html, validate_password
 
 from sdc_tools.widgets import SearchableSelect
@@ -112,10 +111,7 @@ class UserSettingsForm(ModelForm):
         userSettings = super().save(commit=False)
         if commit:
             if not self.PLAN_FIELDS.isdisjoint(self.changed_data):
-                # Plan again from today on; past days and finished workouts are the user's history. Before save(),
-                # because that makes the open calendars load again.
-                days = ExerciseDay.objects.filter(user=userSettings.user, planed_date__gte=timezone.now().date())
-                days.exclude(day_plan__logs__isnull=False).delete()
+                userSettings.replan()
             userSettings.save()
             self.save_m2m()
         return userSettings

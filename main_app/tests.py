@@ -1,6 +1,7 @@
 import json
 import math
-from datetime import date, timedelta
+from datetime import UTC, date, datetime, timedelta
+from unittest import mock
 
 from asgiref.sync import async_to_sync
 from channels.testing import WebsocketCommunicator
@@ -42,7 +43,7 @@ class UserTestCase(TestCase):
         self.settings.friday='gym'
         self.settings.save()
 
-        today = timezone.now()
+        today = timezone.localtime()
         last_monday = today - timedelta(days=today.weekday())
         print(last_monday)
 
@@ -100,7 +101,7 @@ class UserTestCase(TestCase):
             self.settings.bouldering_grade, self.settings.climbing_grade = bouldering, climbing
             self.settings.save()
             for _ in range(5):
-                ExerciseDay.objects.filter(user=self.user, planed_date__gte=timezone.now().date()).delete()
+                ExerciseDay.objects.filter(user=self.user, planed_date__gte=timezone.localdate()).delete()
                 for exercise_set in self.settings.plan_day(0).day_plan.get().sets:
                     for element in exercise_set.exercises.all():
                         minimum, maximum, _scale = AMOUNT_LIMITS[exercise_set.set_type][element.mode]
@@ -116,7 +117,7 @@ class UserTestCase(TestCase):
     def test_every_training_day_has_a_workout(self):
         """'+' (climbing and workout, Wednesday) and 'a' (single day at home, Thursday) take turns in type."""
         self.assertEqual(self.settings.workout_plan, '0.8:m,e,+,a,-,_,_')
-        monday = timezone.now().date() + timedelta(days=7 - timezone.now().weekday())
+        monday = timezone.localdate() + timedelta(days=7 - timezone.localdate().weekday())
         plans = [self.settings.plan_day(monday + timedelta(days=i)) for i in range(7)]
         self.assertEqual([None if day is None else [p.e_type for p in day.day_plan.all()] for day in plans],
                          [['m'], ['e'], ['m'], ['e'], [], None, None])
@@ -130,7 +131,7 @@ class UserTestCase(TestCase):
         form.save()
 
     def test_settings_keep_past_days(self):
-        today = timezone.now().date()
+        today = timezone.localdate()
         days = [ExerciseDay.objects.get_or_create(user=self.user, planed_date=today + timedelta(days=i),
                                                   defaults={'days': 0})[0].pk for i in (-30, 0, 3)]
         exists = lambda: [ExerciseDay.objects.filter(pk=pk).exists() for pk in days]
@@ -143,7 +144,7 @@ class UserTestCase(TestCase):
     def test_calendar_does_not_plan_past_days(self):
         ExerciseDay.objects.all().delete()
         UserSettings.render(UserSettings.SdcMeta.html_detail_template, {'instance': self.settings})
-        self.assertFalse(ExerciseDay.objects.filter(planed_date__lt=timezone.now().date()).exists())
+        self.assertFalse(ExerciseDay.objects.filter(planed_date__lt=timezone.localdate()).exists())
         self.assertTrue(ExerciseDay.objects.exists())
 
     def test_gym_search(self):
@@ -716,7 +717,7 @@ class WorkoutLogTestCase(TestCase):
         self.user, self.other = [
             User.objects.create_user(email=f"{name}@example.com", password="x", account_number=name, main_gym=gym,
                                      is_confirmed=True) for name in ("user", "other")]
-        self.today = timezone.now().date()
+        self.today = timezone.localdate()
         self.plan = self.create_plan(self.user, self.today)
         self.client.force_login(self.user)
 
@@ -782,3 +783,55 @@ class WorkoutLogTestCase(TestCase):
         self.assertIn('not finished a workout yet', page())
         self.save_workout(self.plan)
         self.assertIn('Workouts per week', page())
+
+    def rate(self, *ratings):
+        WorkoutLog.objects.filter(user=self.user).delete()
+        for idx, rating in enumerate(ratings):
+            WorkoutLog.objects.create(user=self.user, duration=60, rating=rating,
+                                      date=self.today - timedelta(days=len(ratings) - idx))
+        return WorkoutLog.extra_rounds(self.user)
+
+    def test_extra_rounds(self):
+        easy, right, hard = -1, 0, 1
+        self.assertEqual(self.rate(), 0)
+        self.assertEqual(self.rate(hard), 0)
+        self.assertEqual(self.rate(hard, None, hard), -1)
+        self.assertEqual(self.rate(hard, hard, hard), -1)
+        self.assertEqual(self.rate(hard, right, hard), 0)
+        self.assertEqual(self.rate(right, right), 0)
+        self.assertEqual(self.rate(easy, easy), 1)
+        self.assertEqual(self.rate(easy, easy, hard, hard), 0)
+        self.assertEqual(self.rate(*[easy] * 20), 2)
+        self.assertEqual(self.rate(*[hard] * 20), -3)
+
+    def test_rating_plans_open_workouts_again(self):
+        tomorrow = self.create_plan(self.user, self.today + timedelta(days=1))
+        past = self.create_plan(self.user, self.today - timedelta(days=1))
+        self.rate(1)
+        self.save_workout(self.plan, rating=0)
+        self.assertTrue(ExercisePlan.objects.filter(pk=tomorrow.pk).exists())
+        self.save_workout(self.plan, rating=1)
+        self.assertEqual(set(ExercisePlan.objects.values_list('pk', flat=True)), {past.pk, self.plan.pk})
+
+    def test_rounds_of_planned_workout(self):
+        fill_pattern()
+        settings = UserSettings.objects.get(user=self.user)
+        WorkoutPattern.objects.filter(main=True).exclude(repetition='1,1,1,1').update(main=False)
+        normal = ExerciseSet.number_of_rounds(4, settings.workout_points, 'main')
+
+        def rounds():
+            self.plan.exerciseset_set.all().delete()
+            self.plan.new_set(settings, settings.workout_points)
+            main = self.plan.exerciseset_set.get(set_type='main')
+            return main.exercises.count() / main.pattern.number_of_exercises
+
+        self.assertEqual(rounds(), normal)
+        self.rate(-1, -1)
+        self.assertEqual(rounds(), normal + 1)
+        self.rate(*[1] * 20)
+        self.assertEqual(rounds(), 1)
+
+    def test_day_changes_at_midnight_in_germany(self):
+        with mock.patch('django.utils.timezone.now', return_value=datetime(2026, 7, 1, 22, 30, tzinfo=UTC)):
+            self.save_workout(self.plan)
+        self.assertEqual(WorkoutLog.objects.get().date, date(2026, 7, 2))
