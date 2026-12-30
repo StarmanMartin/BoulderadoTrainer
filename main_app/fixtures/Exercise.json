@@ -24,6 +24,22 @@
   }
 },
 {
+  "model": "main_app.sportsequipment",
+  "fields": {
+    "name_en": "Fingerboard",
+    "name_de": "Griffbrett",
+    "weight": null
+  }
+},
+{
+  "model": "main_app.sportsequipment",
+  "fields": {
+    "name_en": "Weighted vest",
+    "name_de": "Gewichtsweste",
+    "weight": 10.0
+  }
+},
+{
   "model": "main_app.exercise",
   "pk": 1,
   "fields": {
@@ -1260,6 +1276,166 @@
       [
         "Ab wheel",
         null
+      ]
+    ]
+  }
+},
+{
+  "model": "main_app.exercise",
+  "pk": 157,
+  "fields": {
+    "name_en": "Feet-Supported Fingerboard Hang",
+    "help_text_en": "1) After warming up, stand under the board and take two large holds with an open grip.\n2) Keep both feet planted and bend your knees slightly to transfer a little weight to your fingers.\n3) Keep your shoulders engaged, then straighten your legs before releasing.\nTip: Keep the effort light and stop if your fingers hurt.",
+    "name_de": "Entlastetes Hängen am Griffbrett",
+    "help_text_de": "1) Stelle dich nach dem Aufwärmen unter das Griffbrett und greife zwei große Griffe mit offenen Händen.\n2) Lass beide Füße am Boden und beuge die Knie leicht, sodass nur wenig Gewicht auf den Fingern liegt.\n3) Halte die Schultern aktiv und strecke die Beine wieder, bevor du loslässt.\nTipp: Halte die Belastung gering und brich bei Fingerschmerzen ab.",
+    "image": "exercises/fingerboard-supported-hang.png",
+    "strain_arms": 6,
+    "strain_legs": 2,
+    "strain_core": 2,
+    "endurance_to_maximum_strength": 2,
+    "intensity_factor": 4,
+    "e_type": "s",
+    "warm": false,
+    "cool": false,
+    "main": true,
+    "equipment": [
+      [
+        "Fingerboard",
+        null
+      ]
+    ]
+  }
+},
+{
+  "model": "main_app.exercise",
+  "pk": 158,
+  "fields": {
+    "name_en": "Fingerboard Pull-Up on Jugs",
+    "help_text_en": "1) After warming up, grasp the large jug holds shoulder-width apart.\n2) With your shoulders engaged, lift your feet and pull until your chin reaches the holds.\n3) Lower slowly until your arms are extended. Each pull and return counts as one rep.\nTip: Use deep jugs and avoid swinging.",
+    "name_de": "Klimmzug an Griffbrett-Henkeln",
+    "help_text_de": "1) Greife nach dem Aufwärmen die großen Henkel des Griffbretts schulterbreit.\n2) Halte die Schultern aktiv, hebe die Füße an und ziehe dich hoch, bis dein Kinn auf Griffhöhe ist.\n3) Senke dich langsam ab, bis die Arme gestreckt sind. Hochziehen und Absenken zählen zusammen als eine Wiederholung.\nTipp: Nutze tiefe Henkel und vermeide Schwung.",
+    "image": "exercises/fingerboard-pull-up.png",
+    "strain_arms": 10,
+    "strain_legs": 1,
+    "strain_core": 5,
+    "endurance_to_maximum_strength": 8,
+    "intensity_factor": 8,
+    "e_type": "r",
+    "warm": false,
+    "cool": false,
+    "main": true,
+    "equipment": [
+      [
+        "Fingerboard",
+        null
+      ]
+    ]
+  }
+},
+{
+  "model": "main_app.exercise",
+  "pk": 159,
+  "fields": {
+    "name_en": "Weighted Vest Squat",
+    "help_text_en": "1) Secure the vest and stand with feet shoulder-width apart.\n2) Push your hips back and bend your knees until your thighs are roughly parallel to the floor.\n3) Press through both feet to stand tall.\nTip: Keep your heels down and your knees in line with your toes.",
+    "name_de": "Kniebeuge mit Gewichtsweste",
+    "help_text_de": "1) Schließe die Weste eng am Körper und stelle dich schulterbreit hin.\n2) Schiebe die Hüfte zurück und beuge die Knie, bis die Oberschenkel etwa waagerecht sind.\n3) Drücke dich über beide Füße wieder in den Stand.\nTipp: Lass die Fersen am Boden und führe die Knie in Richtung der Zehen.",
+    "image": "exercises/weighted-vest-squat.png",
+    "strain_arms": 1,
+    "strain_legs": 10,
+    "strain_core": 5,
+    "endurance_to_maximum_strength": 6,
+    "intensity_factor": 6,
+    "e_type": "r",
+    "warm": false,
+    "cool": false,
+    "main": true,
+    "equipment": [
+      [
+        "Weighted vest",
+        10.0
+      ]
+    ]
+  }
+},
+{
+  "model": "main_app.exercise",
+  "pk": 160,
+  "fields": {
+    "name_en": "Weighted Vest Push-Up",
+    "help_text_en": "1) Fasten the vest snugly and start in a high plank with hands just wider than your shoulders.\n2) Bend your elbows and lower your chest toward the floor.\n3) Push back up, lifting your chest and hips together.\nTip: Keep a straight line from head to heels.",
+    "name_de": "Liegestütz mit Gewichtsweste",
+    "help_text_de": "1) Fixiere die Weste eng am Körper und beginne im hohen Stütz mit den Händen etwas weiter als schulterbreit.\n2) Beuge die Ellenbogen und senke die Brust Richtung Boden.\n3) Drücke dich wieder hoch und hebe dabei Brust und Hüfte gleichzeitig an.\nTipp: Halte den Körper vom Kopf bis zu den Fersen in einer Linie.",
+    "image": "exercises/weighted-vest-push-up.png",
+    "strain_arms": 10,
+    "strain_legs": 1,
+    "strain_core": 6,
+    "endurance_to_maximum_strength": 8,
+    "intensity_factor": 9,
+    "e_type": "r",
+    "warm": false,
+    "cool": false,
+    "main": true,
+    "equipment": [
+      [
+        "Weighted vest",
+        10.0
+      ]
+    ]
+  }
+},
+{
+  "model": "main_app.exercise",
+  "pk": 161,
+  "fields": {
+    "name_en": "Weighted Vest Reverse Lunge",
+    "help_text_en": "1) Secure the vest and stand with your feet hip-width apart.\n2) Step back with one foot and lower the rear knee until it hovers above the floor.\n3) Push through the front foot to stand. Alternate legs and count each step back and return as one rep.\nTip: Keep your torso upright and your front heel planted.",
+    "name_de": "Ausfallschritt rückwärts mit Gewichtsweste",
+    "help_text_de": "1) Schließe die Weste eng am Körper und stelle dich hüftbreit hin.\n2) Mache einen Schritt zurück und senke das hintere Knie bis knapp über den Boden.\n3) Drücke dich über den vorderen Fuß zurück in den Stand. Wechsle das Bein und zähle jeden Ausfallschritt mit Rückkehr als eine Wiederholung.\nTipp: Halte den Oberkörper aufrecht und die vordere Ferse am Boden.",
+    "image": "exercises/weighted-vest-reverse-lunge.png",
+    "strain_arms": 1,
+    "strain_legs": 10,
+    "strain_core": 5,
+    "endurance_to_maximum_strength": 7,
+    "intensity_factor": 7,
+    "e_type": "r",
+    "warm": false,
+    "cool": false,
+    "main": true,
+    "equipment": [
+      [
+        "Weighted vest",
+        10.0
+      ]
+    ]
+  }
+},
+{
+  "model": "main_app.exercise",
+  "pk": 162,
+  "fields": {
+    "name_en": "Weighted Vest Pull-Up",
+    "help_text_en": "1) Secure the vest and grip the bar overhand with your hands shoulder-width apart.\n2) Start with your arms extended. Brace your core and pull until your chin clears the bar.\n3) Lower slowly until your arms are extended again to complete one rep.\nTip: Keep your legs still and avoid swinging.",
+    "name_de": "Klimmzug mit Gewichtsweste",
+    "help_text_de": "1) Fixiere die Weste eng am Körper und greife die Stange schulterbreit im Obergriff.\n2) Beginne mit gestreckten Armen. Spanne den Rumpf an und ziehe dich hoch, bis dein Kinn über der Stange ist.\n3) Senke dich langsam ab, bis die Arme wieder gestreckt sind. Das zählt als eine Wiederholung.\nTipp: Halte die Beine ruhig und vermeide Schwung.",
+    "image": "exercises/weighted-vest-pull-up.png",
+    "strain_arms": 10,
+    "strain_legs": 1,
+    "strain_core": 6,
+    "endurance_to_maximum_strength": 9,
+    "intensity_factor": 9,
+    "e_type": "r",
+    "warm": false,
+    "cool": false,
+    "main": true,
+    "equipment": [
+      [
+        "Pull-up bar",
+        null
+      ],
+      [
+        "Weighted vest",
+        10.0
       ]
     ]
   }

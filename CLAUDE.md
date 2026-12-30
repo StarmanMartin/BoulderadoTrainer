@@ -100,7 +100,7 @@ Dates are in `Europe/Berlin`: use `timezone.localdate()`, not `timezone.now().da
 
 ## Exercise seed data
 
-`main_app/fixtures/Exercise.json` is the only source: a `dumpdata` snapshot of 56 exercises (36 main, 11 of them with a kettlebell; 20 cooldown stretches) and the equipment they need, with images in `main_app/fixtures/media/exercises/`. To change exercises, edit them in the DB (e.g. via admin) and run `create_exercise_seed`. The required equipment comes first in the file and is identified by name and weight instead of pk, so `loaddata` creates it if it is missing and keeps the image of existing equipment. The kettlebell exercises have no images yet. Walls, doorways and chairs count as always available.
+`main_app/fixtures/Exercise.json` is the only source: a `dumpdata` snapshot of 62 exercises (42 main, 11 of them with a kettlebell; 20 cooldown stretches) and the equipment they need, with images in `main_app/fixtures/media/exercises/`. To change exercises, edit them in the DB (e.g. via admin) and run `create_exercise_seed`. The required equipment comes first in the file and is identified by name and weight instead of pk, so `loaddata` creates it if it is missing and keeps the image of existing equipment. The kettlebell exercises have no images yet. Walls, doorways and chairs count as always available.
 
 `pattern_seed.fill_pattern()` loads the fixture over existing rows with the same pk and copies its images over `media/exercises/`, so export local edits first. It then recomputes `warm` from `points()`, discarding the fixture's value; `main` and `cool` are kept. If no exercise is flagged for a set type, `create_new()` raises `ValueError`.
 
