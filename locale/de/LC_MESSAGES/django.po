@@ -430,6 +430,12 @@ msgstr "Etwas ist schiefgelaufen"
 msgid "Something went wrong!"
 msgstr "Etwas ist schiefgelaufen!"
 
+msgid "This workout no longer exists"
+msgstr "Dieses Workout gibt es nicht mehr"
+
+msgid "Your open days were planned again. You find your current workouts in the calendar."
+msgstr "Deine offenen Tage wurden neu geplant. Deine aktuellen Workouts findest du im Kalender."
+
 #, python-format
 msgid "<b>%(counter)s</b> workout"
 msgid_plural "<b>%(counter)s</b> workouts"

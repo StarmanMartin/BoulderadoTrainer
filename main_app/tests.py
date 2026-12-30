@@ -9,8 +9,10 @@ from asgiref.sync import async_to_sync
 from channels.testing import WebsocketCommunicator
 from django.contrib.auth.hashers import make_password
 from django.core import mail
+from django.db import connection
 from django.template.loader import render_to_string
 from django.test import SimpleTestCase, TestCase, TransactionTestCase
+from django.test.utils import CaptureQueriesContext
 from django.utils import translation
 from django.utils.translation import trans_real
 
@@ -18,7 +20,7 @@ from .forms import SdcUserChangeForm, SdcUserCreationForm, SdcUserPasswordForm, 
 from .management.commands.pattern_seed import fill_pattern
 from .management.commands.test_seed import fill_gyms
 from .models import SdcUser as User, Gym, UserSettings, ExerciseDay, ExercisePlan, ExerciseSet, FONT_GRADES_CHOICES, MAX_POINTS, \
-    FONT_GRADES, SportsEquipment, WorkoutLog, WorkoutPattern, Exercise
+    FONT_GRADES, SportsEquipment, WorkoutLog, WorkoutPattern, WorkoutSource, Exercise
 from django.utils import timezone
 
 from sdc_core.sdc_extentions.search import handle_search_form
@@ -977,3 +979,65 @@ class LanguageTestCase(TransactionTestCase):
             self.assertEqual(form.errors["password_old"], ["Das aktuelle Passwort ist falsch."])
             self.assertEqual(form.errors["password2"], ["Die Passwörter stimmen nicht überein."])
             self.assertEqual(form["password1"].label, "Neues Passwort")
+
+
+class CalendarTestCase(TestCase):
+    def setUp(self):
+        fill_pattern()
+        gym = Gym.objects.create(name="Gym", url="http://example.com", street="s", city="c", postal_code="1",
+                                 country="d")
+        self.user, self.other = [
+            User.objects.create_user(email=f"{name}@example.com", password="x", account_number=name, main_gym=gym,
+                                     is_confirmed=True) for name in ("user", "other")]
+        self.settings = UserSettings.objects.get(user=self.user)
+        for day in ('monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'):
+            setattr(self.settings, day, 'home')
+        self.settings.save()
+        self.client.force_login(self.user)
+
+    def render_calendar(self):
+        return UserSettings.render(UserSettings.SdcMeta.html_detail_template,
+                                   {'instance': UserSettings.objects.get(user=self.user)})
+
+    def get_workout(self, pk):
+        return self.client.get(f"/sdc_view/main_app/run_workout/{pk}", {"_method": "content"})
+
+    def test_number_of_queries(self):
+        """Not exact, but it must not grow with the number of exercises."""
+        with CaptureQueriesContext(connection) as first:
+            page = self.render_calendar()
+        self.assertLess(len(first), 200)
+        with self.assertNumQueries(5):
+            self.assertEqual(self.render_calendar(), page)
+        plan = ExercisePlan.objects.first()
+        self.assertIn(str(plan), page)
+        with CaptureQueriesContext(connection) as workout:
+            self.assertEqual(self.get_workout(plan.pk).status_code, 200)
+        self.assertLess(len(workout), 20)
+
+    def test_day_planned_at_the_same_time(self):
+        """Two open calendars plan the same day: the second one gets the day of the first one."""
+        today = timezone.localdate()
+        first = self.settings.plan_day(today)
+        second = self.settings._create_day(today, WorkoutSource(self.settings))
+        self.assertEqual(first, second)
+        self.assertEqual(ExercisePlan.objects.count(), 1)
+
+    def test_missing_workout(self):
+        others = ExerciseDay.objects.create(user=self.other, days=0, planed_date=timezone.localdate())
+        plan = ExercisePlan.objects.create(e_type='e', strain='a', plan=others)
+        for pk in (plan.pk, 10 ** 6):
+            answer = self.get_workout(pk)
+            self.assertEqual(answer.status_code, 200)
+            self.assertContains(answer, "This workout no longer exists")
+
+    def test_save_workout_that_was_planned_again(self):
+        pk = self.settings.plan_day(timezone.localdate()).day_plan.get().pk
+        self.settings.replan()
+        for rating in (None, 0):
+            answer = self.client.post(f"/sdc_view/main_app/run_workout/{pk}", {
+                "_method": "sdc_server_call", "_sdc_func_name": "save_workout",
+                "data": json.dumps({"plan_id": pk, "duration": 600, "rating": rating})})
+            self.assertEqual(answer.status_code, 200)
+        log = WorkoutLog.objects.get()
+        self.assertEqual((log.user, log.plan, log.rating), (self.user, None, 0))

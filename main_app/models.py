@@ -5,15 +5,14 @@ from typing import Literal, Optional
 
 from django.contrib.auth.base_user import AbstractBaseUser, BaseUserManager
 from django.contrib.auth.models import PermissionsMixin
-from django.core.exceptions import ObjectDoesNotExist
 from django.core.validators import MinValueValidator, MaxValueValidator
-from django.db.models import Sum
 from django.utils import timezone
+from django.utils.functional import cached_property
 from sdc_core.sdc_extentions.models import SdcModel
 from sdc_core.sdc_extentions.forms import AbstractSearchForm
 from django.template.loader import render_to_string
 from sdc_core.sdc_extentions.search import handle_search_form
-from django.db import models
+from django.db import IntegrityError, models, transaction
 from django.utils.translation import gettext_lazy as _, get_language
 from sdc_user.models import SdcUser as AbstractSdcUser, sdc_user_get_queryset, sdc_user_is_authorised
 
@@ -313,42 +312,46 @@ class UserSettings(OwnerOnly, models.Model, SdcModel):
         days = ExerciseDay.objects.filter(user=self.user, planed_date__gte=timezone.localdate())
         days.exclude(day_plan__logs__isnull=False).delete()
 
-    def plan_day(self, for_day=None) -> 'ExerciseDay':
-        today = timezone.localdate()
+    def _ensure_plan(self):
         if not self.workout_plan:
             self.organize_week()
         if not self.workout_points:
             self.calculate_points()
-        if isinstance(for_day, date):
-            day = for_day.weekday()
-        elif isinstance(for_day, int):
-            day = for_day
-            day_dif = (7 + day - today.weekday()) % 7
-            for_day = today + timedelta(days=day_dif)
-        else:
-            day = today.weekday()
+
+    def plan_day(self, for_day=None) -> 'ExerciseDay':
+        today = timezone.localdate()
+        self._ensure_plan()
+        if isinstance(for_day, int):
+            for_day = today + timedelta(days=(7 + for_day - today.weekday()) % 7)
+        elif not isinstance(for_day, date):
             for_day = today
 
-        try:
-            return ExerciseDay.objects.get(user=self.user, planed_date=for_day)
-        except ExerciseDay.DoesNotExist:
-            pass
+        existing_day = ExerciseDay.objects.filter(user=self.user, planed_date=for_day).first()
+        return existing_day or self._create_day(for_day, WorkoutSource(self))
 
+    def _create_day(self, for_day: date, source: 'WorkoutSource') -> Optional['ExerciseDay']:
+        """Plans a day that does not exist yet. Returns None for a rest day."""
+        day = for_day.weekday()
         [factor, plan] = self.workout_plan.split(':')
         workout_type = plan.split(',')[day]
         if workout_type == '_':
             return None
         points = int(self.workout_points * float(factor))
-        ep_obj = ExerciseDay.objects.create(user=self.user, days=day, planed_date=for_day, start_time=None)
+        try:
+            # All or nothing, so that nobody sees a half planned day.
+            with transaction.atomic():
+                return self._create_day_objects(for_day, workout_type, points, source)
+        except IntegrityError:
+            # A second open calendar was faster.
+            return ExerciseDay.objects.get(user=self.user, planed_date=for_day)
+
+    def _create_day_objects(self, for_day, workout_type, points, source):
+        ep_obj = ExerciseDay.objects.create(user=self.user, days=for_day.weekday(), planed_date=for_day, start_time=None)
         if workout_type in ['e', 'm', 'a', '+']:
             strain_order = ['a', 'l', 'c']
-            try:
-                last_day = ExerciseDay.objects.filter(day_plan__strain__in=strain_order, user=self.user, planed_date__lt=for_day).latest(
-                    'planed_date')
-                last_plan = last_day.day_plan.first()
-                last_strain, last_type = last_plan.strain, last_plan.e_type
-            except ObjectDoesNotExist:
-                last_strain, last_type = 'c', 'm'
+            last_plan = ExercisePlan.objects.filter(strain__in=strain_order, plan__user=self.user,
+                                                    plan__planed_date__lt=for_day).order_by('-plan__planed_date', 'pk').first()
+            last_strain, last_type = (last_plan.strain, last_plan.e_type) if last_plan else ('c', 'm')
             # ('a', 'Arms'), ('l', 'Legs'), ('c', 'Core')
 
             strain_idx = strain_order.index(last_strain)
@@ -356,7 +359,7 @@ class UserSettings(OwnerOnly, models.Model, SdcModel):
             # Alternating days and the workout after climbing take turns with the last workout.
             e_type = workout_type if workout_type in ['e', 'm'] else ('m' if last_type == 'e' else 'e')
             new_day = ExercisePlan.objects.create(e_type=e_type, strain=next_strain, plan=ep_obj)
-            new_day.new_set(self, points, short=workout_type == '+')
+            new_day.new_set(self, points, short=workout_type == '+', source=source)
         return ep_obj
 
     class SearchForm(AbstractSearchForm):
@@ -398,46 +401,44 @@ class UserSettings(OwnerOnly, models.Model, SdcModel):
             kind = 'gym' if not content else ('gym' if day_setting['v'] == 'gym' else 'home')
             return {'v': kind, 'd': labels[kind]}
 
-        def week_iterator():
-            now = timezone.localdate()
-            last_monday = now - timedelta(days=now.weekday())
+        now = timezone.localdate()
+        last_monday = now - timedelta(days=now.weekday())
+        dates = [last_monday + timedelta(days=i) for i in range(14)]
 
-            def day_iterator(week_day):
+        def load_days():
+            days = ExerciseDay.objects.filter(user=self.user, planed_date__range=(dates[0], dates[-1]))
+            return {day.planed_date: day for day in days.prefetch_related('day_plan__logs')}
 
-                for day in range(7):
-                    is_past = week_day < now
-                    if is_past:
-                        # Past days are history: show them, but do not plan them afterwards.
-                        exercise_day = ExerciseDay.objects.filter(user=self.user, planed_date=week_day).first()
-                    else:
-                        exercise_day = self.plan_day(week_day)
-                    if exercise_day is None:
-                        content = []
-                        is_completed = False
-                        expected_day = None
-                        pk = None
-                    else:
-                        content = list(exercise_day.day_plan.all().values_list('id', flat=True))
-                        is_completed = WorkoutLog.objects.filter(plan__in=content).exists()
-                        expected_day = week[week_day.weekday()]
-                        if is_past:
-                            expected_day = past_label(expected_day, content)
-                        pk = exercise_day.pk
-                    yield {
-                        'pk': pk,
-                        'date': week_day,
-                        'is_today': now == week_day,
-                        'is_past': is_past,
-                        'is_completed': is_completed,
-                        'content': content,
-                        'expected_day': expected_day,
-                    }
-                    week_day += timedelta(days=1)
+        exercise_days = load_days()
+        # Past days are history: show them, but do not plan them afterwards.
+        missing = [day for day in dates if day >= now and day not in exercise_days]
+        if missing:
+            self._ensure_plan()
+            source = WorkoutSource(self)
+            if any([self._create_day(day, source) for day in missing]):
+                exercise_days = load_days()
 
-            for week_idx in range(2):
-                yield day_iterator(last_monday)
-                last_monday += timedelta(days=7)
-        return {'week_iterator': week_iterator}
+        def day_context(week_day):
+            is_past = week_day < now
+            exercise_day = exercise_days.get(week_day)
+            plans, expected_day = [], None
+            if exercise_day is not None:
+                plans = list(exercise_day.day_plan.all())
+                expected_day = week[week_day.weekday()]
+                if is_past:
+                    expected_day = past_label(expected_day, plans)
+            return {
+                'pk': exercise_day.pk if exercise_day else None,
+                'date': week_day,
+                'is_today': now == week_day,
+                'is_past': is_past,
+                'is_completed': any(plan.logs.all() for plan in plans),
+                'plans': plans,
+                'expected_day': expected_day,
+            }
+
+        days = [day_context(day) for day in dates]
+        return {'weeks': [days[:7], days[7:]]}
 
     def save(self, *args, **kwargs):
 
@@ -648,14 +649,15 @@ class ExercisePlan(OwnerOnly, models.Model, SdcModel):
 
     @property
     def sets(self):
-        sets = list(self.exerciseset_set.all())
+        sets = list(self.exerciseset_set.select_related('pattern'))
         sets.sort(key=lambda o: o.get_idx())
         return sets
 
-    def new_set(self, user_settings: UserSettings, points, short=False):
-        ExerciseSet.create_new(user_settings, self, MAX_POINTS // 5, 'warm')
-        ExerciseSet.create_new(user_settings, self, points, 'main', short)
-        ExerciseSet.create_new(user_settings, self, MAX_POINTS // 5, 'cool')
+    def new_set(self, user_settings: UserSettings, points, short=False, source=None):
+        source = source or WorkoutSource(user_settings)
+        ExerciseSet.create_new(user_settings, self, MAX_POINTS // 5, 'warm', source=source)
+        ExerciseSet.create_new(user_settings, self, points, 'main', short, source=source)
+        ExerciseSet.create_new(user_settings, self, MAX_POINTS // 5, 'cool', source=source)
 
 
 class WorkoutLog(models.Model):
@@ -762,6 +764,33 @@ class WorkoutPattern(models.Model):
 
 
 
+class WorkoutSource:
+    """What the workouts of one user are made of. Loaded once, however many days are planned."""
+
+    def __init__(self, user_settings: UserSettings):
+        self.user_settings = user_settings
+        self._exercises = {}
+
+    @cached_property
+    def _patterns(self):
+        return list(WorkoutPattern.objects.all())
+
+    @cached_property
+    def extra_rounds(self):
+        return WorkoutLog.extra_rounds(self.user_settings.user)
+
+    def patterns(self, set_type):
+        return [pattern for pattern in self._patterns if getattr(pattern, set_type)]
+
+    def exercises(self, set_type):
+        if set_type not in self._exercises:
+            # If no exercise matches the grade-derived intensity window, fall back to the whole set-type pool so
+            # the user still gets a workout.
+            self._exercises[set_type] = (list(Exercise.get_all(self.user_settings, set_type))
+                                         or list(Exercise.available_for(self.user_settings, set_type)))
+        return self._exercises[set_type]
+
+
 class ExerciseSet(OwnerOnly, models.Model, SdcModel):
     owner_lookup = 'day__plan__user'
 
@@ -782,7 +811,7 @@ class ExerciseSet(OwnerOnly, models.Model, SdcModel):
 
     @property
     def repetition_iterator(self):
-        exercises =  self.exercises.all()
+        exercises = list(self.exercises.select_related('exercise'))
         x = self.pattern.number_of_exercises
         return [exercises[i:i+x] for i in range(0, len(exercises), x)]
 
@@ -808,26 +837,23 @@ class ExerciseSet(OwnerOnly, models.Model, SdcModel):
         return render_to_string(template_name=template_name, context=context, request=request, using=using)
 
     @classmethod
-    def random_pick_exercises(cls, qs, strain, e_type = '', number_of_picks = 1):
-        count = qs.count()
-        if count == 0:
-            # Sum() returns None on an empty queryset, which would blow up below.
+    def random_pick_exercises(cls, exercises, strain, e_type = '', number_of_picks = 1):
+        """Weighted random walk over the exercises, see docs/exercise-set-generation.md."""
+        exercises = list(exercises)
+        if not exercises:
             return []
-        total = qs.aggregate(total=Sum(strain))['total'] or 0
-        if e_type == 'e':
-            total += 10 * count - (qs.aggregate(total=Sum('endurance_to_maximum_strength'))['total'] or 0)
-        elif e_type == 'm':
-            total += qs.aggregate(total=Sum('endurance_to_maximum_strength'))['total'] or 0
+
+        def weight(exercise):
+            fit = {'e': 10 - exercise.endurance_to_maximum_strength, 'm': exercise.endurance_to_maximum_strength}
+            return getattr(exercise, strain) + fit.get(e_type, 0)
+
+        weights = [weight(exercise) for exercise in exercises]
+        r_s = sorted(random.uniform(0, sum(weights)) for i in range(number_of_picks))
         res = []
-        r_s = sorted(random.uniform(0, total) for i  in range(number_of_picks))
         cumulative = 0
         while True:
-            for obj in qs.iterator():  # safe for large querysets
-                cumulative += getattr(obj, strain)
-                if e_type == 'e':
-                    cumulative += 10 - obj.endurance_to_maximum_strength
-                if e_type == 'm':
-                    cumulative += obj.endurance_to_maximum_strength
+            for obj, obj_weight in zip(exercises, weights):
+                cumulative += obj_weight
                 if r_s[0] <= cumulative:
                     res.append(obj)
                     r_s.pop(0)
@@ -849,29 +875,30 @@ class ExerciseSet(OwnerOnly, models.Model, SdcModel):
 
     @classmethod
     def create_new(cls, user_settings: UserSettings, exercise_day: ExercisePlan, points: int,
-                   set_type: Literal['warm', 'cool', 'main'], short=False):
-        pattern = WorkoutPattern.objects.filter(**{set_type:True}).order_by('?').first()
-        if not pattern:
+                   set_type: Literal['warm', 'cool', 'main'], short=False, source: Optional[WorkoutSource] = None):
+        source = source or WorkoutSource(user_settings)
+        patterns = source.patterns(set_type)
+        if not patterns:
             return
+        pattern = random.choice(patterns)
         np = pattern.get_normalized_pattern(points)
 
-        all_e = Exercise.get_all(user_settings, set_type)
-        if not all_e.exists():
-            # No exercise matches the grade-derived intensity window; fall back to the
-            # whole set-type pool so the user still gets a workout.
-            all_e = Exercise.available_for(user_settings, set_type)
-        exercises = cls.random_pick_exercises(all_e, exercise_day.strain_to_key(), exercise_day.e_type, pattern.number_of_exercises)
+        exercises = cls.random_pick_exercises(source.exercises(set_type), exercise_day.strain_to_key(),
+                                              exercise_day.e_type, pattern.number_of_exercises)
         if not exercises:
             raise ValueError(f"No exercise available for a '{set_type}' set - seed the Exercise table.")
         exercise_set = cls.objects.create(day=exercise_day, set_type=set_type, pattern=pattern)
         rounds = cls.number_of_rounds(len(pattern.repetition_list), points, set_type, short)
         if set_type == 'main':
-            rounds = max(1, rounds + WorkoutLog.extra_rounds(user_settings.user))
+            rounds = max(1, rounds + source.extra_rounds)
+        elements = []
         for idx in range(rounds * pattern.number_of_exercises):
             exercise = exercises[idx % len(exercises)]
             # Additional rounds start the pattern again.
             amount = exercise.amount(np[idx % len(np)], set_type)
-            ExerciseElement.objects.create(exercise=exercise, exerciseSet=exercise_set, mode=exercise.e_type, amount=amount,order=idx)
+            elements.append(ExerciseElement(exercise=exercise, exerciseSet=exercise_set, mode=exercise.e_type,
+                                            amount=amount, order=idx))
+        ExerciseElement.objects.bulk_create(elements)
 
 
 

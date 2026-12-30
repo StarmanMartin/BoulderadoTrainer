@@ -56,6 +56,9 @@ class RunWorkoutController extends AbstractSDC {
   }
 
   willShow() {
+    if (this.find('.workout-missing').length > 0) {
+      return super.willShow();
+    }
     this._startedAt = Date.now();
     this.startWorkout();
     return super.willShow();

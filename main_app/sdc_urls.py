@@ -9,7 +9,6 @@ urlpatterns = [
     path('settings_editor', sdc_views.SettingsEditor.as_view(), name='scd_view_main_app_settings_editor'),
     path('stats', sdc_views.Stats.as_view(), name='scd_view_main_app_stats'),
     path('exercise_day_overview', sdc_views.ExerciseDayOverview.as_view(), name='scd_view_main_app_exercise_day_overview'),
-    path('calender_entry/<int:plan_id>', sdc_views.CalenderEntry.as_view(), name='scd_view_main_app_calender_entry'),
     path('calender_view', sdc_views.CalenderView.as_view(), name='scd_view_calender_view'),
     path('main_view', sdc_views.MainView.as_view(), name='scd_view_main_view'),
     path('register_c', sdc_views.RegisterC.as_view(), name='scd_view_register_c'),

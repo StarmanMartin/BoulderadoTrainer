@@ -11,9 +11,9 @@
         <div class="div-day-container"><h2>{% trans 'Sat' %}</h2></div>
         <div class="div-day-container"><h2>{% trans 'Sun' %}</h2></div>
     </div>
-    {% for day_iterator in week_iterator %}
+    {% for week in weeks %}
         <div class="calender-week-row">
-            {% for day_plan in day_iterator %}
+            {% for day_plan in week %}
                 <div class="div-day-container{% if day_plan.is_today %} is-today{% endif %}">
                     <p>{{ day_plan.date }}</p>
                     {% if day_plan.expected_day %}
@@ -24,8 +24,8 @@
                                 sdc_click="open_modal">
                             {{ day_plan.expected_day.d }}
 
-                            {% for plan_id in day_plan.content %}
-                                <calender-entry data-plan_id="{{ plan_id }}"></calender-entry>
+                            {% for plan in day_plan.plans %}
+                                <div>{{ plan }}</div>
                             {% endfor %}
                         </button>
 

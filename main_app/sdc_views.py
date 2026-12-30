@@ -59,13 +59,6 @@ class CalenderView(SdcLoginRequiredMixin, SDCView):
     def get_content(self, request, *args, **kwargs):
         return render(request, self.template_name)
 
-class CalenderEntry(SdcLoginRequiredMixin, SDCView):
-    template_name='main_app/sdc/calender_entry.html'
-
-    def get_content(self, request, plan_id, *args, **kwargs):
-        ep = ExercisePlan.objects.get(pk=plan_id, plan__user=request.user)
-        return render(request, self.template_name, {'plan':ep})
-
 class ExerciseDayOverview(SDCView):
     template_name='main_app/sdc/exercise_day_overview.html'
 
@@ -90,15 +83,18 @@ class RunWorkout(SdcLoginRequiredMixin, SDCView):
     def save_workout(self, channel, plan_id, duration, rating=None, **kwargs):
         """Stores the finished workout. A second call on the same day updates it, e.g. to add the rating."""
         user = channel.user if hasattr(channel, 'user') else channel.scope['user']
-        plan = ExercisePlan.objects.filter(pk=plan_id, plan__user=user).first()
-        is_number = isinstance(duration, int) and not isinstance(duration, bool)
-        if plan is None or not is_number or rating not in (None, *dict(WORKOUT_RATING)):
+        plan = ExercisePlan.objects.filter(pk=plan_id).select_related('plan').first()
+        if plan is not None and plan.plan.user_id != user.pk:
             raise PermissionDenied
-        values = {'user': user, 'duration': max(0, min(duration, WorkoutLog.MAX_DURATION))}
+        # Without a plan, the day was planned again during the workout. The workout still counts.
+        is_number = isinstance(duration, int) and not isinstance(duration, bool)
+        if not is_number or rating not in (None, *dict(WORKOUT_RATING)):
+            raise PermissionDenied
+        values = {'duration': max(0, min(duration, WorkoutLog.MAX_DURATION))}
         if rating is not None:
             values['rating'] = rating
         rounds_before = WorkoutLog.extra_rounds(user)
-        WorkoutLog.objects.update_or_create(plan=plan, date=timezone.localdate(), defaults=values)
+        WorkoutLog.objects.update_or_create(user=user, plan=plan, date=timezone.localdate(), defaults=values)
         rounds_change = WorkoutLog.extra_rounds(user) - rounds_before
         settings = user.settings
         if rounds_change:
@@ -108,5 +104,7 @@ class RunWorkout(SdcLoginRequiredMixin, SDCView):
         return {'rounds_change': rounds_change}
 
     def get_content(self, request, workout, *args, **kwargs):
-        ep = ExercisePlan.objects.get(pk=workout, plan__user=request.user)
+        ep = ExercisePlan.objects.filter(pk=workout, plan__user=request.user).first()
+        if ep is None:
+            return render(request, 'main_app/sdc/run_workout_missing.html')
         return render(request, self.template_name, {'plan':ep, 'ratings': WORKOUT_RATING})

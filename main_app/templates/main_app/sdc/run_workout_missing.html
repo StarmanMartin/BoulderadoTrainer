@@ -1,0 +1,7 @@
+{% load i18n %}
+
+<div class="container py-4 workout-missing">
+    <h1>{% trans 'This workout no longer exists' %}</h1>
+    <p>{% trans 'Your open days were planned again. You find your current workouts in the calendar.' %}</p>
+    <button type="button" sdc_click="closeWorkout" class="btn btn-success">{% trans 'Go to the calendar' %}</button>
+</div>
