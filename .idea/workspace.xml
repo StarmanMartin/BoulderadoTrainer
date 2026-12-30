@@ -5,85 +5,17 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="730baa53-9b79-4e80-933c-aec347f7aabb" name="Changes" comment="refined calculations">
-      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/boulderadotrainer.iml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/boulderadotrainer.iml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/dataSources.local.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/dataSources.local.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/dataSources/27dabf2a-502c-465b-9266-a5745305aaac.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/dataSources/27dabf2a-502c-465b-9266-a5745305aaac.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/gulpfile.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/gulpfile.jsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/src/models/Exercise.js" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/src/models/Exercise.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/src/models/ExerciseDay.js" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/src/models/ExerciseDay.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/src/models/ExercisePlan.js" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/src/models/ExercisePlan.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/src/models/ExerciseSet.js" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/src/models/ExerciseSet.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/src/models/Gym.js" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/src/models/Gym.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/src/models/SdcUser.js" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/src/models/SdcUser.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/src/models/SportsEquipment.js" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/src/models/SportsEquipment.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/src/models/UserSettings.js" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/src/models/UserSettings.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/src/models/WorkoutGroup.js" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/src/models/WorkoutGroup.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/tests/config/pre-test-setup.js" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/tests/config/pre-test-setup.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/tests/config/test-setup.js" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/tests/config/test-setup.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/webpack.config/webpack.bundle.config.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/webpack.config/webpack.bundle.config.jsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/webpack.config/webpack.default.config.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/webpack.config/webpack.default.config.jsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/BoulderadoTrainer/asgi.py" beforeDir="false" afterPath="$PROJECT_DIR$/BoulderadoTrainer/asgi.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/BoulderadoTrainer/settings.py" beforeDir="false" afterPath="$PROJECT_DIR$/BoulderadoTrainer/settings.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/CLAUDE.md" beforeDir="false" afterPath="$PROJECT_DIR$/CLAUDE.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/Assets/src/main_app/controller/calender_entry/calender_entry.js" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/Assets/src/main_app/controller/calender_entry/calender_entry.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/Assets/src/main_app/controller/calender_view/calender_view.js" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/Assets/src/main_app/controller/calender_view/calender_view.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/Assets/src/main_app/controller/exercise_day_overview/exercise_day_overview.js" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/Assets/src/main_app/controller/exercise_day_overview/exercise_day_overview.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/Assets/src/main_app/controller/main_view/main_view.js" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/Assets/src/main_app/controller/main_view/main_view.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/Assets/src/main_app/controller/register_a/register_a.js" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/Assets/src/main_app/controller/register_a/register_a.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/Assets/src/main_app/controller/register_b/register_b.js" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/Assets/src/main_app/controller/register_b/register_b.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/Assets/src/main_app/controller/register_c/register_c.js" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/Assets/src/main_app/controller/register_c/register_c.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/locale/de/LC_MESSAGES/django.mo" beforeDir="false" afterPath="$PROJECT_DIR$/locale/de/LC_MESSAGES/django.mo" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/locale/de/LC_MESSAGES/django.po" beforeDir="false" afterPath="$PROJECT_DIR$/locale/de/LC_MESSAGES/django.po" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/main_app/Assets/src/main_app/controller/calender_view/calender_view.scss" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/Assets/src/main_app/controller/calender_view/calender_view.scss" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/main_app/Assets/src/main_app/controller/run_workout/run_workout.js" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/Assets/src/main_app/controller/run_workout/run_workout.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/Assets/src/main_app/controller/settings_editor/settings_editor.js" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/Assets/src/main_app/controller/settings_editor/settings_editor.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/Assets/src/main_app/controller/stats/stats.js" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/Assets/src/main_app/controller/stats/stats.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/Assets/src/main_app/controller/welcome_view/welcome_view.js" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/Assets/src/main_app/controller/welcome_view/welcome_view.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/Assets/tests/main_app.test.js" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/Assets/tests/main_app.test.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/admin.py" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/admin.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/fixtures/media/exercises/ankle-mobility-stretch.png" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/fixtures/media/exercises/ankle-mobility-stretch.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/fixtures/media/exercises/bench-dip.png" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/fixtures/media/exercises/bench-dip.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/fixtures/media/exercises/butterfly-stretch.png" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/fixtures/media/exercises/butterfly-stretch.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/fixtures/media/exercises/calf-stretch-wall.png" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/fixtures/media/exercises/calf-stretch-wall.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/fixtures/media/exercises/cat-cow-stretch.png" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/fixtures/media/exercises/cat-cow-stretch.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/fixtures/media/exercises/chair-squat.png" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/fixtures/media/exercises/chair-squat.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/fixtures/media/exercises/chest-doorway-stretch.png" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/fixtures/media/exercises/chest-doorway-stretch.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/fixtures/media/exercises/childs-pose.png" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/fixtures/media/exercises/childs-pose.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/fixtures/media/exercises/cobra-stretch.png" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/fixtures/media/exercises/cobra-stretch.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/fixtures/media/exercises/crunches.png" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/fixtures/media/exercises/crunches.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/fixtures/media/exercises/deep-squat.png" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/fixtures/media/exercises/deep-squat.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/fixtures/media/exercises/glute-bridge.png" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/fixtures/media/exercises/glute-bridge.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/fixtures/media/exercises/glute-figure-4-stretch.png" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/fixtures/media/exercises/glute-figure-4-stretch.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/fixtures/media/exercises/hamstring-forward-fold.png" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/fixtures/media/exercises/hamstring-forward-fold.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/fixtures/media/exercises/hip-flexor-lunge-stretch.png" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/fixtures/media/exercises/hip-flexor-lunge-stretch.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/fixtures/media/exercises/it-band-stretch.png" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/fixtures/media/exercises/it-band-stretch.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/fixtures/media/exercises/jumping-jacks.png" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/fixtures/media/exercises/jumping-jacks.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/fixtures/media/exercises/knee-push-up.png" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/fixtures/media/exercises/knee-push-up.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/fixtures/media/exercises/knees-up.png" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/fixtures/media/exercises/knees-up.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/fixtures/media/exercises/lounches.png" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/fixtures/media/exercises/lounches.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/fixtures/media/exercises/neck-side-stretch.png" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/fixtures/media/exercises/neck-side-stretch.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/fixtures/media/exercises/plank.png" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/fixtures/media/exercises/plank.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/fixtures/media/exercises/pull-up-bar.png" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/fixtures/media/exercises/pull-up-bar.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/fixtures/media/exercises/push-up.png" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/fixtures/media/exercises/push-up.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/fixtures/media/exercises/quadriceps-stretch.png" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/fixtures/media/exercises/quadriceps-stretch.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/fixtures/media/exercises/seated-spinal-twist.png" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/fixtures/media/exercises/seated-spinal-twist.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/fixtures/media/exercises/shoulder-cross-body-stretch.png" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/fixtures/media/exercises/shoulder-cross-body-stretch.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/fixtures/media/exercises/single-leg-hamstring-stretch.png" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/fixtures/media/exercises/single-leg-hamstring-stretch.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/fixtures/media/exercises/sit-ups.png" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/fixtures/media/exercises/sit-ups.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/fixtures/media/exercises/split-squat.png" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/fixtures/media/exercises/split-squat.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/fixtures/media/exercises/squats.png" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/fixtures/media/exercises/squats.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/fixtures/media/exercises/standing-side-stretch.png" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/fixtures/media/exercises/standing-side-stretch.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/fixtures/media/exercises/superman.png" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/fixtures/media/exercises/superman.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/fixtures/media/exercises/triceps-overhead-stretch.png" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/fixtures/media/exercises/triceps-overhead-stretch.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/fixtures/media/exercises/upper-trapezius-stretch.png" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/fixtures/media/exercises/upper-trapezius-stretch.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/fixtures/media/exercises/wrist-forearm-stretch.png" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/fixtures/media/exercises/wrist-forearm-stretch.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/forms.py" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/forms.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/main_app/fixtures/Exercise.json" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/fixtures/Exercise.json" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/main_app/models.py" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/models.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/templates/main_app/sdc/run_workout.html" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/templates/main_app/sdc/run_workout.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/main_app/sdc_views.py" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/sdc_views.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/main_app/templates/main_app/models/UserSettings/UserSettings_details.html" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/templates/main_app/models/UserSettings/UserSettings_details.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/main_app/tests.py" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/tests.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/package.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/poetry.lock" beforeDir="false" afterPath="$PROJECT_DIR$/poetry.lock" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pyproject.toml" beforeDir="false" afterPath="$PROJECT_DIR$/pyproject.toml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/yarn.lock" beforeDir="false" afterPath="$PROJECT_DIR$/yarn.lock" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -127,61 +59,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="2.3236636140238307" />
-      <entry key="MS500" value="4.955537218755936" />
-      <entry key="S2" value="8.046246381204703" />
-      <entry key="S5" value="9.653674510586788" />
-      <entry key="S10" value="10.588377516927737" />
-      <entry key="S30" value="11.585870979944954" />
-      <entry key="S60" value="12.995425707381415" />
-      <entry key="M2" value="16.02911551712094" />
-      <entry key="M5" value="20.56848301452727" />
-      <entry key="M10" value="23.838092484148554" />
-      <entry key="M15" value="27.09879722639314" />
-      <entry key="M30" value="37.507137662761615" />
-      <entry key="H1" value="52.84499125982143" />
-      <entry key="H2" value="72.97040788736031" />
-      <entry key="H4" value="102.435697030262" />
-      <entry key="D1" value="306.17962202754535" />
-      <entry key="W1" value="607.4384251450086" />
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0000000000614413" />
+      <entry key="S2" value="1.002799723365441" />
+      <entry key="S5" value="1.0952458471028943" />
+      <entry key="S10" value="1.3086192591250494" />
+      <entry key="S30" value="1.6757836415935414" />
+      <entry key="S60" value="1.8220606070075012" />
+      <entry key="M2" value="1.906675579801012" />
+      <entry key="M5" value="1.9615696952234558" />
+      <entry key="M10" value="1.9806848783045627" />
+      <entry key="M15" value="1.9922381366274888" />
+      <entry key="M30" value="2.309708246299891" />
+      <entry key="H1" value="4.5746744506704395" />
+      <entry key="H2" value="10.152620633425137" />
+      <entry key="H4" value="24.314989458466123" />
+      <entry key="D1" value="227.7859291311731" />
+      <entry key="W1" value="598.2393605620506" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="3.69573516921983E-141" />
-      <entry key="S2" value="7.796958285263693E-36" />
-      <entry key="S5" value="9.052682415553568E-15" />
-      <entry key="S10" value="9.553221193052274E-8" />
-      <entry key="S30" value="0.005294216427683033" />
-      <entry key="S60" value="0.09456634918557923" />
-      <entry key="M2" value="0.4242528346310657" />
-      <entry key="M5" value="1.0776924340379712" />
-      <entry key="M10" value="1.676100235080151" />
-      <entry key="M15" value="2.28089816198167" />
-      <entry key="M30" value="3.9014307569783298" />
-      <entry key="H1" value="5.761910126957515" />
-      <entry key="H2" value="7.488977114631823" />
-      <entry key="H4" value="9.674026554469084" />
-      <entry key="D1" value="28.692166319534884" />
-      <entry key="W1" value="54.860703618742654" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="0.0" />
+      <entry key="S5" value="0.0" />
+      <entry key="S10" value="0.0" />
+      <entry key="S30" value="0.0" />
+      <entry key="S60" value="4.483303141262485E-253" />
+      <entry key="M2" value="9.237522169169063E-127" />
+      <entry key="M5" value="5.856890846685094E-51" />
+      <entry key="M10" value="1.2356234309760272E-25" />
+      <entry key="M15" value="4.0101750199175355E-17" />
+      <entry key="M30" value="1.6358844321590165E-8" />
+      <entry key="H1" value="3.731048014717568E-4" />
+      <entry key="H2" value="0.06026354597347105" />
+      <entry key="H4" value="0.8678074310242436" />
+      <entry key="D1" value="19.19697007490371" />
+      <entry key="W1" value="51.799840575774574" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="1.7448162583265068" />
-      <entry key="MS500" value="4.584586841793151" />
-      <entry key="S2" value="7.867654173587651" />
-      <entry key="S5" value="9.566190675640419" />
-      <entry key="S10" value="10.540579647307728" />
-      <entry key="S30" value="11.572261795327865" />
-      <entry key="S60" value="13.07243379081224" />
-      <entry key="M2" value="16.43389105594359" />
-      <entry key="M5" value="21.631222061740562" />
-      <entry key="M10" value="25.503770079729847" />
-      <entry key="M15" value="29.370893285459303" />
-      <entry key="M30" value="41.40179127326342" />
-      <entry key="H1" value="58.602154332762204" />
-      <entry key="H2" value="80.45630238355628" />
-      <entry key="H4" value="112.10759307986864" />
-      <entry key="D1" value="334.8694928335713" />
-      <entry key="W1" value="662.2983631440314" />
+      <entry key="MS100" value="0.7900413118633771" />
+      <entry key="MS500" value="0.9539595505995112" />
+      <entry key="S2" value="0.9909703950467716" />
+      <entry key="S5" value="1.0889591928408446" />
+      <entry key="S10" value="1.3036877431994414" />
+      <entry key="S30" value="1.673111737715135" />
+      <entry key="S60" value="1.8205195887030976" />
+      <entry key="M2" value="1.9058457319992785" />
+      <entry key="M5" value="1.9612223537757625" />
+      <entry key="M10" value="1.980508536416347" />
+      <entry key="M15" value="1.9921199116370554" />
+      <entry key="M30" value="2.309646112215388" />
+      <entry key="H1" value="4.575000107135509" />
+      <entry key="H2" value="10.212810835804436" />
+      <entry key="H4" value="25.18256458477377" />
+      <entry key="D1" value="246.9813519853911" />
+      <entry key="W1" value="650.0384764557558" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -508,7 +440,7 @@
       <workItem from="1788154144395" duration="853000" />
       <workItem from="1788323447620" duration="2261000" />
       <workItem from="1798574004870" duration="1404000" />
-      <workItem from="1798575553847" duration="1493000" />
+      <workItem from="1798575553847" duration="13142000" />
     </task>
     <task id="LOCAL-00001" summary="Added exercises&#10;Update SDC&#10;Update Calender">
       <option name="closed" value="true" />
@@ -640,7 +572,7 @@
         </line-breakpoint>
         <line-breakpoint enabled="true" type="javascript">
           <url>file://$PROJECT_DIR$/Assets/tests/main_app.test.js</url>
-          <line>34</line>
+          <line>43</line>
           <option name="timeStamp" value="31" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="javascript">
@@ -650,7 +582,7 @@
         </line-breakpoint>
         <line-breakpoint enabled="true" type="javascript">
           <url>file://$PROJECT_DIR$/main_app/Assets/tests/main_app.test.js</url>
-          <line>34</line>
+          <line>43</line>
           <option name="timeStamp" value="33" />
         </line-breakpoint>
         <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
@@ -680,7 +612,7 @@
         </line-breakpoint>
         <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
           <url>file://$PROJECT_DIR$/main_app/tests.py</url>
-          <line>91</line>
+          <line>110</line>
           <option name="timeStamp" value="35" />
         </line-breakpoint>
       </breakpoints>
