@@ -18,7 +18,7 @@ from django.dispatch import receiver
 from django.utils.translation import gettext_lazy as _, get_language
 from sdc_user.models import SdcUser as AbstractSdcUser, sdc_user_get_queryset, sdc_user_is_authorised
 
-from main_app.options import AMOUNT_LIMITS, EXTRA_ROUNDS_LIMITS, RATINGS_IN_A_ROW, WORKOUT_RATING, WORKOUT_SET_TYPE, WORKOUT_TYPE, STRAIN, TIME_CHOICES, FONT_GRADES, FONT_GRADES_CHOICES, UIAA_GRADES, UIAA_GRADES_CHOICES
+from main_app.options import AMOUNT_LIMITS, EXTRA_ROUNDS_LIMITS, MAX_TOTAL, MAX_WARM_COOL_ROUNDS, MIN_CANDIDATES, RATINGS_IN_A_ROW, WORKOUT_RATING, WORKOUT_SET_TYPE, WORKOUT_TYPE, STRAIN, TIME_CHOICES, FONT_GRADES, FONT_GRADES_CHOICES, UIAA_GRADES, UIAA_GRADES_CHOICES
 from main_app.permissions import EDIT_ACTIONS, READ_ACTIONS, OwnerOnly, PublicReadOnly, SuperuserOnly
 
 MAX_POINTS = 1000000
@@ -547,13 +547,18 @@ class Exercise(PublicReadOnly, models.Model, SdcModel):
         missing = SportsEquipment.objects.exclude(pk__in=user_settings.equipment.values('pk'))
         return cls.objects.filter(e_type__in=['r', 's'], **{set_type: True}).exclude(equipment__in=missing)
 
+    @staticmethod
+    def intensity_window(user_settings, margin=2):
+        """The intensity factors that fit the user's grade, without the two limits."""
+        current_state = max(user_settings.bouldering_grade / len(FONT_GRADES),
+                            user_settings.climbing_grade / len(UIAA_GRADES))
+        mid_intensity_factor = math.floor((current_state * 10) + 0.5)
+        return max(0, mid_intensity_factor - margin), min(11, mid_intensity_factor + margin)
+
     @classmethod
     def get_all(cls, user_settings, set_type):
         if set_type == 'main':
-            current_state = max(user_settings.bouldering_grade / len(FONT_GRADES),
-                                user_settings.climbing_grade / len(UIAA_GRADES))
-            mid_intensity_factor = math.floor((current_state * 10) + 0.5)
-            min_intensity, max_intensity = max(0, mid_intensity_factor - 2), min(11, mid_intensity_factor + 2)
+            min_intensity, max_intensity = cls.intensity_window(user_settings)
         else:
             min_intensity = 0
             max_intensity = 11
@@ -793,11 +798,23 @@ class WorkoutSource:
 
     def exercises(self, set_type):
         if set_type not in self._exercises:
-            # If no exercise matches the grade-derived intensity window, fall back to the whole set-type pool so
-            # the user still gets a workout.
-            self._exercises[set_type] = (list(Exercise.get_all(self.user_settings, set_type))
-                                         or list(Exercise.available_for(self.user_settings, set_type)))
+            exercises = list(Exercise.available_for(self.user_settings, set_type))
+            if set_type == 'main':
+                exercises = self._for_grade(exercises)
+            self._exercises[set_type] = exercises
         return self._exercises[set_type]
+
+    def _for_grade(self, exercises):
+        """
+        The exercises in the intensity window of the user's grade. The window grows until there are enough of them:
+        with only a few, a workout would repeat the same exercise again and again.
+        """
+        for margin in range(2, 12):
+            low, high = Exercise.intensity_window(self.user_settings, margin)
+            candidates = [exercise for exercise in exercises if low < exercise.intensity_factor < high]
+            if len(candidates) >= MIN_CANDIDATES:
+                return candidates
+        return exercises
 
 
 class ExerciseSet(OwnerOnly, models.Model, SdcModel):
@@ -847,7 +864,7 @@ class ExerciseSet(OwnerOnly, models.Model, SdcModel):
 
     @classmethod
     def random_pick_exercises(cls, exercises, strain, e_type = '', number_of_picks = 1):
-        """Weighted random walk over the exercises, see docs/exercise-set-generation.md."""
+        """Weighted random choice. No exercise is picked twice unless there are fewer exercises than picks."""
         exercises = list(exercises)
         if not exercises:
             return []
@@ -856,18 +873,13 @@ class ExerciseSet(OwnerOnly, models.Model, SdcModel):
             fit = {'e': 10 - exercise.endurance_to_maximum_strength, 'm': exercise.endurance_to_maximum_strength}
             return getattr(exercise, strain) + fit.get(e_type, 0)
 
-        weights = [weight(exercise) for exercise in exercises]
-        r_s = sorted(random.uniform(0, sum(weights)) for i in range(number_of_picks))
-        res = []
-        cumulative = 0
-        while True:
-            for obj, obj_weight in zip(exercises, weights):
-                cumulative += obj_weight
-                if r_s[0] <= cumulative:
-                    res.append(obj)
-                    r_s.pop(0)
-                    if len(r_s) == 0:
-                        return res
+        res, pool = [], []
+        while len(res) < number_of_picks:
+            pool = pool or exercises.copy()
+            weights = [weight(exercise) for exercise in pool]
+            picked = random.choices(range(len(pool)), weights if any(weights) else None)[0]
+            res.append(pool.pop(picked))
+        return res
 
     @staticmethod
     def number_of_rounds(pattern_rounds: int, points: int, set_type: Literal['warm', 'cool', 'main'], short=False) -> int:
@@ -876,7 +888,7 @@ class ExerciseSet(OwnerOnly, models.Model, SdcModel):
         after climbing (``short``).
         """
         if set_type != 'main':
-            return pattern_rounds
+            return min(pattern_rounds, MAX_WARM_COOL_ROUNDS)
         factor = 0.5 + 0.75 * min(1, points / MAX_POINTS)
         if short:
             return max(1, round(pattern_rounds * factor / 2))
@@ -907,7 +919,21 @@ class ExerciseSet(OwnerOnly, models.Model, SdcModel):
             amount = exercise.amount(np[idx % len(np)], set_type)
             elements.append(ExerciseElement(exercise=exercise, exerciseSet=exercise_set, mode=exercise.e_type,
                                             amount=amount, order=idx))
+        cls.limit_totals(elements, set_type)
         ExerciseElement.objects.bulk_create(elements)
+
+    @staticmethod
+    def limit_totals(elements, set_type):
+        """Shortens all rounds of an exercise if they add up to more than MAX_TOTAL, but not below the minimum."""
+        totals = {}
+        for element in elements:
+            totals[element.exercise_id] = totals.get(element.exercise_id, 0) + element.amount
+        for element in elements:
+            total, limit = totals[element.exercise_id], MAX_TOTAL[element.mode]
+            if total > limit:
+                step = 5 if element.mode == 's' else 1
+                amount = step * math.floor(element.amount * limit / total / step)
+                element.amount = max(AMOUNT_LIMITS[set_type][element.mode][0], amount)
 
 
 

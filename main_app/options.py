@@ -6,10 +6,16 @@ WORKOUT_SET_TYPE = [('warm', _('Warmup')), ('main', _('Main')), ('cool', _('Cool
 # The ratio is the exercise's share of the set's points divided by Exercise.points(). Harder grades get harder exercises
 # and more rounds (ExerciseSet.number_of_rounds), not more repetitions.
 AMOUNT_LIMITS = {
-    'warm': {'r': (10, 20, 0.22), 's': (20, 40, 0.66)},
-    'main': {'r': (5, 25, 0.3), 's': (15, 60, 1)},
-    'cool': {'r': (10, 20, 0.22), 's': (20, 45, 0.22)},
+    'warm': {'r': (10, 15, 0.22), 's': (20, 40, 0.66)},
+    'main': {'r': (5, 15, 0.3), 's': (15, 45, 1)},
+    'cool': {'r': (10, 15, 0.22), 's': (20, 45, 0.22)},
 }
+# The most repetitions or seconds of one exercise in a whole set, all rounds together.
+MAX_TOTAL = {'r': 60, 's': 180}
+# Warmup and cooldown do not get more rounds than this.
+MAX_WARM_COOL_ROUNDS = 3
+# Main sets choose from at least this many exercises (the longest pattern has 8), if there are enough.
+MIN_CANDIDATES = 8
 
 WORKOUT_TYPE = [('e', _('Endurance')), ('m', _('Maximum strength')), ('g', _('Gym')), ('g+', _('Gym+'))]
 # How a finished workout felt; positive means too hard.

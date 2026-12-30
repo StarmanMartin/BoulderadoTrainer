@@ -16,6 +16,14 @@
   }
 },
 {
+  "model": "main_app.sportsequipment",
+  "fields": {
+    "name_en": "Ab wheel",
+    "name_de": "Bauchroller",
+    "weight": null
+  }
+},
+{
   "model": "main_app.exercise",
   "pk": 1,
   "fields": {
@@ -1225,6 +1233,32 @@
     "equipment": [
       [
         "Kettlebell (10Kg)",
+        null
+      ]
+    ]
+  }
+},
+{
+  "model": "main_app.exercise",
+  "pk": 156,
+  "fields": {
+    "name_en": "Kneeling Ab Wheel Rollout",
+    "help_text_en": "1) Kneel and grip both handles with the wheel under your shoulders.\n2) Brace your core and slowly roll forward with straight arms.\n3) Pull the wheel back under your shoulders to complete one rep.\nTip: Stop before your lower back starts to arch.",
+    "name_de": "Ausrollen mit dem Bauchroller im Knien",
+    "help_text_de": "1) Knie dich hin und greife beide Griffe. Das Rad steht unter deinen Schultern.\n2) Spanne den Rumpf an und rolle mit gestreckten Armen langsam nach vorne.\n3) Ziehe das Rad wieder unter die Schultern, um die Wiederholung abzuschließen.\nTipp: Rolle nur so weit, dass du nicht ins Hohlkreuz kommst.",
+    "image": "exercises/ab-wheel-rollout.png",
+    "strain_arms": 6,
+    "strain_legs": 1,
+    "strain_core": 10,
+    "endurance_to_maximum_strength": 7,
+    "intensity_factor": 8,
+    "e_type": "r",
+    "warm": false,
+    "cool": false,
+    "main": true,
+    "equipment": [
+      [
+        "Ab wheel",
         null
       ]
     ]

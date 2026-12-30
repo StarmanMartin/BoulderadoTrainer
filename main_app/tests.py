@@ -26,7 +26,7 @@ from django.utils import timezone
 
 from sdc_core.sdc_extentions.search import handle_search_form
 
-from .options import AMOUNT_LIMITS, UIAA_GRADES
+from .options import AMOUNT_LIMITS, MAX_TOTAL, MAX_WARM_COOL_ROUNDS, MIN_CANDIDATES, UIAA_GRADES
 
 
 class UserTestCase(TestCase):
@@ -101,7 +101,7 @@ class UserTestCase(TestCase):
             if exercise_set.set_type == 'main':
                 self.assertGreaterEqual(rounds, 2)
             else:
-                self.assertEqual(rounds, len(pattern.repetition_list))
+                self.assertEqual(rounds, min(len(pattern.repetition_list), MAX_WARM_COOL_ROUNDS))
 
     def test_amounts_stay_within_limits(self):
         for bouldering, climbing in ((-1, -1), (3, 3), (14, 14), (27, 29)):
@@ -861,8 +861,9 @@ class EquipmentTestCase(TestCase):
         return self.pull_up in Exercise.get_all(self.settings, 'main')
 
     def test_seed_twice(self):
+        before = SportsEquipment.objects.count()
         fill_pattern()
-        self.assertEqual(SportsEquipment.objects.count(), 2)
+        self.assertEqual(SportsEquipment.objects.count(), before)
         self.assertEqual(list(self.pull_up.equipment.all()), [self.bar])
 
     def test_fixture_alone(self):
@@ -872,10 +873,32 @@ class EquipmentTestCase(TestCase):
         call_command('loaddata', 'main_app/fixtures/Exercise.json', verbosity=0)
         self.assertEqual(SportsEquipment.objects.get(name_en='Pull-up bar').image, 'equipment/bar.png')
         self.assertEqual(SportsEquipment.objects.get(name_en='Pull-up bar').pk, self.bar.pk)
+        before = set(SportsEquipment.objects.values_list('name_en', 'weight'))
         Exercise.objects.all().delete()
         SportsEquipment.objects.all().delete()
         call_command('loaddata', 'main_app/fixtures/Exercise.json', verbosity=0)
-        self.assertEqual(SportsEquipment.objects.count(), 2)
+        self.assertEqual(set(SportsEquipment.objects.values_list('name_en', 'weight')), before)
+
+    def test_workouts_stay_moderate(self):
+        """At every grade: different exercises, and not too much of any of them."""
+        day = ExerciseDay.objects.create(user=self.user, days=0, planed_date=timezone.localdate())
+        for grade in range(0, len(FONT_GRADES), 3):
+            self.settings.bouldering_grade = self.settings.climbing_grade = grade
+            self.settings.save()
+            source = WorkoutSource(self.settings)
+            self.assertGreaterEqual(len(source.exercises('main')), MIN_CANDIDATES)
+            for strain in 'alc':
+                plan = ExercisePlan.objects.create(e_type='e', strain=strain, plan=day)
+                plan.new_set(self.settings, self.settings.workout_points, source=source)
+                for exercise_set in plan.sets:
+                    first_round = exercise_set.repetition_iterator[0]
+                    self.assertEqual(len({e.exercise_id for e in first_round}), len(first_round))
+                    totals = {}
+                    for element in exercise_set.exercises.all():
+                        key = element.exercise_id, element.mode
+                        totals[key] = totals.get(key, 0) + element.amount
+                    for (_pk, mode), total in totals.items():
+                        self.assertLessEqual(total, MAX_TOTAL[mode])
 
     def test_kettlebell_exercises(self):
         kettlebell = SportsEquipment.objects.get(name_en='Kettlebell (10Kg)')
