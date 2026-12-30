@@ -9,6 +9,7 @@ from asgiref.sync import async_to_sync
 from channels.testing import WebsocketCommunicator
 from django.contrib.auth.hashers import make_password
 from django.core import mail
+from django.core.management import call_command
 from django.db import connection
 from django.template.loader import render_to_string
 from django.test import SimpleTestCase, TestCase, TransactionTestCase
@@ -861,8 +862,40 @@ class EquipmentTestCase(TestCase):
 
     def test_seed_twice(self):
         fill_pattern()
-        self.assertEqual(SportsEquipment.objects.count(), 1)
+        self.assertEqual(SportsEquipment.objects.count(), 2)
         self.assertEqual(list(self.pull_up.equipment.all()), [self.bar])
+
+    def test_fixture_alone(self):
+        """loaddata needs nothing else, and it keeps the equipment that is already there."""
+        call_command('loaddata', 'main_app/fixtures/Exercise.json', verbosity=0)
+        SportsEquipment.objects.filter(pk=self.bar.pk).update(image='equipment/bar.png')
+        call_command('loaddata', 'main_app/fixtures/Exercise.json', verbosity=0)
+        self.assertEqual(SportsEquipment.objects.get(name_en='Pull-up bar').image, 'equipment/bar.png')
+        self.assertEqual(SportsEquipment.objects.get(name_en='Pull-up bar').pk, self.bar.pk)
+        Exercise.objects.all().delete()
+        SportsEquipment.objects.all().delete()
+        call_command('loaddata', 'main_app/fixtures/Exercise.json', verbosity=0)
+        self.assertEqual(SportsEquipment.objects.count(), 2)
+
+    def test_kettlebell_exercises(self):
+        kettlebell = SportsEquipment.objects.get(name_en='Kettlebell (10Kg)')
+        exercises = Exercise.objects.filter(name_en__startswith='Kettlebell')
+        self.assertEqual(exercises.count(), 11)
+        self.assertEqual(set(exercises), set(kettlebell.exercise_set.all()))
+        self.assertFalse(Exercise.available_for(self.settings, 'main').filter(pk__in=exercises).exists())
+        self.settings.equipment.add(kettlebell)
+        self.assertEqual(Exercise.available_for(self.settings, 'main').filter(pk__in=exercises).count(), 11)
+
+    def test_workout_without_image(self):
+        day = ExerciseDay.objects.create(user=self.user, days=0, planed_date=timezone.localdate())
+        plan = ExercisePlan.objects.create(e_type='m', strain='a', plan=day)
+        exercise = Exercise.objects.get(name_en='Kettlebell Swing')
+        exercise_set = ExerciseSet.objects.create(day=plan, set_type='main', pattern=WorkoutPattern.objects.first())
+        exercise_set.exercises.create(exercise=exercise, amount=10, order=0)
+        User.objects.filter(pk=self.user.pk).update(is_confirmed=True)
+        self.client.force_login(self.user)
+        self.assertContains(self.client.get(f"/sdc_view/main_app/run_workout/{plan.pk}", {"_method": "content"}),
+                            'Kettlebell Swing')
 
     def test_all_equipment_is_needed(self):
         without_bar = set(Exercise.get_all(self.settings, 'main'))

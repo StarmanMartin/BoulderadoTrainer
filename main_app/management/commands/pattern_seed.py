@@ -1,4 +1,3 @@
-import json
 import os
 import shutil
 
@@ -7,7 +6,7 @@ from django.core.management.base import BaseCommand
 from django.contrib.auth import get_user_model
 from django.utils.text import slugify
 
-from main_app.models import SportsEquipment, WorkoutPattern, Exercise  # your models here
+from main_app.models import WorkoutPattern, Exercise  # your models here
 
 User = get_user_model()
 
@@ -29,17 +28,7 @@ def find_exercise_image(name):
     return None
 
 
-def fill_required_equipment():
-    """Creates the equipment that Exercise.json refers to; existing equipment is not changed."""
-    with open('main_app/fixtures/RequiredEquipment.json', encoding='utf-8') as f:
-        for equipment in json.load(f):
-            key = {'name_en': equipment['name_en'], 'weight': equipment['weight']}
-            if not SportsEquipment.objects.filter(**key).exists():
-                SportsEquipment.objects.create(**key, name_de=equipment['name_de'])
-
-
 def fill_pattern():
-    fill_required_equipment()
     call_command('loaddata', 'main_app/fixtures/Exercise.json')
     shutil.copytree('main_app/fixtures/media/exercises', 'media/exercises', dirs_exist_ok=True)
 

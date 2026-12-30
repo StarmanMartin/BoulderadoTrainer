@@ -13,6 +13,8 @@ from sdc_core.sdc_extentions.forms import AbstractSearchForm
 from django.template.loader import render_to_string
 from sdc_core.sdc_extentions.search import handle_search_form
 from django.db import IntegrityError, models, transaction
+from django.db.models.signals import pre_save
+from django.dispatch import receiver
 from django.utils.translation import gettext_lazy as _, get_language
 from sdc_user.models import SdcUser as AbstractSdcUser, sdc_user_get_queryset, sdc_user_is_authorised
 
@@ -204,6 +206,13 @@ class SportsEquipment(PublicReadOnly, models.Model, SdcModel):
             sf = cls.SearchForm(data=context.get("filter", {}))
             context = context | handle_search_form(context["instances"], sf, range=10)
         return render_to_string(template_name=template_name, context=context, request=request, using=using)
+
+
+@receiver(pre_save, sender=SportsEquipment)
+def keep_equipment_image(instance, raw, **kwargs):
+    """Exercise.json has no equipment images: loading it must not remove the image of existing equipment."""
+    if raw and instance.pk and not instance.image:
+        instance.image = SportsEquipment.objects.filter(pk=instance.pk).values_list('image', flat=True).first()
 
 
 class WorkoutGroup(SuperuserOnly, models.Model, SdcModel):

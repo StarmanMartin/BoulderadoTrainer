@@ -18,16 +18,16 @@ class Command(BaseCommand):
         out = StringIO()
         call_command('dumpdata', 'main_app.Exercise', indent=2, use_natural_foreign_keys=True, stdout=out)
 
-        # Get JSON as a string
-        json_data = out.getvalue()
+        # The equipment goes first, so that the fixture can be loaded on its own. Without pk (see
+        # SportsEquipment.natural_key) and image: equipment images are not part of the fixtures.
+        required = SportsEquipment.objects.filter(exercise__isnull=False).distinct().order_by('name_en', 'weight')
+        equipment = [{'model': 'main_app.sportsequipment', 'fields': fields}
+                     for fields in required.values('name_en', 'name_de', 'weight')]
 
         os.makedirs('main_app/fixtures/media', exist_ok=True)
         with open('main_app/fixtures/Exercise.json', 'w+', encoding='utf-8') as f:
-            f.write(json_data)
-
-        required = SportsEquipment.objects.filter(exercise__isnull=False).distinct().order_by('name_en', 'weight')
-        with open('main_app/fixtures/RequiredEquipment.json', 'w+', encoding='utf-8') as f:
-            json.dump(list(required.values('name_en', 'name_de', 'weight')), f, indent=2, ensure_ascii=False)
-            f.write('\n')
+            # One object after the other, like dumpdata.
+            objects = [json.dumps(obj, indent=2, ensure_ascii=False) for obj in equipment + json.loads(out.getvalue())]
+            f.write('[\n' + ',\n'.join(objects) + '\n]\n')
 
         shutil.copytree('media/exercises', 'main_app/fixtures/media/exercises', dirs_exist_ok=True)

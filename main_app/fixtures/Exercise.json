@@ -1,5 +1,21 @@
 [
 {
+  "model": "main_app.sportsequipment",
+  "fields": {
+    "name_en": "Kettlebell (10Kg)",
+    "name_de": "Kettlebell (10Kg)",
+    "weight": null
+  }
+},
+{
+  "model": "main_app.sportsequipment",
+  "fields": {
+    "name_en": "Pull-up bar",
+    "name_de": "Klimmzugstange",
+    "weight": null
+  }
+},
+{
   "model": "main_app.exercise",
   "pk": 1,
   "fields": {
@@ -926,6 +942,292 @@
     "cool": false,
     "main": true,
     "equipment": []
+  }
+},
+{
+  "model": "main_app.exercise",
+  "pk": 145,
+  "fields": {
+    "name_en": "Kettlebell Swing",
+    "help_text_en": "1) Stand with your feet shoulder-width apart and hold the kettlebell with both hands.\n2) Push your hips back with a flat back and let the kettlebell swing between your legs.\n3) Snap your hips forward so that the kettlebell floats up to chest height, then let it swing back.\nTip: The power comes from your hips; your arms only guide the kettlebell.",
+    "name_de": "Kettlebell Swing",
+    "help_text_de": "1) Stelle dich schulterbreit hin und halte die Kettlebell mit beiden Händen.\n2) Schiebe die Hüfte mit geradem Rücken nach hinten und lass die Kettlebell zwischen den Beinen durchschwingen.\n3) Strecke die Hüfte kraftvoll, sodass die Kettlebell bis auf Brusthöhe schwingt, und lass sie wieder zurückschwingen.\nTipp: Die Kraft kommt aus der Hüfte; die Arme führen die Kettlebell nur.",
+    "image": "exercises/kettlebell-swing.png",
+    "strain_arms": 4,
+    "strain_legs": 8,
+    "strain_core": 7,
+    "endurance_to_maximum_strength": 4,
+    "intensity_factor": 6,
+    "e_type": "r",
+    "warm": false,
+    "cool": false,
+    "main": true,
+    "equipment": [
+      [
+        "Kettlebell (10Kg)",
+        null
+      ]
+    ]
+  }
+},
+{
+  "model": "main_app.exercise",
+  "pk": 146,
+  "fields": {
+    "name_en": "Kettlebell Goblet Squat",
+    "help_text_en": "1) Hold the kettlebell with both hands close to your chest, feet shoulder-width apart, toes slightly out.\n2) Push your hips back and bend your knees until your thighs are at least parallel to the floor.\n3) Press through your heels to stand back up.\nTip: Keep your chest up and your elbows close to your body.",
+    "name_de": "Goblet Squat mit Kettlebell",
+    "help_text_de": "1) Halte die Kettlebell mit beiden Händen dicht vor der Brust, die Füße schulterbreit, die Fußspitzen leicht nach außen.\n2) Schiebe die Hüfte nach hinten und beuge die Knie, bis die Oberschenkel mindestens parallel zum Boden sind.\n3) Drücke dich über die Fersen wieder nach oben.\nTipp: Halte die Brust aufrecht und die Ellenbogen nah am Körper.",
+    "image": "exercises/kettlebell-goblet-squat.png",
+    "strain_arms": 3,
+    "strain_legs": 10,
+    "strain_core": 4,
+    "endurance_to_maximum_strength": 6,
+    "intensity_factor": 6,
+    "e_type": "r",
+    "warm": false,
+    "cool": false,
+    "main": true,
+    "equipment": [
+      [
+        "Kettlebell (10Kg)",
+        null
+      ]
+    ]
+  }
+},
+{
+  "model": "main_app.exercise",
+  "pk": 147,
+  "fields": {
+    "name_en": "Kettlebell Deadlift",
+    "help_text_en": "1) Stand with your feet hip-width apart and the kettlebell on the floor between them.\n2) Push your hips back, keep your back flat and grip the handle with both hands.\n3) Press through your heels and stand up straight, then lower the kettlebell the same way.\nTip: Keep the kettlebell close to your body and do not round your back.",
+    "name_de": "Kreuzheben mit Kettlebell",
+    "help_text_de": "1) Stelle dich hüftbreit hin, die Kettlebell steht zwischen deinen Füßen.\n2) Schiebe die Hüfte nach hinten, halte den Rücken gerade und greife die Kettlebell mit beiden Händen.\n3) Drücke dich über die Fersen in den aufrechten Stand und senke die Kettlebell genauso wieder ab.\nTipp: Führe die Kettlebell nah am Körper und mache keinen runden Rücken.",
+    "image": "exercises/kettlebell-deadlift.png",
+    "strain_arms": 3,
+    "strain_legs": 9,
+    "strain_core": 5,
+    "endurance_to_maximum_strength": 5,
+    "intensity_factor": 4,
+    "e_type": "r",
+    "warm": false,
+    "cool": false,
+    "main": true,
+    "equipment": [
+      [
+        "Kettlebell (10Kg)",
+        null
+      ]
+    ]
+  }
+},
+{
+  "model": "main_app.exercise",
+  "pk": 148,
+  "fields": {
+    "name_en": "Kettlebell Row",
+    "help_text_en": "1) Take a long step forward, lean your upper body forward and rest one forearm on the front thigh. Hold the kettlebell in the other hand.\n2) Pull the kettlebell to your hip, keeping your elbow close to your body.\n3) Lower it slowly until your arm is straight. Switch sides after half of the reps.\nTip: Keep your back flat and do not twist your upper body.",
+    "name_de": "Einarmiges Rudern mit Kettlebell",
+    "help_text_de": "1) Mache einen großen Schritt nach vorn, beuge den Oberkörper vor und stütze einen Unterarm auf den vorderen Oberschenkel. Halte die Kettlebell in der anderen Hand.\n2) Ziehe die Kettlebell zur Hüfte, der Ellenbogen bleibt nah am Körper.\n3) Senke sie langsam ab, bis der Arm gestreckt ist. Wechsle nach der Hälfte der Wiederholungen die Seite.\nTipp: Halte den Rücken gerade und verdrehe den Oberkörper nicht.",
+    "image": "exercises/kettlebell-row.png",
+    "strain_arms": 9,
+    "strain_legs": 1,
+    "strain_core": 4,
+    "endurance_to_maximum_strength": 6,
+    "intensity_factor": 5,
+    "e_type": "r",
+    "warm": false,
+    "cool": false,
+    "main": true,
+    "equipment": [
+      [
+        "Kettlebell (10Kg)",
+        null
+      ]
+    ]
+  }
+},
+{
+  "model": "main_app.exercise",
+  "pk": 149,
+  "fields": {
+    "name_en": "Kettlebell Overhead Press",
+    "help_text_en": "1) Stand hip-width apart and hold the kettlebell in one hand at your shoulder, wrist straight.\n2) Brace your abs and glutes and press the kettlebell up until your arm is straight.\n3) Lower it slowly back to your shoulder. Switch sides after half of the reps.\nTip: Do not lean back or to the side while pressing.",
+    "name_de": "Schulterdrücken mit Kettlebell",
+    "help_text_de": "1) Stelle dich hüftbreit hin und halte die Kettlebell mit einer Hand an der Schulter, das Handgelenk gerade.\n2) Spanne Bauch und Gesäß an und drücke die Kettlebell nach oben, bis der Arm gestreckt ist.\n3) Senke sie langsam wieder zur Schulter ab. Wechsle nach der Hälfte der Wiederholungen die Seite.\nTipp: Lehne dich beim Drücken nicht nach hinten oder zur Seite.",
+    "image": "exercises/kettlebell-overhead-press.png",
+    "strain_arms": 9,
+    "strain_legs": 1,
+    "strain_core": 5,
+    "endurance_to_maximum_strength": 7,
+    "intensity_factor": 6,
+    "e_type": "r",
+    "warm": false,
+    "cool": false,
+    "main": true,
+    "equipment": [
+      [
+        "Kettlebell (10Kg)",
+        null
+      ]
+    ]
+  }
+},
+{
+  "model": "main_app.exercise",
+  "pk": 150,
+  "fields": {
+    "name_en": "Kettlebell Clean and Press",
+    "help_text_en": "1) Stand with the kettlebell between your feet, push your hips back and grip it with one hand.\n2) Straighten your hips powerfully and guide the kettlebell close to your body up to your shoulder.\n3) Press it overhead, then lower it to your shoulder and back between your feet. Switch sides after half of the reps.\nTip: Let your hand slide around the handle so that the kettlebell does not hit your forearm.",
+    "name_de": "Umsetzen und Drücken mit Kettlebell",
+    "help_text_de": "1) Stelle dich über die Kettlebell, schiebe die Hüfte nach hinten und greife sie mit einer Hand.\n2) Strecke die Hüfte kraftvoll und führe die Kettlebell nah am Körper bis zur Schulter.\n3) Drücke sie über den Kopf, senke sie zur Schulter und dann wieder zwischen die Füße ab. Wechsle nach der Hälfte der Wiederholungen die Seite.\nTipp: Drehe die Hand locker um den Griff, damit die Kettlebell nicht auf den Unterarm schlägt.",
+    "image": "exercises/kettlebell-clean-and-press.png",
+    "strain_arms": 9,
+    "strain_legs": 6,
+    "strain_core": 6,
+    "endurance_to_maximum_strength": 6,
+    "intensity_factor": 8,
+    "e_type": "r",
+    "warm": false,
+    "cool": false,
+    "main": true,
+    "equipment": [
+      [
+        "Kettlebell (10Kg)",
+        null
+      ]
+    ]
+  }
+},
+{
+  "model": "main_app.exercise",
+  "pk": 151,
+  "fields": {
+    "name_en": "Kettlebell Halo",
+    "help_text_en": "1) Stand hip-width apart and hold the kettlebell upside down by the sides of the handle in front of your chest.\n2) Circle it slowly around your head, close to your head and neck.\n3) Return to your chest and change direction. Each circle counts as one rep.\nTip: Keep your ribs down and move only your arms.",
+    "name_de": "Kettlebell Halo",
+    "help_text_de": "1) Stelle dich hüftbreit hin und halte die Kettlebell kopfüber seitlich am Griff vor der Brust.\n2) Führe sie langsam und dicht am Kopf einmal um den Kopf herum.\n3) Kehre zur Brust zurück und wechsle die Richtung. Jeder Kreis zählt als eine Wiederholung.\nTipp: Halte den Rumpf fest und bewege nur die Arme.",
+    "image": "exercises/kettlebell-halo.png",
+    "strain_arms": 7,
+    "strain_legs": 1,
+    "strain_core": 6,
+    "endurance_to_maximum_strength": 3,
+    "intensity_factor": 3,
+    "e_type": "r",
+    "warm": false,
+    "cool": false,
+    "main": true,
+    "equipment": [
+      [
+        "Kettlebell (10Kg)",
+        null
+      ]
+    ]
+  }
+},
+{
+  "model": "main_app.exercise",
+  "pk": 152,
+  "fields": {
+    "name_en": "Kettlebell Russian Twist",
+    "help_text_en": "1) Sit on the floor with your knees bent and hold the kettlebell with both hands in front of your chest.\n2) Lean back slightly with a straight back until your abs are tight.\n3) Turn your upper body to one side, then to the other. Each turn counts as one rep.\nTip: Turn your shoulders, not just your arms.",
+    "name_de": "Russian Twist mit Kettlebell",
+    "help_text_de": "1) Setze dich mit angewinkelten Knien auf den Boden und halte die Kettlebell mit beiden Händen vor der Brust.\n2) Lehne dich mit geradem Rücken leicht zurück, bis der Bauch angespannt ist.\n3) Drehe den Oberkörper zur einen, dann zur anderen Seite. Jede Drehung zählt als eine Wiederholung.\nTipp: Drehe die Schultern mit, nicht nur die Arme.",
+    "image": "exercises/kettlebell-russian-twist.png",
+    "strain_arms": 3,
+    "strain_legs": 1,
+    "strain_core": 10,
+    "endurance_to_maximum_strength": 4,
+    "intensity_factor": 6,
+    "e_type": "r",
+    "warm": false,
+    "cool": false,
+    "main": true,
+    "equipment": [
+      [
+        "Kettlebell (10Kg)",
+        null
+      ]
+    ]
+  }
+},
+{
+  "model": "main_app.exercise",
+  "pk": 153,
+  "fields": {
+    "name_en": "Kettlebell Reverse Lunge",
+    "help_text_en": "1) Stand tall and hold the kettlebell with both hands close to your chest.\n2) Step one leg back and lower until both knees are bent at about 90 degrees.\n3) Push through the front heel to stand up. Alternate legs and count each step as one rep.\nTip: Keep your torso upright and your front knee over your foot.",
+    "name_de": "Ausfallschritt rückwärts mit Kettlebell",
+    "help_text_de": "1) Stelle dich aufrecht hin und halte die Kettlebell mit beiden Händen dicht vor der Brust.\n2) Mache mit einem Bein einen Schritt nach hinten und senke dich ab, bis beide Knie etwa 90 Grad gebeugt sind.\n3) Drücke dich über die vordere Ferse wieder hoch. Wechsle die Beine ab; jeder Schritt zählt als eine Wiederholung.\nTipp: Halte den Oberkörper aufrecht und das vordere Knie über dem Fuß.",
+    "image": "exercises/kettlebell-reverse-lunge.png",
+    "strain_arms": 2,
+    "strain_legs": 10,
+    "strain_core": 4,
+    "endurance_to_maximum_strength": 6,
+    "intensity_factor": 7,
+    "e_type": "r",
+    "warm": false,
+    "cool": false,
+    "main": true,
+    "equipment": [
+      [
+        "Kettlebell (10Kg)",
+        null
+      ]
+    ]
+  }
+},
+{
+  "model": "main_app.exercise",
+  "pk": 154,
+  "fields": {
+    "name_en": "Kettlebell Thruster",
+    "help_text_en": "1) Hold the kettlebell with both hands close to your chest, feet shoulder-width apart.\n2) Lower into a squat until your thighs are parallel to the floor.\n3) Stand up powerfully and press the kettlebell overhead in one movement, then return to your chest.\nTip: Use the momentum of your legs for the press and keep your core tight.",
+    "name_de": "Kettlebell Thruster",
+    "help_text_de": "1) Halte die Kettlebell mit beiden Händen dicht vor der Brust, die Füße schulterbreit.\n2) Gehe in die Kniebeuge, bis die Oberschenkel parallel zum Boden sind.\n3) Stehe kraftvoll auf, drücke die Kettlebell in einer Bewegung über den Kopf und führe sie zurück zur Brust.\nTipp: Nutze den Schwung aus den Beinen und halte den Rumpf angespannt.",
+    "image": "exercises/kettlebell-thruster.png",
+    "strain_arms": 7,
+    "strain_legs": 9,
+    "strain_core": 5,
+    "endurance_to_maximum_strength": 5,
+    "intensity_factor": 8,
+    "e_type": "r",
+    "warm": false,
+    "cool": false,
+    "main": true,
+    "equipment": [
+      [
+        "Kettlebell (10Kg)",
+        null
+      ]
+    ]
+  }
+},
+{
+  "model": "main_app.exercise",
+  "pk": 155,
+  "fields": {
+    "name_en": "Kettlebell Suitcase Hold",
+    "help_text_en": "1) Stand tall and hold the kettlebell in one hand beside your body, like a suitcase.\n2) Brace your abs and keep your shoulders level.\n3) Hold for half the time, then switch sides.\nTip: Do not lean to either side.",
+    "name_de": "Einseitiges Halten der Kettlebell",
+    "help_text_de": "1) Stelle dich aufrecht hin und halte die Kettlebell mit einer Hand neben dem Körper, wie einen Koffer.\n2) Spanne den Bauch an und halte beide Schultern auf gleicher Höhe.\n3) Halte die Position für die halbe Zeit und wechsle dann die Seite.\nTipp: Neige dich zu keiner Seite.",
+    "image": "exercises/kettlebell-suitcase-hold.png",
+    "strain_arms": 6,
+    "strain_legs": 2,
+    "strain_core": 9,
+    "endurance_to_maximum_strength": 5,
+    "intensity_factor": 5,
+    "e_type": "s",
+    "warm": false,
+    "cool": false,
+    "main": true,
+    "equipment": [
+      [
+        "Kettlebell (10Kg)",
+        null
+      ]
+    ]
   }
 }
 ]

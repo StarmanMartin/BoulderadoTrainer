@@ -12,7 +12,7 @@
         </div>
         {% for ex in set.all_exercises %}
             <div class="exercise-container exercise-container-{{ ex.pk }}">
-                <img src="{{ ex.image.url }}">
+                {% if ex.image %}<img src="{{ ex.image.url }}">{% endif %}
                 <div class="exercise-info">
                     <h3>{{ ex.name }}</h3>
                     <p>{{ ex.help_text | linebreaksbr }}</p>
