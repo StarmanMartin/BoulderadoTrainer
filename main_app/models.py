@@ -146,12 +146,28 @@ class SdcUser(AbstractBaseUser, PermissionsMixin, SdcModel):
         return sdc_user_get_queryset(cls, user, action, obj)
 
 
+class SportsEquipmentManager(models.Manager):
+    def get_by_natural_key(self, name_en, weight):
+        equipment = self.filter(name_en=name_en, weight=weight).order_by('pk').first()
+        if equipment is None:
+            raise self.model.DoesNotExist(f'No equipment "{name_en}" ({weight})')
+        return equipment
+
+
 class SportsEquipment(PublicReadOnly, models.Model, SdcModel):
     name_en = models.CharField(_("Name of equipment"), max_length=255)
     name_de = models.CharField(_("Name of equipment (DE)"), blank=True, default="", max_length=255)
     weight = models.FloatField(_("Weight in KG"), null=True, blank=True)
     image = models.ImageField(upload_to="equipment/", null=True, blank=True)
 
+    objects = SportsEquipmentManager()
+
+    def __str__(self):
+        return self.full_name()
+
+    def natural_key(self):
+        """Exercise.json names the equipment like this, because its pk differs between databases."""
+        return self.name_en, self.weight
 
     @property
     def name(self):
@@ -514,6 +530,12 @@ class Exercise(PublicReadOnly, models.Model, SdcModel):
         return self.name_en
 
     @classmethod
+    def available_for(cls, user_settings, set_type):
+        """The exercises of a set type that the user has all the equipment for."""
+        missing = SportsEquipment.objects.exclude(pk__in=user_settings.equipment.values('pk'))
+        return cls.objects.filter(e_type__in=['r', 's'], **{set_type: True}).exclude(equipment__in=missing)
+
+    @classmethod
     def get_all(cls, user_settings, set_type):
         if set_type == 'main':
             current_state = max(user_settings.bouldering_grade / len(FONT_GRADES),
@@ -524,8 +546,8 @@ class Exercise(PublicReadOnly, models.Model, SdcModel):
             min_intensity = 0
             max_intensity = 11
 
-        return cls.objects.filter(intensity_factor__gt=min_intensity, intensity_factor__lt=max_intensity,
-                                        e_type__in=['r', 's'], **{set_type: True})
+        return cls.available_for(user_settings, set_type).filter(intensity_factor__gt=min_intensity,
+                                                                 intensity_factor__lt=max_intensity)
 
     def points(self, exercise_type: Optional[Literal['endurance', 'maximum_strength']] = None,
                strain: Optional[Literal['arms', 'legs', 'core']] = None):
@@ -835,7 +857,7 @@ class ExerciseSet(OwnerOnly, models.Model, SdcModel):
         if not all_e.exists():
             # No exercise matches the grade-derived intensity window; fall back to the
             # whole set-type pool so the user still gets a workout.
-            all_e = Exercise.objects.filter(e_type__in=['r', 's'], **{set_type: True})
+            all_e = Exercise.available_for(user_settings, set_type)
         exercises = cls.random_pick_exercises(all_e, exercise_day.strain_to_key(), exercise_day.e_type, pattern.number_of_exercises)
         if not exercises:
             raise ValueError(f"No exercise available for a '{set_type}' set - seed the Exercise table.")

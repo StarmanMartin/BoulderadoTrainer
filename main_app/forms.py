@@ -94,7 +94,7 @@ class GymForm(ModelForm):
 class UserSettingsForm(ModelForm):
     # Changes of these fields change the planned workouts.
     PLAN_FIELDS = {'bouldering_grade', 'climbing_grade', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday',
-                   'saturday', 'sunday'}
+                   'saturday', 'sunday', 'equipment'}
 
     class Meta:
         model = UserSettings
@@ -110,10 +110,13 @@ class UserSettingsForm(ModelForm):
     def save(self, commit=True):
         userSettings = super().save(commit=False)
         if commit:
+            if userSettings.pk is None:
+                userSettings.save()
+            # The equipment has to be stored before save() makes the open calendars load and plan again.
+            self.save_m2m()
             if not self.PLAN_FIELDS.isdisjoint(self.changed_data):
                 userSettings.replan()
             userSettings.save()
-            self.save_m2m()
         return userSettings
 
 

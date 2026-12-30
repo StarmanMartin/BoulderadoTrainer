@@ -14,7 +14,7 @@ from .forms import SdcUserChangeForm, SdcUserCreationForm, UserSettingsForm
 from .management.commands.pattern_seed import fill_pattern
 from .management.commands.test_seed import fill_gyms
 from .models import SdcUser as User, Gym, UserSettings, ExerciseDay, ExercisePlan, ExerciseSet, FONT_GRADES_CHOICES, MAX_POINTS, \
-    FONT_GRADES, WorkoutLog, WorkoutPattern, Exercise
+    FONT_GRADES, SportsEquipment, WorkoutLog, WorkoutPattern, Exercise
 from django.utils import timezone
 
 from sdc_core.sdc_extentions.search import handle_search_form
@@ -758,7 +758,7 @@ class WorkoutLogTestCase(TestCase):
         tomorrow = self.create_plan(self.user, self.today + timedelta(days=1))
         self.save_workout(self.plan)
         settings = UserSettings.objects.get(user=self.user)
-        fields = UserSettingsForm.PLAN_FIELDS
+        fields = UserSettingsForm.PLAN_FIELDS - {'equipment'}
         form = UserSettingsForm({**{f: getattr(settings, f) for f in fields}, 'sunday': 'home', 'gyms': [1]},
                                 instance=settings)
         self.assertTrue(form.is_valid(), form.errors)
@@ -835,3 +835,64 @@ class WorkoutLogTestCase(TestCase):
         with mock.patch('django.utils.timezone.now', return_value=datetime(2026, 7, 1, 22, 30, tzinfo=UTC)):
             self.save_workout(self.plan)
         self.assertEqual(WorkoutLog.objects.get().date, date(2026, 7, 2))
+
+
+class EquipmentTestCase(TestCase):
+    def setUp(self):
+        fill_pattern()
+        gym = Gym.objects.create(name="Gym", url="http://example.com", street="s", city="c", postal_code="1",
+                                 country="d")
+        self.user = User.objects.create_user(email="user@example.com", password="x", account_number="2", main_gym=gym)
+        self.settings = UserSettings.objects.get(user=self.user)
+        # In this range of grades pull-ups are a candidate.
+        self.settings.bouldering_grade = self.settings.climbing_grade = 19
+        self.settings.save()
+        self.pull_up = Exercise.objects.get(name_en='Pull-up (Bar)')
+        self.bar = SportsEquipment.objects.get(name_en='Pull-up bar')
+
+    def is_available(self):
+        return self.pull_up in Exercise.get_all(self.settings, 'main')
+
+    def test_seed_twice(self):
+        fill_pattern()
+        self.assertEqual(SportsEquipment.objects.count(), 1)
+        self.assertEqual(list(self.pull_up.equipment.all()), [self.bar])
+
+    def test_all_equipment_is_needed(self):
+        without_bar = set(Exercise.get_all(self.settings, 'main'))
+        self.assertNotIn(self.pull_up, without_bar)
+        self.settings.equipment.add(self.bar)
+        self.assertEqual(set(Exercise.get_all(self.settings, 'main')), without_bar | {self.pull_up})
+        rings = SportsEquipment.objects.create(name_en='Rings')
+        self.pull_up.equipment.add(rings)
+        self.assertFalse(self.is_available())
+        self.settings.equipment.add(rings)
+        self.assertTrue(self.is_available())
+
+    def test_fallback_respects_equipment(self):
+        """Without an exercise for the grade all others are allowed, but only with the right equipment."""
+        Exercise.objects.exclude(name_en__in=['Pull-up (Bar)', 'Knee push-ups']).update(main=False)
+        day = ExerciseDay.objects.create(user=self.user, days=0, planed_date=timezone.localdate())
+        plan = ExercisePlan.objects.create(e_type='m', strain='a', plan=day)
+        ExerciseSet.create_new(self.settings, plan, 500000, 'main')
+        self.assertEqual(set(plan.sets[0].exercises.values_list('exercise__name_en', flat=True)), {'Knee push-ups'})
+
+    def test_changed_equipment_plans_again(self):
+        def save(**changes):
+            fields = UserSettingsForm.PLAN_FIELDS - {'equipment'}
+            settings = UserSettings.objects.get(user=self.user)
+            form = UserSettingsForm({**{f: getattr(settings, f) for f in fields}, 'equipment': [self.bar.pk], **changes},
+                                    instance=settings)
+            self.assertTrue(form.is_valid(), form.errors)
+            form.save()
+
+        days = [ExerciseDay.objects.create(user=self.user, days=0,
+                                           planed_date=timezone.localdate() + timedelta(days=i)).pk for i in (-1, 1)]
+        exists = lambda: [ExerciseDay.objects.filter(pk=pk).exists() for pk in days]
+        save()
+        self.assertEqual(list(self.settings.equipment.all()), [self.bar])
+        self.assertEqual(exists(), [True, False])
+        days[1] = ExerciseDay.objects.create(user=self.user, days=0,
+                                             planed_date=timezone.localdate() + timedelta(days=1)).pk
+        save()
+        self.assertEqual(exists(), [True, True])

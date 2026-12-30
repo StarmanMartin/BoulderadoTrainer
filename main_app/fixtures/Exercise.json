@@ -122,7 +122,12 @@
     "warm": false,
     "cool": false,
     "main": true,
-    "equipment": []
+    "equipment": [
+      [
+        "Pull-up bar",
+        null
+      ]
+    ]
   }
 },
 {

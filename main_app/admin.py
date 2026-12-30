@@ -26,6 +26,8 @@ admin.site.register(Gym, GymAdmin)
 
 class ExerciseAdmin(admin.ModelAdmin):
     list_display =  ('name', 'e_type', 'points')
+    list_filter = ('equipment',)
+    filter_horizontal = ('equipment',)
 
 admin.site.register(Exercise, ExerciseAdmin)
 
