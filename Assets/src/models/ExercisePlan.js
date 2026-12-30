@@ -4,6 +4,19 @@ export default class ExercisePlan extends SdcModel {
 
 
   static fields = {
+      "logs": {
+        "type": "ForeignKey",
+        "required": false,
+        "max_length": null,
+        "is_relation": true,
+        "many_to_many": false,
+        "one_to_many": true,
+        "many_to_one": false,
+        "one_to_one": false,
+        "related_model": "WorkoutLog",
+        "remote_field": "plan",
+        "reverse_relation": true
+      },
       "exerciseset_set": {
         "type": "ForeignKey",
         "required": false,
@@ -87,6 +100,8 @@ export default class ExercisePlan extends SdcModel {
   constructor(data = {}) {
     super("ExercisePlan");
     this._toManyFields = [];
+    this._logs = new SdcQuerySet('WorkoutLog', { plan: this.id });
+    this._toManyFields.push([this._logs, 'plan']);
     this._exerciseset_set = new SdcQuerySet('ExerciseSet', { day: this.id });
     this._toManyFields.push([this._exerciseset_set, 'day']);
     this._id = null;
@@ -99,6 +114,10 @@ export default class ExercisePlan extends SdcModel {
 
   setValues(data = {}) {
     data.id ??= data.pk ?? null;
+    try {
+    this.logs.setFilter({ plan:  data.id });
+    this.logs = data.logs || [];
+    } catch {} 
     try {
     this.exerciseset_set.setFilter({ day:  data.id });
     this.exerciseset_set = data.exerciseset_set || [];
@@ -118,6 +137,11 @@ export default class ExercisePlan extends SdcModel {
     try {
       if (data.plan) { this.plan = data.plan; }
     } catch {} 
+  }
+
+  set logs(value){
+    this.setlogs(value);
+    this._updateForm('logs');
   }
 
   set exerciseset_set(value){
@@ -151,6 +175,11 @@ export default class ExercisePlan extends SdcModel {
   }
 
 
+  setlogs(value){
+    this.validate(value, ExercisePlan.fields.logs);
+    this._logs.setIds(this.parseValue(value, ExercisePlan.fields.logs));
+  }
+
   setexerciseset_set(value){
     this.validate(value, ExercisePlan.fields.exerciseset_set);
     this._exerciseset_set.setIds(this.parseValue(value, ExercisePlan.fields.exerciseset_set));
@@ -182,6 +211,10 @@ export default class ExercisePlan extends SdcModel {
     this._plan.setIds(this.parseValue(value, ExercisePlan.fields.plan));
   }
 
+
+  get logs(){
+    return this._logs;
+  }
 
   get exerciseset_set(){
     return this._exerciseset_set;
