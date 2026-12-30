@@ -28,6 +28,15 @@ MAX_POINTS = 1000000
 
 
 class Gym(PublicReadOnly, models.Model, SdcModel):
+    """
+    A climbing or bouldering gym that users can choose as their gym.
+    
+    - `boulder`, `climbing` and `training_area` say what the gym offers; `scale_boulder` is how it grades its boulders.
+      The workout planning does not use them.
+    - A user has one main gym (`SdcUser.main_gym`) and any number of further gyms (`UserSettings.gyms`).
+    - Everyone may read gyms, also without a login, because the registration needs them. Only superusers change them.
+    - Deleting a gym keeps its users; their `main_gym` is empty afterwards.
+    """
     name = models.CharField(max_length=100)
     url = models.URLField()
 
@@ -87,6 +96,17 @@ class SdcUserManager(BaseUserManager):
 
 
 class SdcUser(AbstractBaseUser, PermissionsMixin, SdcModel):
+    """
+    A user account. The `email` is unique and used to log in.
+    
+    - `main_gym` is the user's gym and `account_number` the membership number there; both together are unique.
+    - `is_confirmed`: the user completed the last step of the registration. `email_confirmed`: the user opened the link in
+      the e-mail; a changed address has to be confirmed again. Clients cannot set either of them in a form.
+    - Saving a new user also creates the `UserSettings`.
+    - Anyone may register. Users read and edit only their own account; only superusers see and delete others.
+    - Deleting a user also deletes the settings, the planned days and all finished workouts.
+    - Created in `<register-a>`.
+    """
     email = models.EmailField(_('E-mail'), unique=True)
     account_number = models.CharField(_('Account number'), max_length=20)
 
@@ -157,6 +177,15 @@ class SportsEquipmentManager(models.Manager):
 
 
 class SportsEquipment(PublicReadOnly, models.Model, SdcModel):
+    """
+    Something an exercise needs, such as a pull-up bar or a kettlebell.
+    
+    - `name_en` is required. Without `name_de` the English name is shown in German, too.
+    - `weight` in kg is optional and belongs to the identity: the same thing with another weight is other equipment.
+    - Users select what they own in their `UserSettings`. An exercise is only planned for users who have all of its
+      equipment. Walls, doorways and chairs count as always available and are not listed here.
+    - Everyone may read the equipment, only superusers change it.
+    """
     name_en = models.CharField(_("Name of equipment"), max_length=255)
     name_de = models.CharField(_("Name of equipment (DE)"), blank=True, default="", max_length=255)
     weight = models.FloatField(_("Weight in KG"), null=True, blank=True)
@@ -216,6 +245,11 @@ def keep_equipment_image(instance, raw, **kwargs):
 
 
 class WorkoutGroup(SuperuserOnly, models.Model, SdcModel):
+    """
+    Not used yet: a placeholder for groups of users. It has no fields and nothing refers to it.
+    
+    - Only superusers have access.
+    """
     class SearchForm(AbstractSearchForm):
         """A default search form used in the list view. You can delete it if you dont need it"""
         CHOICES = (("id", "Id"),)
@@ -244,6 +278,20 @@ class WorkoutGroup(SuperuserOnly, models.Model, SdcModel):
 
 
 class UserSettings(OwnerOnly, models.Model, SdcModel):
+    """
+    What a user can do and when: the basis of the training plan. Exactly one record per `SdcUser`, created with the account.
+    
+    - `bouldering_grade` (Font) and `climbing_grade` (UIAA) are the project grades, stored as index of the grade lists;
+      -1 means that the user does not boulder or climb. The better one decides how hard the exercises are.
+    - `monday` to `sunday`: `no` (no time), `home` (workout), `gym` (climbing, every other time with a short workout) or
+      `outdoor` (planned like a day without time).
+    - `equipment` is what the user owns; other exercises are not planned. `gyms` has no effect on the plan.
+    - `workout_plan` and `workout_points` are calculated from grades and weekdays and cannot be edited.
+    - Changing a grade, a weekday or the equipment removes the planned days from today on. They are planned again when the
+      calendar is shown. Past days and days with a finished workout stay.
+    - Users read and edit only their own settings: in `<settings-editor>` and in `<register-b>`. `<calender-view>` shows
+      them as calendar of this and the next week, which also plans missing days.
+    """
     owner_actions = READ_ACTIONS + EDIT_ACTIONS
 
     user = models.OneToOneField(SdcUser, null=True, on_delete=models.CASCADE, related_name='settings')
@@ -470,6 +518,15 @@ class UserSettings(OwnerOnly, models.Model, SdcModel):
 
 
 class ExerciseDay(OwnerOnly, models.Model, SdcModel):
+    """
+    One planned day in a user's calendar; at most one record per user and date. Rest days have no record.
+    
+    - `planed_date` is the date, `days` its weekday (0 is Monday). `start_time` is not used yet.
+    - A day with an `ExercisePlan` has a workout; a day without one is for climbing only.
+    - Created automatically when the calendar is shown, and never changed afterwards. Changed settings delete the days from
+      today on, except for those with a finished workout.
+    - Users read only their own days, in `<exercise-day-overview>`; the button "Run" there starts the workout.
+    """
     user = models.ForeignKey(SdcUser, on_delete=models.CASCADE)
     days = models.IntegerField()
     planed_date = models.DateField()
@@ -501,6 +558,19 @@ class ExerciseDay(OwnerOnly, models.Model, SdcModel):
 
 
 class Exercise(PublicReadOnly, models.Model, SdcModel):
+    """
+    An exercise or a stretch of the catalogue from which all workouts are put together.
+    
+    - `name_en` is unique. Without `name_de` or `help_text_de` the English text is shown in German, too.
+    - `e_type`: counted in repetitions (`r`) or held for seconds (`s`). Exercises with `g` or `o` are never planned.
+    - `warm`, `main` and `cool` say in which parts of a workout it may appear. Stretches are only for the cooldown.
+    - `intensity_factor` (1 to 10): how hard it is. Main sets take exercises that fit the user's grade, and harder ones get
+      fewer repetitions.
+    - `strain_arms`, `strain_legs`, `strain_core` (0 to 10) and `endurance_to_maximum_strength` (0 is pure endurance, 10
+      pure maximum strength) make it more or less likely on a day with that focus.
+    - `equipment`: only users who have all of it get the exercise.
+    - Everyone may read exercises, only superusers change them. Deleting one also removes it from planned workouts.
+    """
     name_en = models.CharField(_('Name'), max_length=255, unique=True)
     help_text_en = models.TextField(_('Help text'), default='', blank=True)
     name_de = models.CharField(_('Name (DE)'), max_length=255, default='', blank=True)
@@ -621,6 +691,15 @@ class Exercise(PublicReadOnly, models.Model, SdcModel):
 
 
 class ExercisePlan(OwnerOnly, models.Model, SdcModel):
+    """
+    The workout of an `ExerciseDay` (field `plan`). It has three `ExerciseSet`s: warmup, main part and cooldown.
+    
+    - `e_type` is the kind of training: `e` endurance or `m` maximum strength. `strain` is the focus: `a` arms, `l` legs or
+      `c` core; it changes in this order from workout to workout.
+    - `workout_pattern` is not used.
+    - Created with its day and deleted with it. A finished workout stays in the statistics (`WorkoutLog`).
+    - Users read only their own workouts. `<run-workout>` runs one, its id is the argument `workout`.
+    """
     owner_lookup = 'plan__user'
 
     e_type = models.CharField(max_length=2,
@@ -758,6 +837,15 @@ class WorkoutProgress(models.Model):
 
 
 class WorkoutPattern(models.Model):
+    """
+    The structure of an exercise set: how many exercises a round has and how the effort is spread. Created by ``pattern_seed``.
+    
+    ``pattern`` has one number per exercise of a round, ``repetition`` one per round, both separated by commas. An exercise's
+    share of the points of the set is the product of both: with "1,1" and "1,2" the second round is twice as hard as the
+    first one. ``ExerciseSet.number_of_rounds()`` may shorten or extend the rounds.
+    
+    ``warm``, ``main`` and ``cool`` say for which sets the pattern may be chosen. ``pause`` is not used. It has no SDC mirror.
+    """
     pattern = models.CharField(max_length=255)
     repetition = models.CharField(max_length=255, default="1")
     pause = models.IntegerField(default=100)
@@ -833,6 +921,16 @@ class WorkoutSource:
 
 
 class ExerciseSet(OwnerOnly, models.Model, SdcModel):
+    """
+    One part of a workout: warmup (`warm`), main part (`main`) or cooldown (`cool`), see `set_type`.
+    
+    - Belongs to an `ExercisePlan` (the field is called `day`). Its `WorkoutPattern` sets how many exercises a round has.
+    - The exercises of all rounds with their repetitions or seconds are stored as `ExerciseElement`s. They are chosen at
+      random, but fit the user's grade and equipment and the focus of the day.
+    - Main sets have more rounds the better the user is; ratings of finished workouts add or remove rounds.
+    - `start_time` is not used yet.
+    - Created and deleted with its workout. Users read only their own sets.
+    """
     owner_lookup = 'day__plan__user'
 
     start_time = models.DateTimeField(null=True, blank=True)
@@ -953,6 +1051,12 @@ class ExerciseSet(OwnerOnly, models.Model, SdcModel):
 
 
 class ExerciseElement(models.Model):
+    """
+    One exercise in one round of an ``ExerciseSet``: "do this so often" or "hold this so long".
+    
+    ``amount`` counts repetitions (``mode`` "r") or seconds (``mode`` "s"). ``order`` is the position in the set over all rounds,
+    so an exercise has one row per round. Written once when the day is planned. It has no SDC mirror.
+    """
     exercise = models.ForeignKey(Exercise, on_delete=models.CASCADE, related_name='used_in')
     exerciseSet = models.ForeignKey(ExerciseSet, on_delete=models.CASCADE, related_name='exercises')
     mode = models.CharField(max_length=1, choices=(('s', _('per Second')), ('r', _('Repetitions'))), default='s')

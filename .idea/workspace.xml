@@ -6,9 +6,7 @@
   <component name="ChangeListManager">
     <list default="true" id="730baa53-9b79-4e80-933c-aec347f7aabb" name="Changes" comment="refined calculations">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/CLAUDE.md" beforeDir="false" afterPath="$PROJECT_DIR$/CLAUDE.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/fixtures/Exercise.json" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/fixtures/Exercise.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/management/commands/pattern_seed.py" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/management/commands/pattern_seed.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/main_app/models.py" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/models.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/main_app/tests.py" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/tests.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -398,6 +396,22 @@
       </set>
     </attachedChunks>
   </component>
+  <component name="SimpleDomControlSettings">
+    <option name="managedHtmlTags">
+      <list>
+        <option value="calender-view" />
+        <option value="exercise-day-overview" />
+        <option value="register-a" />
+        <option value="register-b" />
+        <option value="register-c" />
+        <option value="run-workout" />
+        <option value="settings-editor" />
+        <option value="stats" />
+        <option value="utils" />
+        <option value="welcome-view" />
+      </list>
+    </option>
+  </component>
   <component name="TaskManager">
     <task active="true" id="Default" summary="Default task">
       <changelist id="730baa53-9b79-4e80-933c-aec347f7aabb" name="Changes" comment="" />
@@ -434,7 +448,7 @@
       <workItem from="1788154144395" duration="853000" />
       <workItem from="1788323447620" duration="2261000" />
       <workItem from="1798574004870" duration="1404000" />
-      <workItem from="1798575553847" duration="14721000" />
+      <workItem from="1798575553847" duration="16389000" />
     </task>
     <task id="LOCAL-00001" summary="Added exercises&#10;Update SDC&#10;Update Calender">
       <option name="closed" value="true" />
@@ -606,7 +620,7 @@
         </line-breakpoint>
         <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
           <url>file://$PROJECT_DIR$/main_app/tests.py</url>
-          <line>110</line>
+          <line>112</line>
           <option name="timeStamp" value="35" />
         </line-breakpoint>
       </breakpoints>

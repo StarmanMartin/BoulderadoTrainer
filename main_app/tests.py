@@ -2,11 +2,13 @@ import json
 import math
 import re
 from datetime import UTC, date, datetime, timedelta
+from importlib import import_module
 from pathlib import Path
 from unittest import mock
 
 from asgiref.sync import async_to_sync
 from channels.testing import WebsocketCommunicator
+from django.apps import apps
 from django.contrib.auth.hashers import make_password
 from django.core import mail
 from django.core.management import call_command
@@ -935,6 +937,24 @@ class EquipmentTestCase(TestCase):
                         totals[key] = totals.get(key, 0) + element.amount
                     for (_pk, mode), total in totals.items():
                         self.assertLessEqual(total, MAX_TOTAL[mode])
+
+    def test_merge_equipment(self):
+        """Migration 0021: with and without the new equipment, users keep their selection and the image stays."""
+        merge = import_module('main_app.migrations.0021_merge_equipment').merge_equipment
+        names = lambda: sorted(self.settings.equipment.values_list('name_en', flat=True))
+        for new_exists in (True, False):
+            if not new_exists:
+                Exercise.objects.filter(equipment__name_en__in=['Fingerboard', 'Ab wheel']).delete()
+                SportsEquipment.objects.filter(name_en__in=['Fingerboard', 'Ab wheel']).delete()
+            self.settings.equipment.set([
+                SportsEquipment.objects.create(name_en='Trainingsboard', image='equipment/board.jpg'),
+                SportsEquipment.objects.create(name_en='Ab Wheel'), self.bar])
+            for _ in range(2):
+                merge(apps, None)
+                self.assertEqual(names(), ['Ab wheel', 'Fingerboard', 'Pull-up bar'])
+            board = SportsEquipment.objects.get(name_en='Fingerboard')
+            self.assertEqual((board.name_de, board.image), ('Griffbrett', 'equipment/board.jpg'))
+            self.assertFalse(SportsEquipment.objects.filter(name_en__in=['Trainingsboard', 'Ab Wheel']).exists())
 
     def test_no_stretches_in_warmup(self):
         """Stretches belong to the cooldown. Without equipment there are still enough exercises to warm up."""
