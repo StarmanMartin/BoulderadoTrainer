@@ -112,9 +112,10 @@ class UserSettingsForm(ModelForm):
         userSettings = super().save(commit=False)
         if commit:
             if not self.PLAN_FIELDS.isdisjoint(self.changed_data):
-                # Plan again from today on; past days are the user's history. Before save(), because that makes the
-                # open calendars load again.
-                ExerciseDay.objects.filter(user=userSettings.user, planed_date__gte=timezone.now().date()).delete()
+                # Plan again from today on; past days and finished workouts are the user's history. Before save(),
+                # because that makes the open calendars load again.
+                days = ExerciseDay.objects.filter(user=userSettings.user, planed_date__gte=timezone.now().date())
+                days.exclude(day_plan__logs__isnull=False).delete()
             userSettings.save()
             self.save_m2m()
         return userSettings

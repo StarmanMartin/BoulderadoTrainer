@@ -6,6 +6,9 @@ class StatsController extends AbstractSDC {
     constructor() {
         super();
         this.contentUrl = "/sdc_view/main_app/stats"; //<stats></stats>
+        // The numbers change with every workout: neither show the previous view nor the cached template.
+        this.navReuse = false;
+        this.contentReload = true;
 
         /**
          * Uncomment the following line to make sure the HTML template

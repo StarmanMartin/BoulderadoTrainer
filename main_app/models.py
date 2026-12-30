@@ -17,7 +17,7 @@ from django.db import models
 from django.utils.translation import gettext_lazy as _, get_language
 from sdc_user.models import SdcUser as AbstractSdcUser, sdc_user_get_queryset, sdc_user_is_authorised
 
-from main_app.options import AMOUNT_LIMITS, WORKOUT_SET_TYPE, WORKOUT_TYPE, STRAIN, TIME_CHOICES, FONT_GRADES, FONT_GRADES_CHOICES, UIAA_GRADES, UIAA_GRADES_CHOICES
+from main_app.options import AMOUNT_LIMITS, WORKOUT_RATING, WORKOUT_SET_TYPE, WORKOUT_TYPE, STRAIN, TIME_CHOICES, FONT_GRADES, FONT_GRADES_CHOICES, UIAA_GRADES, UIAA_GRADES_CHOICES
 from main_app.permissions import EDIT_ACTIONS, READ_ACTIONS, OwnerOnly, PublicReadOnly, SuperuserOnly
 
 MAX_POINTS = 1000000
@@ -387,10 +387,12 @@ class UserSettings(OwnerOnly, models.Model, SdcModel):
                         exercise_day = self.plan_day(week_day)
                     if exercise_day is None:
                         content = []
+                        is_completed = False
                         expected_day = None
                         pk = None
                     else:
                         content = list(exercise_day.day_plan.all().values_list('id', flat=True))
+                        is_completed = WorkoutLog.objects.filter(plan__in=content).exists()
                         expected_day = week[week_day.weekday()]
                         if is_past:
                             expected_day = past_label(expected_day, content)
@@ -400,6 +402,7 @@ class UserSettings(OwnerOnly, models.Model, SdcModel):
                         'date': week_day,
                         'is_today': now == week_day,
                         'is_past': is_past,
+                        'is_completed': is_completed,
                         'content': content,
                         'expected_day': expected_day,
                     }
@@ -621,6 +624,57 @@ class ExercisePlan(OwnerOnly, models.Model, SdcModel):
         ExerciseSet.create_new(user_settings, self, MAX_POINTS // 5, 'warm')
         ExerciseSet.create_new(user_settings, self, points, 'main', short)
         ExerciseSet.create_new(user_settings, self, MAX_POINTS // 5, 'cool')
+
+
+class WorkoutLog(models.Model):
+    """
+    A finished workout: one row per workout and day. It outlives its plan. Only written by the server call
+    ``RunWorkout.save_workout``, so it has no SDC mirror.
+    """
+    MAX_DURATION = 6 * 60 * 60
+
+    user = models.ForeignKey(SdcUser, on_delete=models.CASCADE, related_name='workout_logs')
+    plan = models.ForeignKey(ExercisePlan, on_delete=models.SET_NULL, null=True, related_name='logs')
+    date = models.DateField()
+    duration = models.PositiveIntegerField(help_text=_('Seconds'))
+    rating = models.SmallIntegerField(choices=WORKOUT_RATING, null=True, blank=True)
+
+    class Meta:
+        ordering = ['-date', '-pk']
+        constraints = [models.UniqueConstraint(fields=['plan', 'date'], name='one_log_per_plan_and_day')]
+
+    def __str__(self):
+        return f'{self.user} {self.date}'
+
+    @classmethod
+    def statistics(cls, user, weeks=8):
+        """Workouts of the last weeks (oldest first), the totals and the weeks in a row with a workout."""
+        today = timezone.now().date()
+        this_monday = today - timedelta(days=today.weekday())
+        per_week = {}
+        total = 0
+        for day, duration in cls.objects.filter(user=user).values_list('date', 'duration'):
+            week = per_week.setdefault(day - timedelta(days=day.weekday()), {'count': 0, 'seconds': 0})
+            week['count'] += 1
+            week['seconds'] += duration
+            total += 1
+
+        # The current week only counts once it has a workout, but it does not end the streak before it is over.
+        monday = this_monday if this_monday in per_week else this_monday - timedelta(days=7)
+        streak = 0
+        while monday in per_week:
+            streak += 1
+            monday -= timedelta(days=7)
+
+        shown = []
+        for idx in range(weeks - 1, -1, -1):
+            monday = this_monday - timedelta(days=7 * idx)
+            week = per_week.get(monday, {'count': 0, 'seconds': 0})
+            shown.append({'monday': monday, 'count': week['count'], 'minutes': round(week['seconds'] / 60)})
+        highest = max(week['count'] for week in shown)
+        for week in shown:
+            week['height'] = round(100 * week['count'] / highest) if highest else 0
+        return {'weeks': shown, 'highest': highest, 'streak': streak, 'total': total, 'this_week': shown[-1]['count']}
 
 
 class WorkoutPattern(models.Model):

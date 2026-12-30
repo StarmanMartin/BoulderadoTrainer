@@ -17,6 +17,9 @@ class RunWorkoutController extends AbstractSDC {
     this._$exContainer =  null;
     this._timers = new Set();
     this._wasShown = false;
+    this._startedAt = null;
+    this._duration = 0;
+    this._rating = null;
     /**
      * Uncomment the following line to make sure the HTML template
      * of this controller is not cached and reloaded for every instance
@@ -53,6 +56,7 @@ class RunWorkoutController extends AbstractSDC {
   }
 
   willShow() {
+    this._startedAt = Date.now();
     this.startWorkout();
     return super.willShow();
   }
@@ -84,6 +88,30 @@ class RunWorkoutController extends AbstractSDC {
   finishWorkout() {
     this.find('.workout-container, .div-count-down-container').removeClass('active');
     this.find('.workout-finished').addClass('active');
+    if (this._setCounter > 0) {
+      this._duration = Math.round((Date.now() - this._startedAt) / 1000);
+      this.saveWorkout();
+    }
+  }
+
+  /** Saved at once, so that the workout also counts without a rating; a rating saves it again. */
+  saveWorkout() {
+    const $status = this.find('.save-status').text(gettext('Saving...'));
+    const $retry = this.find('.btn-save-again').hide();
+    const args = {plan_id: parseInt(this.params.workout), duration: this._duration, rating: this._rating};
+    return this.serverCall('save_workout', args).then(() => {
+      $status.text(gettext('Your workout is saved.'));
+    }, () => {
+      $status.text(gettext('Your workout could not be saved.'));
+      $retry.show();
+    });
+  }
+
+  rateWorkout($btn) {
+    this._rating = parseInt($btn.data('rating'));
+    this.find('.btn-rating').removeClass('active').attr('aria-pressed', 'false');
+    $btn.addClass('active').attr('aria-pressed', 'true');
+    return this.saveWorkout();
   }
 
   closeWorkout() {

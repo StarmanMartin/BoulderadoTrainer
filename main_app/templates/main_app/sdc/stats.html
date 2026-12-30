@@ -1,2 +1,51 @@
-<h1 class="header-sample">Controller Test</h1>
-<h2>Stats</h2>
+{% load i18n %}
+
+<div class="container py-4 stats-content">
+    <h1>{% trans 'Your workouts' %}</h1>
+    {% if total %}
+        <div class="stat-tiles">
+            <div class="stat-tile">
+                <div class="stat-label">{% trans 'Weeks in a row' %}</div>
+                <div class="stat-value">{{ streak }}</div>
+            </div>
+            <div class="stat-tile">
+                <div class="stat-label">{% trans 'This week' %}</div>
+                <div class="stat-value">{{ this_week }}</div>
+            </div>
+            <div class="stat-tile">
+                <div class="stat-label">{% trans 'All workouts' %}</div>
+                <div class="stat-value">{{ total }}</div>
+            </div>
+        </div>
+        <figure class="week-chart">
+            <figcaption>{% trans 'Workouts per week' %}</figcaption>
+            <div class="week-bars">
+                {% for week in weeks %}
+                    <div class="week-slot" tabindex="0" aria-label="{% trans 'Week from' %} {{ week.monday|date:'j M' }}: {{ week.count }}">
+                        <div class="week-plot">
+                            <div class="week-bar" style="height: {{ week.height }}%">
+                                {% if week.count and week.count == highest or week.count and forloop.last %}<span class="week-value">{{ week.count }}</span>{% endif %}
+                            </div>
+                        </div>
+                        <div class="week-label">{{ week.monday|date:'j M' }}</div>
+                        <div class="week-tooltip" aria-hidden="true">{% blocktrans count counter=week.count %}<b>{{ counter }}</b> workout{% plural %}<b>{{ counter }}</b> workouts{% endblocktrans %}, <b>{{ week.minutes }}</b> min</div>
+                    </div>
+                {% endfor %}
+            </div>
+        </figure>
+        <details>
+            <summary>{% trans 'Show as table' %}</summary>
+            <table class="table">
+                <thead><tr><th>{% trans 'Week from' %}</th><th>{% trans 'Workouts' %}</th><th>{% trans 'Minutes' %}</th></tr></thead>
+                <tbody>
+                {% for week in weeks reversed %}
+                    <tr><td>{{ week.monday }}</td><td>{{ week.count }}</td><td>{{ week.minutes }}</td></tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </details>
+    {% else %}
+        <p>{% trans 'You have not finished a workout yet. Start one from the calendar.' %}</p>
+        <a class="btn btn-success navigation-links" href="/main-view">{% trans 'Go to the calendar' %}</a>
+    {% endif %}
+</div>

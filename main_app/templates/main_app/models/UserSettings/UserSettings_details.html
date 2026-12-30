@@ -21,7 +21,7 @@
                             data-nav-params="pk=-1&dayidx={{ day_plan.day_idx }}">{% trans 'add new' %}</button>{% endif %}
                     {% if day_plan.expected_day %}
                         <button data-scheduler="{{ day_plan.expected_day.v }}" data-instance-pk="{{ day_plan.pk }}"
-                                class="btn-add-element btn-open-modal div-calender-marker"
+                                class="btn-add-element btn-open-modal div-calender-marker{% if day_plan.is_completed %} is-completed{% endif %}"
                                 type="button" class="btn btn-danger" data-bs-toggle="modal"
                                 data-bs-target="#show-day-plan-model"
                                 sdc_click="open_modal">

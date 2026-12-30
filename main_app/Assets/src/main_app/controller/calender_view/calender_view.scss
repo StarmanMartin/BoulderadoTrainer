@@ -69,6 +69,14 @@
     padding: 1px;
   }
 
+  // Not in the text of the button: its color is made from the text.
+  .div-calender-marker.is-completed::before {
+    content: "\2713";
+    float: right;
+    margin: 0 4px;
+    font-weight: bold;
+  }
+
   .btn-add-new-extern {
     display: none;
   }

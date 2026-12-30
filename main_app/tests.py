@@ -13,7 +13,7 @@ from .forms import SdcUserChangeForm, SdcUserCreationForm, UserSettingsForm
 from .management.commands.pattern_seed import fill_pattern
 from .management.commands.test_seed import fill_gyms
 from .models import SdcUser as User, Gym, UserSettings, ExerciseDay, ExercisePlan, ExerciseSet, FONT_GRADES_CHOICES, MAX_POINTS, \
-    FONT_GRADES, WorkoutPattern, Exercise
+    FONT_GRADES, WorkoutLog, WorkoutPattern, Exercise
 from django.utils import timezone
 
 from sdc_core.sdc_extentions.search import handle_search_form
@@ -707,3 +707,78 @@ class UserFormTestCase(TestCase):
             form = SdcUserCreationForm({"email": "new@example.com", "account_number": "9", "main_gym": self.gym.pk,
                                         "password1": password, "password2": password})
             self.assertEqual(form.is_valid(), valid, password)
+
+
+class WorkoutLogTestCase(TestCase):
+    def setUp(self):
+        gym = Gym.objects.create(name="Gym", url="http://example.com", street="s", city="c", postal_code="1",
+                                 country="d")
+        self.user, self.other = [
+            User.objects.create_user(email=f"{name}@example.com", password="x", account_number=name, main_gym=gym,
+                                     is_confirmed=True) for name in ("user", "other")]
+        self.today = timezone.now().date()
+        self.plan = self.create_plan(self.user, self.today)
+        self.client.force_login(self.user)
+
+    def create_plan(self, user, day):
+        exercise_day = ExerciseDay.objects.create(user=user, days=0, planed_date=day)
+        return ExercisePlan.objects.create(e_type='e', strain='a', plan=exercise_day)
+
+    def save_workout(self, plan, **data):
+        return self.client.post(f"/sdc_view/main_app/run_workout/{plan.pk}", {
+            "_method": "sdc_server_call", "_sdc_func_name": "save_workout",
+            "data": json.dumps({"plan_id": plan.pk, "duration": 600, **data})}).status_code
+
+    def test_save_and_rate(self):
+        self.assertEqual(self.save_workout(self.plan, rating=None), 200)
+        log = WorkoutLog.objects.get()
+        self.assertEqual((log.user, log.date, log.duration, log.rating), (self.user, self.today, 600, None))
+        self.assertEqual(self.save_workout(self.plan, rating=1), 200)
+        self.save_workout(self.plan, duration=10 ** 9)
+        log = WorkoutLog.objects.get()
+        self.assertEqual((log.duration, log.rating), (WorkoutLog.MAX_DURATION, 1))
+
+    def test_refused(self):
+        self.assertEqual(self.save_workout(self.create_plan(self.other, self.today)), 403)
+        self.assertEqual(self.save_workout(self.plan, rating=5), 403)
+        self.assertEqual(self.save_workout(self.plan, duration="abc"), 403)
+        self.client.logout()
+        self.save_workout(self.plan)
+        self.assertFalse(WorkoutLog.objects.exists())
+
+    def test_calendar_marks_finished_day(self):
+        render_calendar = lambda: UserSettings.render(UserSettings.SdcMeta.html_detail_template,
+                                                      {'instance': UserSettings.objects.get(user=self.user)})
+        self.assertNotIn('is-completed', render_calendar())
+        self.save_workout(self.plan)
+        self.assertEqual(render_calendar().count('is-completed'), 1)
+
+    def test_settings_keep_finished_day(self):
+        tomorrow = self.create_plan(self.user, self.today + timedelta(days=1))
+        self.save_workout(self.plan)
+        settings = UserSettings.objects.get(user=self.user)
+        fields = UserSettingsForm.PLAN_FIELDS
+        form = UserSettingsForm({**{f: getattr(settings, f) for f in fields}, 'sunday': 'home', 'gyms': [1]},
+                                instance=settings)
+        self.assertTrue(form.is_valid(), form.errors)
+        form.save()
+        self.assertTrue(ExercisePlan.objects.filter(pk=self.plan.pk).exists())
+        self.assertFalse(ExercisePlan.objects.filter(pk=tomorrow.pk).exists())
+
+    def test_statistics(self):
+        monday = self.today - timedelta(days=self.today.weekday())
+        self.assertEqual(WorkoutLog.statistics(self.user)['streak'], 0)
+        for days in (7, 8, 14, 28):  # last week, two weeks ago (twice), four weeks ago
+            WorkoutLog.objects.create(user=self.user, date=monday - timedelta(days=days), duration=1200)
+        WorkoutLog.objects.create(user=self.other, date=self.today, duration=60)
+        stats = WorkoutLog.statistics(self.user)
+        self.assertEqual((stats['streak'], stats['total'], stats['this_week']), (2, 4, 0))
+        self.assertEqual([w['count'] for w in stats['weeks']], [0, 0, 0, 1, 0, 2, 1, 0])
+        WorkoutLog.objects.create(user=self.user, date=self.today, duration=60)
+        self.assertEqual(WorkoutLog.statistics(self.user)['streak'], 3)
+
+    def test_stats_page(self):
+        page = lambda: self.client.get("/sdc_view/main_app/stats", {"_method": "content"}).content.decode()
+        self.assertIn('not finished a workout yet', page())
+        self.save_workout(self.plan)
+        self.assertIn('Workouts per week', page())

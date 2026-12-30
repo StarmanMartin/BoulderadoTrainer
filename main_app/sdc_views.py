@@ -5,7 +5,8 @@ from django.utils import timezone
 from sdc_core.sdc_extentions.views import SDCView, SdcLoginRequiredMixin
 from django.shortcuts import render
 
-from main_app.models import UserSettings, ExerciseDay, ExercisePlan
+from main_app.models import UserSettings, ExerciseDay, ExercisePlan, WorkoutLog
+from main_app.options import WORKOUT_RATING
 
 
 class WelcomeView(SDCView):
@@ -71,11 +72,11 @@ class ExerciseDayOverview(SDCView):
     def get_content(self, request, *args, **kwargs):
         return render(request, self.template_name)
 
-class Stats(SDCView):
+class Stats(SdcLoginRequiredMixin, SDCView):
     template_name='main_app/sdc/stats.html'
 
     def get_content(self, request, *args, **kwargs):
-        return render(request, self.template_name)
+        return render(request, self.template_name, WorkoutLog.statistics(request.user))
 
 class SettingsEditor(SDCView):
     template_name='main_app/sdc/settings_editor.html'
@@ -83,9 +84,23 @@ class SettingsEditor(SDCView):
     def get_content(self, request, *args, **kwargs):
         return render(request, self.template_name)
 
-class RunWorkout(SDCView):
+class RunWorkout(SdcLoginRequiredMixin, SDCView):
     template_name='main_app/sdc/run_workout.html'
+
+    def save_workout(self, channel, plan_id, duration, rating=None, **kwargs):
+        """Stores the finished workout. A second call on the same day updates it, e.g. to add the rating."""
+        user = channel.user if hasattr(channel, 'user') else channel.scope['user']
+        plan = ExercisePlan.objects.filter(pk=plan_id, plan__user=user).first()
+        is_number = isinstance(duration, int) and not isinstance(duration, bool)
+        if plan is None or not is_number or rating not in (None, *dict(WORKOUT_RATING)):
+            raise PermissionDenied
+        values = {'user': user, 'duration': max(0, min(duration, WorkoutLog.MAX_DURATION))}
+        if rating is not None:
+            values['rating'] = rating
+        WorkoutLog.objects.update_or_create(plan=plan, date=timezone.now().date(), defaults=values)
+        # Open calendars listen to the settings: this makes them load again and show the mark.
+        user.settings.save()
 
     def get_content(self, request, workout, *args, **kwargs):
         ep = ExercisePlan.objects.get(pk=workout, plan__user=request.user)
-        return render(request, self.template_name, {'plan':ep})
+        return render(request, self.template_name, {'plan':ep, 'ratings': WORKOUT_RATING})

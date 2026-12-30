@@ -1,7 +1,7 @@
 # admin.py
 from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin
-from .models import SdcUser, Gym, SportsEquipment, Exercise, ExerciseSet, WorkoutPattern
+from .models import SdcUser, Gym, SportsEquipment, Exercise, ExerciseSet, WorkoutLog, WorkoutPattern
 
 
 class SdcUserAdmin(UserAdmin):
@@ -55,3 +55,9 @@ class WorkoutPatternAdmin(admin.ModelAdmin):
     #)
 
 admin.site.register(WorkoutPattern, WorkoutPatternAdmin)
+
+
+class WorkoutLogAdmin(admin.ModelAdmin):
+    list_display = ('user', 'date', 'duration', 'rating')
+
+admin.site.register(WorkoutLog, WorkoutLogAdmin)

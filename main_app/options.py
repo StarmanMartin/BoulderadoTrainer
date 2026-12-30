@@ -12,6 +12,9 @@ AMOUNT_LIMITS = {
 }
 
 WORKOUT_TYPE = [('e', 'Endurance'), ('m', 'Maximum strength'), ('g', 'Gym'), ('g+', 'Gym+')]
+# How a finished workout felt; positive means too hard.
+WORKOUT_RATING = [(-1, _('Too easy')), (0, _('Just right')), (1, _('Too hard'))]
+
 STRAIN = [('a', 'Arms'), ('l', 'Legs'), ('c', 'Core')]
 
 TIME_CHOICES = (
