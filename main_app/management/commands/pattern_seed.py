@@ -6,7 +6,7 @@ from django.core.management.base import BaseCommand
 from django.contrib.auth import get_user_model
 from django.utils.text import slugify
 
-from main_app.models import WorkoutPattern, Exercise  # your models here
+from main_app.models import WorkoutPattern  # your models here
 
 User = get_user_model()
 
@@ -31,10 +31,6 @@ def find_exercise_image(name):
 def fill_pattern():
     call_command('loaddata', 'main_app/fixtures/Exercise.json')
     shutil.copytree('main_app/fixtures/media/exercises', 'media/exercises', dirs_exist_ok=True)
-
-    for ex in Exercise.objects.all():
-        ex.warm = (ex.points(exercise_type='maximum_strength') < 300 and ex.points('endurance') < 400)
-        ex.save()
 
     missing_images = []
 

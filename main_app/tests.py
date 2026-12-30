@@ -936,6 +936,13 @@ class EquipmentTestCase(TestCase):
                     for (_pk, mode), total in totals.items():
                         self.assertLessEqual(total, MAX_TOTAL[mode])
 
+    def test_no_stretches_in_warmup(self):
+        """Stretches belong to the cooldown. Without equipment there are still enough exercises to warm up."""
+        self.assertFalse(Exercise.objects.filter(warm=True, cool=True).exists())
+        longest = max(p.number_of_exercises for p in WorkoutPattern.objects.filter(warm=True))
+        self.assertGreaterEqual(Exercise.available_for(self.settings, 'warm').count(), longest)
+        self.assertEqual(Exercise.available_for(self.settings, 'cool').count(), 20)
+
     def test_kettlebell_exercises(self):
         kettlebell = SportsEquipment.objects.get(name_en='Kettlebell (10Kg)')
         exercises = Exercise.objects.filter(name_en__startswith='Kettlebell')

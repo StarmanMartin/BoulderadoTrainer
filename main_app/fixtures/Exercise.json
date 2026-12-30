@@ -878,7 +878,7 @@
     "endurance_to_maximum_strength": 3,
     "intensity_factor": 5,
     "e_type": "s",
-    "warm": false,
+    "warm": true,
     "cool": false,
     "main": true,
     "equipment": []
@@ -920,7 +920,7 @@
     "endurance_to_maximum_strength": 5,
     "intensity_factor": 5,
     "e_type": "r",
-    "warm": false,
+    "warm": true,
     "cool": false,
     "main": true,
     "equipment": []
@@ -983,7 +983,7 @@
     "endurance_to_maximum_strength": 4,
     "intensity_factor": 6,
     "e_type": "r",
-    "warm": false,
+    "warm": true,
     "cool": false,
     "main": true,
     "equipment": [
@@ -1035,7 +1035,7 @@
     "endurance_to_maximum_strength": 5,
     "intensity_factor": 4,
     "e_type": "r",
-    "warm": false,
+    "warm": true,
     "cool": false,
     "main": true,
     "equipment": [
@@ -1139,7 +1139,7 @@
     "endurance_to_maximum_strength": 3,
     "intensity_factor": 3,
     "e_type": "r",
-    "warm": false,
+    "warm": true,
     "cool": false,
     "main": true,
     "equipment": [
@@ -1165,7 +1165,7 @@
     "endurance_to_maximum_strength": 4,
     "intensity_factor": 6,
     "e_type": "r",
-    "warm": false,
+    "warm": true,
     "cool": false,
     "main": true,
     "equipment": [
@@ -1243,7 +1243,7 @@
     "endurance_to_maximum_strength": 5,
     "intensity_factor": 5,
     "e_type": "s",
-    "warm": false,
+    "warm": true,
     "cool": false,
     "main": true,
     "equipment": [
