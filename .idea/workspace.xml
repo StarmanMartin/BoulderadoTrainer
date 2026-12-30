@@ -7,14 +7,8 @@
     <list default="true" id="730baa53-9b79-4e80-933c-aec347f7aabb" name="Changes" comment="refined calculations">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/CLAUDE.md" beforeDir="false" afterPath="$PROJECT_DIR$/CLAUDE.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/locale/de/LC_MESSAGES/django.mo" beforeDir="false" afterPath="$PROJECT_DIR$/locale/de/LC_MESSAGES/django.mo" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/locale/de/LC_MESSAGES/django.po" beforeDir="false" afterPath="$PROJECT_DIR$/locale/de/LC_MESSAGES/django.po" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/Assets/src/main_app/controller/calender_view/calender_view.scss" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/Assets/src/main_app/controller/calender_view/calender_view.scss" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/Assets/src/main_app/controller/run_workout/run_workout.js" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/Assets/src/main_app/controller/run_workout/run_workout.js" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/main_app/fixtures/Exercise.json" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/fixtures/Exercise.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/models.py" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/models.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/sdc_views.py" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/sdc_views.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/templates/main_app/models/UserSettings/UserSettings_details.html" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/templates/main_app/models/UserSettings/UserSettings_details.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/main_app/management/commands/pattern_seed.py" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/management/commands/pattern_seed.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/main_app/tests.py" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/tests.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -440,7 +434,7 @@
       <workItem from="1788154144395" duration="853000" />
       <workItem from="1788323447620" duration="2261000" />
       <workItem from="1798574004870" duration="1404000" />
-      <workItem from="1798575553847" duration="13142000" />
+      <workItem from="1798575553847" duration="14721000" />
     </task>
     <task id="LOCAL-00001" summary="Added exercises&#10;Update SDC&#10;Update Calender">
       <option name="closed" value="true" />
