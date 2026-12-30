@@ -6,12 +6,16 @@ class RunWorkoutController extends AbstractSDC {
   constructor() {
     super();
     this.contentUrl = "/sdc_view/main_app/run_workout/%(workout)s"; //<run-workout data-workout=""></run-workout>
-    // A workout always starts from the beginning: the navigator must not show a previous run again.
+    // The navigator must not show a previous run again: a workout starts from the beginning, or with the parameter
+    // resume where the user stopped.
     this.navReuse = false;
     this._clountdownDone = false;
     this._setCounter = 0;
     this._repCounter = 0;
     this._exCounter = 0;
+    // Where the first set starts; only changed to resume a workout.
+    this._firstRep = 0;
+    this._firstEx = 0;
     this._$currentSetContainer = null;
     this._$currentRepContainer = null;
     this._$exContainer =  null;
@@ -60,8 +64,42 @@ class RunWorkoutController extends AbstractSDC {
       return super.willShow();
     }
     this._startedAt = Date.now();
-    this.startWorkout();
+    if (this.params.resume) {
+      this.resumeWorkout();
+    } else {
+      this.startWorkout();
+    }
     return super.willShow();
+  }
+
+  /** Starts with the first exercise that was not done yet. Without saved progress that is the very first one. */
+  resumeWorkout() {
+    const start = ({position, duration} = {}) => {
+      if (this._isLeft()) {
+        return;
+      }
+      const $exercise = this.find('.exercise-meta-container').eq(position || 0);
+      if (position > 0 && $exercise.length > 0) {
+        const $round = $exercise.parent();
+        const $set = $round.parent();
+        this._startedAt = Date.now() - duration * 1000;
+        this._setCounter = this.find('.workout-container').index($set);
+        this._firstRep = $set.find('.exercise-rep-meta-container').index($round);
+        this._firstEx = $exercise.index();
+      }
+      this.startWorkout();
+    };
+    return this.serverCall('load_progress', {plan_id: parseInt(this.params.workout)}).then(start, () => start());
+  }
+
+  /** The position is the number of exercises done. If it cannot be saved, the workout just goes on. */
+  saveProgress() {
+    const position = this.find('.exercise-meta-container').index(this._$exContainer);
+    if (position > 0) {
+      const duration = Math.round((Date.now() - this._startedAt) / 1000);
+      const args = {plan_id: parseInt(this.params.workout), position, duration};
+      this.serverCall('save_progress', args).then(() => {}, () => {});
+    }
   }
 
   onRemove() {
@@ -137,7 +175,8 @@ class RunWorkoutController extends AbstractSDC {
       }
       this._$currentRepContainer.addClass('active');
       this._repCounter++;
-      this._exCounter = 0;
+      this._exCounter = this._firstEx;
+      this._firstEx = 0;
     }
     this._$currentRepContainer.find(`.exercise-meta-container.active`).removeClass('active');
     this._$exContainer = this._$currentRepContainer.find(`.exercise-meta-container-${this._exCounter}`);
@@ -147,6 +186,7 @@ class RunWorkoutController extends AbstractSDC {
     }
     this._$exContainer.addClass('active');
     this._exCounter++;
+    this.saveProgress();
     const {pk} = this._$exContainer.data();
     this._$currentSetContainer.find('.exercise-container.active').removeClass('active');
     this._$currentSetContainer.find(`.exercise-container-${pk}`).addClass('active');
@@ -170,8 +210,8 @@ class RunWorkoutController extends AbstractSDC {
         $span.text(val);
         if (val === -1) {
           this._$currentSetContainer.find('.set-title').hide();
-          this._repCounter = 0;
-          this._exCounter = 0;
+          this._repCounter = this._firstRep;
+          this._firstRep = 0;
           this.nextExercise();
         } else {
           if (val === 0) {

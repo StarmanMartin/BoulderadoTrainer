@@ -430,6 +430,12 @@ msgstr "Etwas ist schiefgelaufen"
 msgid "Something went wrong!"
 msgstr "Etwas ist schiefgelaufen!"
 
+msgid "Your last workout is not finished"
+msgstr "Dein letztes Workout ist noch nicht abgeschlossen"
+
+msgid "Resume"
+msgstr "Fortsetzen"
+
 msgid "This workout no longer exists"
 msgstr "Dieses Workout gibt es nicht mehr"
 

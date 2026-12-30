@@ -9,6 +9,19 @@
 
   }
 
+  .resume-workout {
+    display: flex;
+    flex: 0 0 auto;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin: 5px 0;
+    padding: 8px 12px;
+    // Stays in view when the calendar is scrolled sideways.
+    position: sticky;
+    left: 0;
+  }
+
   .btn-run-element {
     margin-left: -21px;
     margin-top: 2px;

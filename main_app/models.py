@@ -447,7 +447,8 @@ class UserSettings(OwnerOnly, models.Model, SdcModel):
             }
 
         days = [day_context(day) for day in dates]
-        return {'weeks': [days[:7], days[7:]]}
+        unfinished = WorkoutProgress.objects.filter(user=self.user).select_related('plan__plan').first()
+        return {'weeks': [days[:7], days[7:]], 'unfinished': unfinished}
 
     def save(self, *args, **kwargs):
 
@@ -740,6 +741,20 @@ class WorkoutLog(models.Model):
         for week in shown:
             week['height'] = round(100 * week['count'] / highest) if highest else 0
         return {'weeks': shown, 'highest': highest, 'streak': streak, 'total': total, 'this_week': shown[-1]['count']}
+
+
+class WorkoutProgress(models.Model):
+    """
+    How far the user got in the last started workout; deleted when it is finished. One row per user: another workout
+    replaces it. Only written by the server calls of ``RunWorkout``, so it has no SDC mirror.
+    """
+    user = models.OneToOneField(SdcUser, on_delete=models.CASCADE, related_name='workout_progress')
+    plan = models.ForeignKey(ExercisePlan, on_delete=models.CASCADE, related_name='progress')
+    position = models.PositiveIntegerField()  # number of exercises done, over all sets and rounds
+    duration = models.PositiveIntegerField(help_text=_('Seconds'))
+
+    def __str__(self):
+        return f'{self.user} {self.position}'
 
 
 class WorkoutPattern(models.Model):

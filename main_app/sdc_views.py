@@ -5,7 +5,7 @@ from django.utils import timezone
 from sdc_core.sdc_extentions.views import SDCView, SdcLoginRequiredMixin
 from django.shortcuts import render
 
-from main_app.models import UserSettings, ExerciseDay, ExercisePlan, WorkoutLog
+from main_app.models import UserSettings, ExerciseDay, ExercisePlan, WorkoutLog, WorkoutProgress
 from main_app.options import WORKOUT_RATING
 
 
@@ -80,21 +80,50 @@ class SettingsEditor(SDCView):
 class RunWorkout(SdcLoginRequiredMixin, SDCView):
     template_name='main_app/sdc/run_workout.html'
 
-    def save_workout(self, channel, plan_id, duration, rating=None, **kwargs):
-        """Stores the finished workout. A second call on the same day updates it, e.g. to add the rating."""
+    @staticmethod
+    def _user_and_plan(channel, plan_id):
+        """The plan is None if the day was planned again during the workout."""
         user = channel.user if hasattr(channel, 'user') else channel.scope['user']
         plan = ExercisePlan.objects.filter(pk=plan_id).select_related('plan').first()
-        if plan is not None and plan.plan.user_id != user.pk:
+        if not user.is_authenticated or (plan is not None and plan.plan.user_id != user.pk):
             raise PermissionDenied
-        # Without a plan, the day was planned again during the workout. The workout still counts.
-        is_number = isinstance(duration, int) and not isinstance(duration, bool)
-        if not is_number or rating not in (None, *dict(WORKOUT_RATING)):
+        return user, plan
+
+    @staticmethod
+    def _is_number(value):
+        return isinstance(value, int) and not isinstance(value, bool)
+
+    def save_progress(self, channel, plan_id, position, duration, **kwargs):
+        """Remembers how many exercises are done, so that the calendar can offer to resume the workout."""
+        user, plan = self._user_and_plan(channel, plan_id)
+        if not self._is_number(position) or not self._is_number(duration) or not 0 < position < 1000:
+            raise PermissionDenied
+        if plan is None:
+            return
+        is_shown = WorkoutProgress.objects.filter(user=user, plan=plan).exists()
+        WorkoutProgress.objects.update_or_create(user=user, defaults={
+            'plan': plan, 'position': position, 'duration': max(0, min(duration, WorkoutLog.MAX_DURATION))})
+        if not is_shown:
+            # Open calendars listen to the settings: this makes them load again and show the button.
+            user.settings.save()
+
+    def load_progress(self, channel, plan_id, **kwargs):
+        user, plan = self._user_and_plan(channel, plan_id)
+        progress = WorkoutProgress.objects.filter(user=user, plan=plan).first()
+        return {'position': progress.position, 'duration': progress.duration} if progress else {'position': 0, 'duration': 0}
+
+    def save_workout(self, channel, plan_id, duration, rating=None, **kwargs):
+        """Stores the finished workout. A second call on the same day updates it, e.g. to add the rating."""
+        user, plan = self._user_and_plan(channel, plan_id)
+        # Also without a plan the workout counts.
+        if not self._is_number(duration) or rating not in (None, *dict(WORKOUT_RATING)):
             raise PermissionDenied
         values = {'duration': max(0, min(duration, WorkoutLog.MAX_DURATION))}
         if rating is not None:
             values['rating'] = rating
         rounds_before = WorkoutLog.extra_rounds(user)
         WorkoutLog.objects.update_or_create(user=user, plan=plan, date=timezone.localdate(), defaults=values)
+        WorkoutProgress.objects.filter(user=user, plan=plan).delete()
         rounds_change = WorkoutLog.extra_rounds(user) - rounds_before
         settings = user.settings
         if rounds_change:

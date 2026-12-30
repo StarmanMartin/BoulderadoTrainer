@@ -21,7 +21,7 @@ from .forms import SdcUserChangeForm, SdcUserCreationForm, SdcUserPasswordForm, 
 from .management.commands.pattern_seed import fill_pattern
 from .management.commands.test_seed import fill_gyms
 from .models import SdcUser as User, Gym, UserSettings, ExerciseDay, ExercisePlan, ExerciseSet, FONT_GRADES_CHOICES, MAX_POINTS, \
-    FONT_GRADES, SportsEquipment, WorkoutLog, WorkoutPattern, WorkoutSource, Exercise
+    FONT_GRADES, SportsEquipment, WorkoutLog, WorkoutPattern, WorkoutProgress, WorkoutSource, Exercise
 from django.utils import timezone
 
 from sdc_core.sdc_extentions.search import handle_search_form
@@ -754,6 +754,42 @@ class WorkoutLogTestCase(TestCase):
         self.save_workout(self.plan)
         self.assertFalse(WorkoutLog.objects.exists())
 
+    def call(self, plan, name, **data):
+        return self.client.post(f"/sdc_view/main_app/run_workout/{plan.pk}", {
+            "_method": "sdc_server_call", "_sdc_func_name": name, "data": json.dumps({"plan_id": plan.pk, **data})})
+
+    def test_resume(self):
+        def resume_link(plan):
+            page = UserSettings.render(UserSettings.SdcMeta.html_detail_template,
+                                       {'instance': UserSettings.objects.get(user=self.user)})
+            return f'workout={plan.pk}&resume=1' in page
+
+        tomorrow = self.create_plan(self.user, self.today + timedelta(days=1))
+        self.assertFalse(resume_link(self.plan))
+        for position in (1, 2):
+            self.assertEqual(self.call(self.plan, "save_progress", position=position, duration=60).status_code, 200)
+        self.assertTrue(resume_link(self.plan))
+        self.assertIn('"position": 2', self.call(self.plan, "load_progress").content.decode())
+        # Only the last workout can be resumed.
+        self.call(tomorrow, "save_progress", position=1, duration=10)
+        self.assertEqual((resume_link(self.plan), resume_link(tomorrow)), (False, True))
+        self.assertIn('"position": 0', self.call(self.plan, "load_progress").content.decode())
+        self.save_workout(tomorrow)
+        self.assertFalse(WorkoutProgress.objects.exists())
+        # Planning the day again removes the progress, too.
+        self.call(self.plan, "save_progress", position=1, duration=10)
+        self.user.settings.replan()
+        self.assertFalse(WorkoutProgress.objects.exists())
+        self.assertEqual(self.call(self.plan, "save_progress", position=2, duration=10).status_code, 200)
+
+    def test_resume_refused(self):
+        others = self.create_plan(self.other, self.today)
+        self.assertEqual(self.call(others, "save_progress", position=1, duration=10).status_code, 403)
+        self.assertEqual(self.call(others, "load_progress").status_code, 403)
+        for position in (0, "1", None):
+            self.assertEqual(self.call(self.plan, "save_progress", position=position, duration=10).status_code, 403)
+        self.assertFalse(WorkoutProgress.objects.exists())
+
     def test_calendar_marks_finished_day(self):
         render_calendar = lambda: UserSettings.render(UserSettings.SdcMeta.html_detail_template,
                                                       {'instance': UserSettings.objects.get(user=self.user)})
@@ -1063,7 +1099,7 @@ class CalendarTestCase(TestCase):
         with CaptureQueriesContext(connection) as first:
             page = self.render_calendar()
         self.assertLess(len(first), 200)
-        with self.assertNumQueries(5):
+        with self.assertNumQueries(6):
             self.assertEqual(self.render_calendar(), page)
         plan = ExercisePlan.objects.first()
         self.assertIn(str(plan), page)

@@ -2,6 +2,12 @@
 {% load sdc_filter %}
 
 <div class="calender-super-container">
+    {% if unfinished %}
+        <div class="alert alert-info resume-workout">
+            <span>{% trans 'Your last workout is not finished' %}: {{ unfinished.plan }}, {{ unfinished.plan.plan.planed_date }}</span>
+            <a class="btn btn-success navigation-links" href="/*/run-workout?workout={{ unfinished.plan_id }}&resume=1">{% trans 'Resume' %}</a>
+        </div>
+    {% endif %}
     <div class="calender-week-row calender-header-row">
         <div class="div-day-container"><h2>{% trans 'Mon' %}</h2></div>
         <div class="div-day-container"><h2>{% trans 'Tue' %}</h2></div>
