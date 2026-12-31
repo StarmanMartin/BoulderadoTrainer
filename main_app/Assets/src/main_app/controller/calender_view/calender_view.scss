@@ -9,6 +9,13 @@
 
   }
 
+  .calender-toolbar {
+    flex: 0 0 auto;
+    margin: 5px 0;
+    position: sticky;
+    left: 0;
+  }
+
   .resume-workout {
     display: flex;
     flex: 0 0 auto;

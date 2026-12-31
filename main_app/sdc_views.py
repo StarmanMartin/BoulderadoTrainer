@@ -6,7 +6,7 @@ from sdc_core.sdc_extentions.views import SDCView, SdcLoginRequiredMixin
 from django.shortcuts import render
 
 from main_app.models import UserSettings, ExerciseDay, ExercisePlan, WorkoutLog, WorkoutProgress
-from main_app.options import WORKOUT_RATING
+from main_app.options import STRAIN, WORKOUT_RATING
 
 
 class WelcomeView(SDCView):
@@ -137,3 +137,22 @@ class RunWorkout(SdcLoginRequiredMixin, SDCView):
         if ep is None:
             return render(request, 'main_app/sdc/run_workout_missing.html')
         return render(request, self.template_name, {'plan':ep, 'ratings': WORKOUT_RATING})
+
+
+class RunNow(SdcLoginRequiredMixin, SDCView):
+    template_name='main_app/sdc/run_now.html'
+
+    def create_workout(self, channel, intensity, strain, ratio, **kwargs):
+        """Creates a spontaneous workout for today and returns its id."""
+        user = channel.user if hasattr(channel, 'user') else channel.scope['user']
+        is_number = RunWorkout._is_number
+        if (not user.is_authenticated or not is_number(intensity) or not 1 <= intensity <= 10
+                or not is_number(ratio) or not 0 <= ratio <= 10 or strain not in dict(STRAIN)):
+            raise PermissionDenied
+        plan = user.settings.create_spontaneous(intensity, strain, ratio)
+        # Open calendars listen to the settings: this makes them load again and show the workout.
+        user.settings.save()
+        return {'workout': plan.pk}
+
+    def get_content(self, request, *args, **kwargs):
+        return render(request, self.template_name, {**request.user.settings.spontaneous_defaults(), 'strains': STRAIN})

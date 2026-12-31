@@ -430,6 +430,24 @@ msgstr "Etwas ist schiefgelaufen"
 msgid "Something went wrong!"
 msgstr "Etwas ist schiefgelaufen!"
 
+msgid "Run now"
+msgstr "Jetzt trainieren"
+
+msgid "Spontaneous workout"
+msgstr "Spontanes Workout"
+
+msgid "Intensity"
+msgstr "Intensität"
+
+msgid "Easy"
+msgstr "Leicht"
+
+msgid "Hard"
+msgstr "Schwer"
+
+msgid "Balanced"
+msgstr "Ausgewogen"
+
 msgid "Your last workout is not finished"
 msgstr "Dein letztes Workout ist noch nicht abgeschlossen"
 

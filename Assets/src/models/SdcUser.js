@@ -56,6 +56,19 @@ export default class SdcUser extends SdcModel {
         "remote_field": "user",
         "reverse_relation": true
       },
+      "workout_progress": {
+        "type": "OneToOneField",
+        "required": false,
+        "max_length": null,
+        "is_relation": true,
+        "many_to_many": false,
+        "one_to_many": false,
+        "many_to_one": false,
+        "one_to_one": true,
+        "related_model": "WorkoutProgress",
+        "remote_field": "user",
+        "reverse_relation": true
+      },
       "sdc_api_tokens": {
         "type": "ForeignKey",
         "required": false,
@@ -238,6 +251,8 @@ export default class SdcUser extends SdcModel {
     this._toManyFields.push([this._exerciseday_set, 'user']);
     this._workout_logs = new SdcQuerySet('WorkoutLog', { user: this.id });
     this._toManyFields.push([this._workout_logs, 'user']);
+    this._workout_progress = new SdcQuerySet('WorkoutProgress', { user: this.id });
+    this._toManyFields.push([this._workout_progress, 'user']);
     this._sdc_api_tokens = new SdcQuerySet('ApiToken', { user: this.id });
     this._toManyFields.push([this._sdc_api_tokens, 'user']);
     this._id = null;
@@ -274,6 +289,10 @@ export default class SdcUser extends SdcModel {
     try {
     this.workout_logs.setFilter({ user:  data.id });
     this.workout_logs = data.workout_logs || [];
+    } catch {} 
+    try {
+    this.workout_progress.setFilter({ user:  data.id });
+    this.workout_progress = data.workout_progress || [];
     } catch {} 
     try {
     this.sdc_api_tokens.setFilter({ user:  data.id });
@@ -337,6 +356,11 @@ export default class SdcUser extends SdcModel {
   set workout_logs(value){
     this.setworkout_logs(value);
     this._updateForm('workout_logs');
+  }
+
+  set workout_progress(value){
+    this.setworkout_progress(value);
+    this._updateForm('workout_progress');
   }
 
   set sdc_api_tokens(value){
@@ -425,6 +449,11 @@ export default class SdcUser extends SdcModel {
     this._workout_logs.setIds(this.parseValue(value, SdcUser.fields.workout_logs));
   }
 
+  setworkout_progress(value){
+    this.validate(value, SdcUser.fields.workout_progress);
+    this._workout_progress.setIds(this.parseValue(value, SdcUser.fields.workout_progress));
+  }
+
   setsdc_api_tokens(value){
     this.validate(value, SdcUser.fields.sdc_api_tokens);
     this._sdc_api_tokens.setIds(this.parseValue(value, SdcUser.fields.sdc_api_tokens));
@@ -506,6 +535,10 @@ export default class SdcUser extends SdcModel {
 
   get workout_logs(){
     return this._workout_logs;
+  }
+
+  get workout_progress(){
+    return this._workout_progress;
   }
 
   get sdc_api_tokens(){

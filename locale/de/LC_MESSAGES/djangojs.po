@@ -39,3 +39,6 @@ msgstr "Lädt …"
 
 msgid "Search & select..."
 msgstr "Suchen und auswählen …"
+
+msgid "The workout could not be created."
+msgstr "Das Workout konnte nicht erstellt werden."

@@ -1439,5 +1439,376 @@
       ]
     ]
   }
+},
+{
+  "model": "main_app.exercise",
+  "pk": 163,
+  "fields": {
+    "name_en": "Fingerboard Dead Hang",
+    "help_text_en": "1) After warming up, grip two comfortable holds shoulder-width apart.\n2) Gradually lift both feet. Hang still with your arms extended and shoulders engaged.\n3) Hold for the allotted time, then put your feet down before releasing your grip.\nTip: Keep your knees bent if needed to keep your feet off the floor.",
+    "name_de": "Freies Hängen am Griffbrett",
+    "help_text_de": "1) Greife nach dem Aufwärmen zwei gut haltbare Griffe schulterbreit.\n2) Hebe beide Füße langsam an. Hänge ruhig mit gestreckten Armen und aktiven Schultern.\n3) Halte die Position für die vorgegebene Zeit und setze die Füße vor dem Loslassen wieder auf.\nTipp: Beuge bei Bedarf die Knie, damit die Füße den Boden nicht berühren.",
+    "image": "exercises/fingerboard-dead-hang.png",
+    "strain_arms": 10,
+    "strain_legs": 0,
+    "strain_core": 4,
+    "endurance_to_maximum_strength": 6,
+    "intensity_factor": 7,
+    "e_type": "s",
+    "warm": false,
+    "cool": false,
+    "main": true,
+    "equipment": [
+      [
+        "Fingerboard",
+        null
+      ]
+    ]
+  }
+},
+{
+  "model": "main_app.exercise",
+  "pk": 164,
+  "fields": {
+    "name_en": "Weighted Vest Fingerboard Dead Hang",
+    "help_text_en": "1) After warming up, secure the 10 kg vest and grip two familiar holds shoulder-width apart.\n2) Gradually lift both feet. Hang still with your arms extended and shoulders engaged.\n3) Hold for the allotted time, then put your feet down before releasing your grip.\nTip: Use the vest only if you can hold the same grips comfortably at bodyweight.",
+    "name_de": "Freies Hängen am Griffbrett mit Gewichtsweste",
+    "help_text_de": "1) Lege nach dem Aufwärmen die 10-kg-Gewichtsweste eng an und greife zwei vertraute Griffe schulterbreit.\n2) Hebe beide Füße langsam an. Hänge ruhig mit gestreckten Armen und aktiven Schultern.\n3) Halte die Position für die vorgegebene Zeit und setze die Füße vor dem Loslassen wieder auf.\nTipp: Nutze die Weste nur, wenn du an denselben Griffen mit deinem Körpergewicht problemlos hängen kannst.",
+    "image": "exercises/weighted-vest-fingerboard-dead-hang.png",
+    "strain_arms": 10,
+    "strain_legs": 0,
+    "strain_core": 5,
+    "endurance_to_maximum_strength": 9,
+    "intensity_factor": 9,
+    "e_type": "s",
+    "warm": false,
+    "cool": false,
+    "main": true,
+    "equipment": [
+      [
+        "Fingerboard",
+        null
+      ],
+      [
+        "Weighted vest",
+        10.0
+      ]
+    ]
+  }
+},
+{
+  "model": "main_app.exercise",
+  "pk": 165,
+  "fields": {
+    "name_en": "Gentle Jaw Opening",
+    "help_text_en": "1) Relax your jaw and keep your head level.\n2) Slowly open your mouth a little, then close it without clenching.",
+    "name_de": "Sanftes Kieferöffnen",
+    "help_text_de": "1) Entspanne den Kiefer und halte den Kopf gerade.\n2) Öffne den Mund langsam ein Stück und schließe ihn wieder, ohne die Zähne zusammenzupressen.",
+    "image": "exercises/jaw-mobility.png",
+    "strain_arms": 0,
+    "strain_legs": 0,
+    "strain_core": 1,
+    "endurance_to_maximum_strength": 1,
+    "intensity_factor": 1,
+    "e_type": "s",
+    "warm": true,
+    "cool": false,
+    "main": false,
+    "equipment": []
+  }
+},
+{
+  "model": "main_app.exercise",
+  "pk": 166,
+  "fields": {
+    "name_en": "Neck Turns",
+    "help_text_en": "1) Stand tall with relaxed shoulders and a level chin.\n2) Turn your head gently to one side and back to center. Alternate sides.",
+    "name_de": "Kopfdrehen",
+    "help_text_de": "1) Stehe aufrecht mit lockeren Schultern und waagerechtem Kinn.\n2) Drehe den Kopf sanft zu einer Seite und zurück zur Mitte. Wechsle die Seite.",
+    "image": "exercises/neck-turns.png",
+    "strain_arms": 0,
+    "strain_legs": 0,
+    "strain_core": 1,
+    "endurance_to_maximum_strength": 1,
+    "intensity_factor": 1,
+    "e_type": "s",
+    "warm": true,
+    "cool": false,
+    "main": false,
+    "equipment": []
+  }
+},
+{
+  "model": "main_app.exercise",
+  "pk": 167,
+  "fields": {
+    "name_en": "Shoulder Rolls",
+    "help_text_en": "1) Let your arms hang loosely at your sides.\n2) Lift your shoulders, roll them back and lower them. Reverse direction halfway through.",
+    "name_de": "Schulterkreisen",
+    "help_text_de": "1) Lass die Arme locker seitlich hängen.\n2) Hebe die Schultern an, kreise nach hinten und senke sie wieder. Wechsle nach der Hälfte der Zeit die Richtung.",
+    "image": "exercises/shoulder-rolls.png",
+    "strain_arms": 2,
+    "strain_legs": 0,
+    "strain_core": 1,
+    "endurance_to_maximum_strength": 1,
+    "intensity_factor": 1,
+    "e_type": "s",
+    "warm": true,
+    "cool": false,
+    "main": false,
+    "equipment": []
+  }
+},
+{
+  "model": "main_app.exercise",
+  "pk": 168,
+  "fields": {
+    "name_en": "Arm Circles",
+    "help_text_en": "1) Extend your arms sideways at shoulder height.\n2) Draw small circles with both hands, moving from your shoulders. Reverse direction halfway through.",
+    "name_de": "Armkreisen",
+    "help_text_de": "1) Strecke die Arme seitlich auf Schulterhöhe aus.\n2) Zeichne mit beiden Händen kleine Kreise aus den Schultern heraus. Wechsle nach der Hälfte der Zeit die Richtung.",
+    "image": "exercises/arm-circles.png",
+    "strain_arms": 3,
+    "strain_legs": 0,
+    "strain_core": 1,
+    "endurance_to_maximum_strength": 1,
+    "intensity_factor": 1,
+    "e_type": "s",
+    "warm": true,
+    "cool": false,
+    "main": false,
+    "equipment": []
+  }
+},
+{
+  "model": "main_app.exercise",
+  "pk": 169,
+  "fields": {
+    "name_en": "Elbow Bends and Extensions",
+    "help_text_en": "1) Stand with your upper arms close to your sides.\n2) Bend both elbows to bring your hands toward your shoulders, then slowly straighten your arms.",
+    "name_de": "Ellenbogen beugen und strecken",
+    "help_text_de": "1) Halte im Stand die Oberarme dicht am Körper.\n2) Beuge beide Ellenbogen und führe die Hände zu den Schultern. Strecke die Arme langsam wieder aus.",
+    "image": "exercises/elbow-bends.png",
+    "strain_arms": 2,
+    "strain_legs": 0,
+    "strain_core": 0,
+    "endurance_to_maximum_strength": 1,
+    "intensity_factor": 1,
+    "e_type": "s",
+    "warm": true,
+    "cool": false,
+    "main": false,
+    "equipment": []
+  }
+},
+{
+  "model": "main_app.exercise",
+  "pk": 170,
+  "fields": {
+    "name_en": "Forearm Rotations",
+    "help_text_en": "1) Bend your elbows to a right angle and keep them at your sides.\n2) Rotate your forearms to turn your palms up and then down. Keep your wrists straight.",
+    "name_de": "Unterarme drehen",
+    "help_text_de": "1) Beuge die Ellenbogen im rechten Winkel und halte sie am Körper.\n2) Drehe die Unterarme, sodass die Handflächen abwechselnd nach oben und unten zeigen. Halte die Handgelenke gerade.",
+    "image": "exercises/forearm-rotations.png",
+    "strain_arms": 2,
+    "strain_legs": 0,
+    "strain_core": 0,
+    "endurance_to_maximum_strength": 1,
+    "intensity_factor": 1,
+    "e_type": "s",
+    "warm": true,
+    "cool": false,
+    "main": false,
+    "equipment": []
+  }
+},
+{
+  "model": "main_app.exercise",
+  "pk": 171,
+  "fields": {
+    "name_en": "Wrist Circles",
+    "help_text_en": "1) Hold your forearms out in front of you and make loose fists.\n2) Circle both hands at the wrists. Keep your forearms still and reverse direction halfway through.",
+    "name_de": "Handgelenke kreisen",
+    "help_text_de": "1) Halte die Unterarme vor den Körper und bilde lockere Fäuste.\n2) Kreise mit den Händen aus den Handgelenken. Halte die Unterarme ruhig und wechsle nach der Hälfte der Zeit die Richtung.",
+    "image": "exercises/wrist-circles.png",
+    "strain_arms": 2,
+    "strain_legs": 0,
+    "strain_core": 0,
+    "endurance_to_maximum_strength": 1,
+    "intensity_factor": 1,
+    "e_type": "s",
+    "warm": true,
+    "cool": false,
+    "main": false,
+    "equipment": []
+  }
+},
+{
+  "model": "main_app.exercise",
+  "pk": 172,
+  "fields": {
+    "name_en": "Finger and Thumb Mobility",
+    "help_text_en": "1) Open both hands and spread your fingers and thumbs.\n2) Curl your fingers into loose fists with your thumbs outside. Open and spread your hands again.",
+    "name_de": "Finger und Daumen mobilisieren",
+    "help_text_de": "1) Öffne beide Hände und spreize Finger und Daumen.\n2) Schließe die Hände locker zu Fäusten. Lass die Daumen außen und spreize anschließend wieder alle Finger.",
+    "image": "exercises/finger-flexion.png",
+    "strain_arms": 2,
+    "strain_legs": 0,
+    "strain_core": 0,
+    "endurance_to_maximum_strength": 1,
+    "intensity_factor": 1,
+    "e_type": "s",
+    "warm": true,
+    "cool": false,
+    "main": false,
+    "equipment": []
+  }
+},
+{
+  "model": "main_app.exercise",
+  "pk": 173,
+  "fields": {
+    "name_en": "Standing Thoracic Rotations",
+    "help_text_en": "1) Stand hip-width apart with your arms crossed over your chest.\n2) Turn your rib cage to one side and return to center. Alternate sides while keeping your hips facing forward.",
+    "name_de": "Brustwirbelsäule im Stand drehen",
+    "help_text_de": "1) Stehe hüftbreit und verschränke die Arme vor der Brust.\n2) Drehe den Brustkorb zu einer Seite und zurück zur Mitte. Wechsle die Seite und halte die Hüfte nach vorn ausgerichtet.",
+    "image": "exercises/thoracic-rotations.png",
+    "strain_arms": 0,
+    "strain_legs": 0,
+    "strain_core": 3,
+    "endurance_to_maximum_strength": 1,
+    "intensity_factor": 1,
+    "e_type": "s",
+    "warm": true,
+    "cool": false,
+    "main": false,
+    "equipment": []
+  }
+},
+{
+  "model": "main_app.exercise",
+  "pk": 174,
+  "fields": {
+    "name_en": "Standing Pelvic Tilts",
+    "help_text_en": "1) Stand with your knees slightly bent and hands on your hips.\n2) Gently tuck your tailbone under, then tip your pelvis forward slightly. Keep your chest still.",
+    "name_de": "Beckenkippen im Stand",
+    "help_text_de": "1) Stehe mit leicht gebeugten Knien und den Händen an der Hüfte.\n2) Ziehe das Steißbein sanft nach vorn und kippe das Becken anschließend leicht nach vorn. Halte den Brustkorb ruhig.",
+    "image": "exercises/pelvic-tilts.png",
+    "strain_arms": 0,
+    "strain_legs": 1,
+    "strain_core": 2,
+    "endurance_to_maximum_strength": 1,
+    "intensity_factor": 1,
+    "e_type": "s",
+    "warm": true,
+    "cool": false,
+    "main": false,
+    "equipment": []
+  }
+},
+{
+  "model": "main_app.exercise",
+  "pk": 175,
+  "fields": {
+    "name_en": "Hip Circles",
+    "help_text_en": "1) Stand with feet shoulder-width apart and hands on your hips.\n2) Move your hips in a smooth circle over your feet. Reverse direction halfway through.",
+    "name_de": "Hüftkreisen",
+    "help_text_de": "1) Stehe schulterbreit und lege die Hände an die Hüfte.\n2) Lass die Hüfte gleichmäßig über den Füßen kreisen. Wechsle nach der Hälfte der Zeit die Richtung.",
+    "image": "exercises/hip-circles.png",
+    "strain_arms": 0,
+    "strain_legs": 2,
+    "strain_core": 2,
+    "endurance_to_maximum_strength": 1,
+    "intensity_factor": 1,
+    "e_type": "s",
+    "warm": true,
+    "cool": false,
+    "main": false,
+    "equipment": []
+  }
+},
+{
+  "model": "main_app.exercise",
+  "pk": 176,
+  "fields": {
+    "name_en": "Shallow Knee Bends",
+    "help_text_en": "1) Stand hip-width apart with your feet flat on the floor.\n2) Bend both knees slightly, then straighten up. Keep your knees pointing in the same direction as your toes.",
+    "name_de": "Leichtes Kniebeugen",
+    "help_text_de": "1) Stehe hüftbreit mit beiden Füßen flach am Boden.\n2) Beuge beide Knie leicht und richte dich wieder auf. Führe die Knie dabei in Richtung der Zehen.",
+    "image": "exercises/knee-bends.png",
+    "strain_arms": 0,
+    "strain_legs": 3,
+    "strain_core": 1,
+    "endurance_to_maximum_strength": 1,
+    "intensity_factor": 1,
+    "e_type": "s",
+    "warm": true,
+    "cool": false,
+    "main": false,
+    "equipment": []
+  }
+},
+{
+  "model": "main_app.exercise",
+  "pk": 177,
+  "fields": {
+    "name_en": "Ankle Circles",
+    "help_text_en": "1) Lift one foot just off the floor. Use a wall for balance if needed.\n2) Circle the foot slowly in both directions. Switch feet halfway through.",
+    "name_de": "Fußgelenke kreisen",
+    "help_text_de": "1) Hebe einen Fuß leicht an. Stütze dich bei Bedarf an einer Wand ab.\n2) Kreise mit dem Fuß langsam in beide Richtungen. Wechsle nach der Hälfte der Zeit den Fuß.",
+    "image": "exercises/ankle-circles.png",
+    "strain_arms": 0,
+    "strain_legs": 2,
+    "strain_core": 1,
+    "endurance_to_maximum_strength": 1,
+    "intensity_factor": 1,
+    "e_type": "s",
+    "warm": true,
+    "cool": false,
+    "main": false,
+    "equipment": []
+  }
+},
+{
+  "model": "main_app.exercise",
+  "pk": 178,
+  "fields": {
+    "name_en": "Toe Lifts and Spreads",
+    "help_text_en": "1) Stand barefoot with your heels and the balls of your feet on the floor.\n2) Lift your toes, spread them apart and lower them slowly. Relax and repeat.",
+    "name_de": "Zehen heben und spreizen",
+    "help_text_de": "1) Stehe barfuß mit Fersen und Fußballen am Boden.\n2) Hebe die Zehen an, spreize sie und lege sie langsam wieder ab. Entspanne sie kurz und wiederhole die Bewegung.",
+    "image": "exercises/toe-mobility.png",
+    "strain_arms": 0,
+    "strain_legs": 1,
+    "strain_core": 0,
+    "endurance_to_maximum_strength": 1,
+    "intensity_factor": 1,
+    "e_type": "s",
+    "warm": true,
+    "cool": false,
+    "main": false,
+    "equipment": []
+  }
+},
+{
+  "model": "main_app.exercise",
+  "pk": 179,
+  "fields": {
+    "name_en": "Shoulder Blade Reaches",
+    "help_text_en": "1) Extend both arms forward at shoulder height with straight elbows.\n2) Reach forward by sliding your shoulder blades apart, then draw them together again. Keep your torso still.",
+    "name_de": "Schulterblätter vor- und zurückführen",
+    "help_text_de": "1) Strecke beide Arme auf Schulterhöhe nach vorn aus.\n2) Schiebe die Schulterblätter auseinander, sodass die Hände weiter nach vorn wandern. Ziehe die Schulterblätter wieder zusammen und halte den Oberkörper ruhig.",
+    "image": "exercises/scapular-reaches.png",
+    "strain_arms": 2,
+    "strain_legs": 0,
+    "strain_core": 1,
+    "endurance_to_maximum_strength": 1,
+    "intensity_factor": 1,
+    "e_type": "s",
+    "warm": true,
+    "cool": false,
+    "main": false,
+    "equipment": []
+  }
 }
 ]

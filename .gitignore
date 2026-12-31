@@ -53,3 +53,4 @@
 /test_db.sqlite3
 /Assets/tests/dumps/
 /_db.sqlite3
+/main_app/Assets/src/main_app/controller/run_now/run_now.html

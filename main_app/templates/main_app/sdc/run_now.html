@@ -1,0 +1,38 @@
+{% load i18n %}
+
+<div class="modal fade" id="run-now-modal" tabindex="-1" aria-labelledby="run-now-title" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="run-now-title">{% trans 'Spontaneous workout' %}</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{% trans 'Close' %}"></button>
+            </div>
+            <div class="modal-body">
+                <div class="mb-4">
+                    <label class="form-label" for="run-now-intensity">{% trans 'Intensity' %}: <output>{{ intensity }}</output></label>
+                    <input type="range" class="form-range" id="run-now-intensity" name="intensity" min="1" max="10" value="{{ intensity }}">
+                    <div class="range-ends"><span>{% trans 'Easy' %}</span><span>{% trans 'Hard' %}</span></div>
+                </div>
+                <fieldset class="mb-4">
+                    <legend class="form-label">{% trans 'Focus on' %}</legend>
+                    <div class="btn-group w-100">
+                        {% for value, label in strains %}
+                            <input type="radio" class="btn-check" name="strain" id="run-now-strain-{{ value }}" value="{{ value }}"{% if value == strain %} checked{% endif %}>
+                            <label class="btn btn-outline-primary" for="run-now-strain-{{ value }}">{{ label }}</label>
+                        {% endfor %}
+                    </div>
+                </fieldset>
+                <div>
+                    <label class="form-label" for="run-now-ratio">{% trans 'Type' %}: <output>{{ ratio }}</output></label>
+                    <input type="range" class="form-range" id="run-now-ratio" name="ratio" min="0" max="10" value="{{ ratio }}">
+                    <div class="range-ends"><span>{% trans 'Endurance' %}</span><span>{% trans 'Maximum strength' %}</span></div>
+                </div>
+                <p class="run-now-status text-danger" role="alert"></p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">{% trans 'Close' %}</button>
+                <button type="button" class="btn btn-success btn-start" sdc_click="startWorkout">{% trans 'Start' %}</button>
+            </div>
+        </div>
+    </div>
+</div>

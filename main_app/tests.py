@@ -1142,6 +1142,57 @@ class CalendarTestCase(TestCase):
         self.assertEqual(first, second)
         self.assertEqual(ExercisePlan.objects.count(), 1)
 
+    def run_now(self, **data):
+        return self.client.post("/sdc_view/main_app/run_now", {
+            "_method": "sdc_server_call", "_sdc_func_name": "create_workout",
+            "data": json.dumps({"intensity": 5, "strain": "l", "ratio": 5, **data})})
+
+    def test_spontaneous_workout(self):
+        today = timezone.localdate()
+        planned = self.settings.plan_day(today).day_plan.get()
+        self.assertContains(self.client.get("/sdc_view/main_app/run_now", {"_method": "content"}), 'run-now-intensity')
+        self.assertEqual(self.run_now().status_code, 200)
+        self.assertEqual(self.run_now(ratio=9, strain='c').status_code, 200)
+        # The second one replaces the first, the planned one stays.
+        plan = ExercisePlan.objects.get(is_spontaneous=True)
+        self.assertEqual(set(ExerciseDay.objects.get(planed_date=today).day_plan.all()), {planned, plan})
+        self.assertEqual((plan.e_type, plan.strain), ('m', 'c'))
+        self.assertEqual([s.set_type for s in plan.sets], ['warm', 'main', 'cool'])
+        # A finished one is history.
+        WorkoutLog.objects.create(user=self.user, plan=plan, date=today, duration=60)
+        self.run_now()
+        self.assertEqual(ExercisePlan.objects.filter(is_spontaneous=True).count(), 2)
+
+    def test_spontaneous_workout_on_rest_day(self):
+        for day in ('monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'):
+            setattr(self.settings, day, 'no')
+        self.settings.save()
+        self.assertNotIn('Spontaneous workout', self.render_calendar())
+        self.assertEqual(self.run_now().status_code, 200)
+        self.assertEqual(self.render_calendar().count('Spontaneous workout'), 1)
+
+    def test_spontaneous_workout_uses_the_values(self):
+        self.settings.equipment.set(SportsEquipment.objects.all())
+        for intensity in (1, 5, 10):
+            source = WorkoutSource(self.settings, intensity)
+            factors = [e.intensity_factor for e in source.exercises('main')]
+            self.assertGreaterEqual(len(factors), MIN_CANDIDATES)
+            self.assertLessEqual(abs(sum(factors) / len(factors) - intensity), 2)
+        exercises = [Exercise(name_en=str(i), strain_arms=0, endurance_to_maximum_strength=i) for i in range(11)]
+        for ratio in (0, 10):
+            picks = [ExerciseSet.random_pick_exercises(exercises, 'strain_arms', number_of_picks=1, ratio=ratio)[0]
+                     for _ in range(300)]
+            mean = sum(e.endurance_to_maximum_strength for e in picks) / 300
+            self.assertLess(abs(ratio - mean), 4)
+
+    def test_spontaneous_workout_refused(self):
+        for data in ({"intensity": 0}, {"intensity": 11}, {"intensity": "5"}, {"strain": "x"}, {"ratio": -1},
+                     {"ratio": 11}, {"ratio": None}):
+            self.assertEqual(self.run_now(**data).status_code, 403)
+        self.client.logout()
+        self.run_now()
+        self.assertFalse(ExercisePlan.objects.exists())
+
     def test_missing_workout(self):
         others = ExerciseDay.objects.create(user=self.other, days=0, planed_date=timezone.localdate())
         plan = ExercisePlan.objects.create(e_type='e', strain='a', plan=others)

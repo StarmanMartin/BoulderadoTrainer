@@ -17,6 +17,19 @@ export default class ExercisePlan extends SdcModel {
         "remote_field": "plan",
         "reverse_relation": true
       },
+      "progress": {
+        "type": "ForeignKey",
+        "required": false,
+        "max_length": null,
+        "is_relation": true,
+        "many_to_many": false,
+        "one_to_many": true,
+        "many_to_one": false,
+        "one_to_one": false,
+        "related_model": "WorkoutProgress",
+        "remote_field": "plan",
+        "reverse_relation": true
+      },
       "exerciseset_set": {
         "type": "ForeignKey",
         "required": false,
@@ -82,6 +95,19 @@ export default class ExercisePlan extends SdcModel {
         "remote_field": null,
         "reverse_relation": false
       },
+      "is_spontaneous": {
+        "type": "BooleanField",
+        "required": true,
+        "max_length": null,
+        "is_relation": false,
+        "many_to_many": null,
+        "one_to_many": null,
+        "many_to_one": null,
+        "one_to_one": null,
+        "related_model": null,
+        "remote_field": null,
+        "reverse_relation": false
+      },
       "plan": {
         "type": "ForeignKey",
         "required": true,
@@ -102,12 +128,15 @@ export default class ExercisePlan extends SdcModel {
     this._toManyFields = [];
     this._logs = new SdcQuerySet('WorkoutLog', { plan: this.id });
     this._toManyFields.push([this._logs, 'plan']);
+    this._progress = new SdcQuerySet('WorkoutProgress', { plan: this.id });
+    this._toManyFields.push([this._progress, 'plan']);
     this._exerciseset_set = new SdcQuerySet('ExerciseSet', { day: this.id });
     this._toManyFields.push([this._exerciseset_set, 'day']);
     this._id = null;
     this._e_type = null;
     this._strain = null;
     this._workout_pattern = null;
+    this._is_spontaneous = null;
     this._plan = new SdcQuerySet('ExerciseDay');
     this.setValues(data || {});
   }
@@ -117,6 +146,10 @@ export default class ExercisePlan extends SdcModel {
     try {
     this.logs.setFilter({ plan:  data.id });
     this.logs = data.logs || [];
+    } catch {} 
+    try {
+    this.progress.setFilter({ plan:  data.id });
+    this.progress = data.progress || [];
     } catch {} 
     try {
     this.exerciseset_set.setFilter({ day:  data.id });
@@ -135,6 +168,9 @@ export default class ExercisePlan extends SdcModel {
       this.workout_pattern = data.workout_pattern ?? null;
     } catch {} 
     try {
+      this.is_spontaneous = data.is_spontaneous ?? null;
+    } catch {} 
+    try {
       if (data.plan) { this.plan = data.plan; }
     } catch {} 
   }
@@ -142,6 +178,11 @@ export default class ExercisePlan extends SdcModel {
   set logs(value){
     this.setlogs(value);
     this._updateForm('logs');
+  }
+
+  set progress(value){
+    this.setprogress(value);
+    this._updateForm('progress');
   }
 
   set exerciseset_set(value){
@@ -169,6 +210,11 @@ export default class ExercisePlan extends SdcModel {
     this._updateForm('workout_pattern');
   }
 
+  set is_spontaneous(value){
+    this.setis_spontaneous(value);
+    this._updateForm('is_spontaneous');
+  }
+
   set plan(value){
     this.setplan(value);
     this._updateForm('plan');
@@ -178,6 +224,11 @@ export default class ExercisePlan extends SdcModel {
   setlogs(value){
     this.validate(value, ExercisePlan.fields.logs);
     this._logs.setIds(this.parseValue(value, ExercisePlan.fields.logs));
+  }
+
+  setprogress(value){
+    this.validate(value, ExercisePlan.fields.progress);
+    this._progress.setIds(this.parseValue(value, ExercisePlan.fields.progress));
   }
 
   setexerciseset_set(value){
@@ -206,6 +257,11 @@ export default class ExercisePlan extends SdcModel {
     this._workout_pattern = this.parseValue(value, ExercisePlan.fields.workout_pattern);
   }
 
+  setis_spontaneous(value){
+    this.validate(value, ExercisePlan.fields.is_spontaneous);
+    this._is_spontaneous = this.parseValue(value, ExercisePlan.fields.is_spontaneous);
+  }
+
   setplan(value){
     this.validate(value, ExercisePlan.fields.plan);
     this._plan.setIds(this.parseValue(value, ExercisePlan.fields.plan));
@@ -214,6 +270,10 @@ export default class ExercisePlan extends SdcModel {
 
   get logs(){
     return this._logs;
+  }
+
+  get progress(){
+    return this._progress;
   }
 
   get exerciseset_set(){
@@ -234,6 +294,10 @@ export default class ExercisePlan extends SdcModel {
 
   get workout_pattern(){
     return this._workout_pattern;
+  }
+
+  get is_spontaneous(){
+    return this._is_spontaneous;
   }
 
   get plan(){

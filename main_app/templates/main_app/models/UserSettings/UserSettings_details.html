@@ -2,6 +2,9 @@
 {% load sdc_filter %}
 
 <div class="calender-super-container">
+    <div class="calender-toolbar">
+        <button type="button" class="btn btn-success" data-bs-toggle="modal" data-bs-target="#run-now-modal">{% trans 'Run now' %}</button>
+    </div>
     {% if unfinished %}
         <div class="alert alert-info resume-workout">
             <span>{% trans 'Your last workout is not finished' %}: {{ unfinished.plan }}, {{ unfinished.plan.plan.planed_date }}</span>

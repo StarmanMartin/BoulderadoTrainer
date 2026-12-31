@@ -17,7 +17,7 @@ MAX_WARM_COOL_ROUNDS = 3
 # Main sets choose from at least this many exercises (the longest pattern has 8), if there are enough.
 MIN_CANDIDATES = 8
 
-WORKOUT_TYPE = [('e', _('Endurance')), ('m', _('Maximum strength')), ('g', _('Gym')), ('g+', _('Gym+'))]
+WORKOUT_TYPE = [('e', _('Endurance')), ('m', _('Maximum strength')), ('b', _('Balanced')), ('g', _('Gym')), ('g+', _('Gym+'))]
 # How a finished workout felt; positive means too hard.
 WORKOUT_RATING = [(-1, _('Too easy')), (0, _('Just right')), (1, _('Too hard'))]
 

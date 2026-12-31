@@ -46,3 +46,20 @@ describe('Register', () => {
     });
 
 });
+
+describe('RunNow', () => {
+    let controller;
+
+    beforeEach(async () => {
+        // Create new controller instance based on the standard process.
+        controller = await test_utils.get_controller('run-now',
+                                                  {},
+                                                  '<div><h1>Controller Loaded</h1></div>');
+    });
+
+    test('Load Content', async () => {
+        const $div = $('body').find('run-now');
+        expect($div.length).toBeGreaterThan(0);
+    });
+
+});

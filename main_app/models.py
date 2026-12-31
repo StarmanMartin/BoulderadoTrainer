@@ -402,17 +402,43 @@ class UserSettings(OwnerOnly, models.Model, SdcModel):
             # A second open calendar was faster.
             return ExerciseDay.objects.get(user=self.user, planed_date=for_day)
 
+    def _next_strain(self, for_day):
+        """The focus for a workout on this day: the one after the last workout's, and that workout's type."""
+        strain_order = ['a', 'l', 'c']
+        last_plan = ExercisePlan.objects.filter(strain__in=strain_order, plan__user=self.user,
+                                                plan__planed_date__lt=for_day).order_by('-plan__planed_date', 'pk').first()
+        last_strain, last_type = (last_plan.strain, last_plan.e_type) if last_plan else ('c', 'm')
+        return strain_order[(strain_order.index(last_strain) + 1) % len(strain_order)], last_type
+
+    def spontaneous_defaults(self):
+        """What the dialog for a spontaneous workout suggests: the user's level and the focus that is next."""
+        return {'intensity': max(1, min(10, Exercise.grade_intensity(self))),
+                'strain': self._next_strain(timezone.localdate() + timedelta(days=1))[0], 'ratio': 5}
+
+    def create_spontaneous(self, intensity: int, strain: str, ratio: int) -> 'ExercisePlan':
+        """
+        An additional workout for today, whatever the week plan says. It replaces an earlier spontaneous workout of
+        today that was not finished; the planned workout stays.
+
+        :param intensity: 1 to 10, used like the intensity that fits the user's grade
+        :param strain: focus, a key of STRAIN
+        :param ratio: 0 (endurance) to 10 (maximum strength), see Exercise.endurance_to_maximum_strength
+        """
+        today = timezone.localdate()
+        with transaction.atomic():
+            # The planned workout of today first: a day that exists is not planned anymore.
+            day = self.plan_day(today) or ExerciseDay.objects.get_or_create(
+                user=self.user, planed_date=today, defaults={'days': today.weekday()})[0]
+            day.day_plan.filter(is_spontaneous=True, logs__isnull=True).delete()
+            e_type = 'e' if ratio < 4 else 'm' if ratio > 6 else 'b'
+            plan = ExercisePlan.objects.create(plan=day, e_type=e_type, strain=strain, is_spontaneous=True)
+            plan.new_set(self, MAX_POINTS * intensity // 10, source=WorkoutSource(self, intensity, ratio))
+        return plan
+
     def _create_day_objects(self, for_day, workout_type, points, source):
         ep_obj = ExerciseDay.objects.create(user=self.user, days=for_day.weekday(), planed_date=for_day, start_time=None)
         if workout_type in ['e', 'm', 'a', '+']:
-            strain_order = ['a', 'l', 'c']
-            last_plan = ExercisePlan.objects.filter(strain__in=strain_order, plan__user=self.user,
-                                                    plan__planed_date__lt=for_day).order_by('-plan__planed_date', 'pk').first()
-            last_strain, last_type = (last_plan.strain, last_plan.e_type) if last_plan else ('c', 'm')
-            # ('a', 'Arms'), ('l', 'Legs'), ('c', 'Core')
-
-            strain_idx = strain_order.index(last_strain)
-            next_strain = strain_order[(strain_idx + 1) % len(strain_order)]
+            next_strain, last_type = self._next_strain(for_day)
             # Alternating days and the workout after climbing take turns with the last workout.
             e_type = workout_type if workout_type in ['e', 'm'] else ('m' if last_type == 'e' else 'e')
             new_day = ExercisePlan.objects.create(e_type=e_type, strain=next_strain, plan=ep_obj)
@@ -484,6 +510,8 @@ class UserSettings(OwnerOnly, models.Model, SdcModel):
                 expected_day = week[week_day.weekday()]
                 if is_past:
                     expected_day = past_label(expected_day, plans)
+                if expected_day['v'] != 'gym' and plans and all(plan.is_spontaneous for plan in plans):
+                    expected_day = {'v': 'home', 'd': _('Spontaneous workout')}
             return {
                 'pk': exercise_day.pk if exercise_day else None,
                 'date': week_day,
@@ -519,11 +547,12 @@ class UserSettings(OwnerOnly, models.Model, SdcModel):
 
 class ExerciseDay(OwnerOnly, models.Model, SdcModel):
     """
-    One planned day in a user's calendar; at most one record per user and date. Rest days have no record.
+    One planned day in a user's calendar; at most one record per user and date. Rest days have no record,
+    unless the user starts a spontaneous workout.
     
     - `planed_date` is the date, `days` its weekday (0 is Monday). `start_time` is not used yet.
     - A day with an `ExercisePlan` has a workout; a day without one is for climbing only.
-    - Created automatically when the calendar is shown, and never changed afterwards. Changed settings delete the days from
+    - Created automatically when the calendar is shown. Afterwards only spontaneous workouts are added. Changed settings delete the days from
       today on, except for those with a finished workout.
     - Users read only their own days, in `<exercise-day-overview>`; the button "Run" there starts the workout.
     """
@@ -619,17 +648,21 @@ class Exercise(PublicReadOnly, models.Model, SdcModel):
         return cls.objects.filter(e_type__in=['r', 's'], **{set_type: True}).exclude(equipment__in=missing)
 
     @staticmethod
-    def intensity_window(user_settings, margin=2):
-        """The intensity factors that fit the user's grade, without the two limits."""
+    def grade_intensity(user_settings):
+        """The intensity factor (0 to 10) that fits the user's grade best."""
         current_state = max(user_settings.bouldering_grade / len(FONT_GRADES),
                             user_settings.climbing_grade / len(UIAA_GRADES))
-        mid_intensity_factor = math.floor((current_state * 10) + 0.5)
-        return max(0, mid_intensity_factor - margin), min(11, mid_intensity_factor + margin)
+        return math.floor((current_state * 10) + 0.5)
+
+    @staticmethod
+    def intensity_window(intensity, margin=2):
+        """The intensity factors around ``intensity``, without the two limits."""
+        return max(0, intensity - margin), min(11, intensity + margin)
 
     @classmethod
     def get_all(cls, user_settings, set_type):
         if set_type == 'main':
-            min_intensity, max_intensity = cls.intensity_window(user_settings)
+            min_intensity, max_intensity = cls.intensity_window(cls.grade_intensity(user_settings))
         else:
             min_intensity = 0
             max_intensity = 11
@@ -694,10 +727,12 @@ class ExercisePlan(OwnerOnly, models.Model, SdcModel):
     """
     The workout of an `ExerciseDay` (field `plan`). It has three `ExerciseSet`s: warmup, main part and cooldown.
     
-    - `e_type` is the kind of training: `e` endurance or `m` maximum strength. `strain` is the focus: `a` arms, `l` legs or
+    - `e_type` is the kind of training: `e` endurance, `m` maximum strength or `b` balanced. `strain` is the focus: `a` arms, `l` legs or
       `c` core; it changes in this order from workout to workout.
     - `workout_pattern` is not used.
-    - Created with its day and deleted with it. A finished workout stays in the statistics (`WorkoutLog`).
+    - `is_spontaneous`: not from the week plan, but set up by the user in `<run-now>`. A new one replaces the
+      unfinished one of the same day.
+    - A planned workout is created with its day; all are deleted with it. A finished workout stays in the statistics (`WorkoutLog`).
     - Users read only their own workouts. `<run-workout>` runs one, its id is the argument `workout`.
     """
     owner_lookup = 'plan__user'
@@ -706,6 +741,7 @@ class ExercisePlan(OwnerOnly, models.Model, SdcModel):
                               choices=WORKOUT_TYPE)
     strain = models.CharField(max_length=2, choices=STRAIN)
     workout_pattern = models.CharField(max_length=255, default="")
+    is_spontaneous = models.BooleanField(default=False)
     plan = models.ForeignKey(ExerciseDay, on_delete=models.CASCADE, related_name="day_plan")
 
     def __str__(self):
@@ -882,10 +918,15 @@ class WorkoutPattern(models.Model):
 
 
 class WorkoutSource:
-    """What the workouts of one user are made of. Loaded once, however many days are planned."""
+    """
+    What the workouts of one user are made of. Loaded once, however many days are planned. A spontaneous workout sets
+    the intensity (otherwise the one of the grade) and the ratio (otherwise the one of the plan's type).
+    """
 
-    def __init__(self, user_settings: UserSettings):
+    def __init__(self, user_settings: UserSettings, intensity: Optional[int] = None, ratio: Optional[int] = None):
         self.user_settings = user_settings
+        self.intensity = Exercise.grade_intensity(user_settings) if intensity is None else intensity
+        self.ratio = ratio
         self._exercises = {}
 
     @cached_property
@@ -903,17 +944,17 @@ class WorkoutSource:
         if set_type not in self._exercises:
             exercises = list(Exercise.available_for(self.user_settings, set_type))
             if set_type == 'main':
-                exercises = self._for_grade(exercises)
+                exercises = self._for_intensity(exercises)
             self._exercises[set_type] = exercises
         return self._exercises[set_type]
 
-    def _for_grade(self, exercises):
+    def _for_intensity(self, exercises):
         """
-        The exercises in the intensity window of the user's grade. The window grows until there are enough of them:
+        The exercises in the window around the intensity. The window grows until there are enough of them:
         with only a few, a workout would repeat the same exercise again and again.
         """
         for margin in range(2, 12):
-            low, high = Exercise.intensity_window(self.user_settings, margin)
+            low, high = Exercise.intensity_window(self.intensity, margin)
             candidates = [exercise for exercise in exercises if low < exercise.intensity_factor < high]
             if len(candidates) >= MIN_CANDIDATES:
                 return candidates
@@ -976,15 +1017,20 @@ class ExerciseSet(OwnerOnly, models.Model, SdcModel):
         return render_to_string(template_name=template_name, context=context, request=request, using=using)
 
     @classmethod
-    def random_pick_exercises(cls, exercises, strain, e_type = '', number_of_picks = 1):
-        """Weighted random choice. No exercise is picked twice unless there are fewer exercises than picks."""
+    def random_pick_exercises(cls, exercises, strain, e_type = '', number_of_picks = 1, ratio = None):
+        """
+        Weighted random choice. No exercise is picked twice unless there are fewer exercises than picks. The weight is
+        the strain plus how close the exercise is to ``ratio`` (0 endurance, 10 maximum strength; default from e_type).
+        """
+        if ratio is None:
+            ratio = {'e': 0, 'm': 10}.get(e_type)
         exercises = list(exercises)
         if not exercises:
             return []
 
         def weight(exercise):
-            fit = {'e': 10 - exercise.endurance_to_maximum_strength, 'm': exercise.endurance_to_maximum_strength}
-            return getattr(exercise, strain) + fit.get(e_type, 0)
+            fit = 0 if ratio is None else 10 - abs(ratio - exercise.endurance_to_maximum_strength)
+            return getattr(exercise, strain) + fit
 
         res, pool = [], []
         while len(res) < number_of_picks:
@@ -1018,7 +1064,7 @@ class ExerciseSet(OwnerOnly, models.Model, SdcModel):
         np = pattern.get_normalized_pattern(points)
 
         exercises = cls.random_pick_exercises(source.exercises(set_type), exercise_day.strain_to_key(),
-                                              exercise_day.e_type, pattern.number_of_exercises)
+                                              exercise_day.e_type, pattern.number_of_exercises, source.ratio)
         if not exercises:
             raise ValueError(f"No exercise available for a '{set_type}' set - seed the Exercise table.")
         exercise_set = cls.objects.create(day=exercise_day, set_type=set_type, pattern=pattern)
