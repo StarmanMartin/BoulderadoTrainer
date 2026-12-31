@@ -4,22 +4,8 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="730baa53-9b79-4e80-933c-aec347f7aabb" name="Changes" comment="Added multiple Kettlebell sizes">
-      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/src/models/ExerciseDay.js" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/src/models/ExerciseDay.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/src/models/src.js" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/src/models/src.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/CLAUDE.md" beforeDir="false" afterPath="$PROJECT_DIR$/CLAUDE.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/locale/de/LC_MESSAGES/django.mo" beforeDir="false" afterPath="$PROJECT_DIR$/locale/de/LC_MESSAGES/django.mo" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/locale/de/LC_MESSAGES/django.po" beforeDir="false" afterPath="$PROJECT_DIR$/locale/de/LC_MESSAGES/django.po" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/Assets/src/main_app/controller/calender_view/calender_view.scss" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/Assets/src/main_app/controller/calender_view/calender_view.scss" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/admin.py" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/admin.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/forms.py" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/forms.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/management/commands/create_exercise_seed.py" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/management/commands/create_exercise_seed.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/management/commands/pattern_seed.py" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/management/commands/pattern_seed.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/models.py" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/models.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/templates/main_app/models/ExerciseDay/ExerciseDay_details.html" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/templates/main_app/models/ExerciseDay/ExerciseDay_details.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main_app/tests.py" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/tests.py" afterDir="false" />
+    <list default="true" id="730baa53-9b79-4e80-933c-aec347f7aabb" name="Changes" comment="Added ExerciseDay">
+      <change beforePath="$PROJECT_DIR$/BoulderadoTrainer/base_settings.py" beforeDir="false" afterPath="$PROJECT_DIR$/BoulderadoTrainer/base_settings.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -63,23 +49,23 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.00010053601285" />
-      <entry key="MS500" value="1.158776518923808" />
-      <entry key="S2" value="1.8172739845009016" />
-      <entry key="S5" value="2.9152455932095656" />
-      <entry key="S10" value="4.182249599741999" />
-      <entry key="S30" value="6.8865327476991425" />
-      <entry key="S60" value="8.718977968338395" />
-      <entry key="M2" value="10.127429205612323" />
-      <entry key="M5" value="11.682980485475339" />
-      <entry key="M10" value="13.170350580566883" />
-      <entry key="M15" value="14.048834841704554" />
-      <entry key="M30" value="15.27254156116652" />
-      <entry key="H1" value="16.060869304344735" />
-      <entry key="H2" value="16.51679555055341" />
-      <entry key="H4" value="17.271728812192794" />
-      <entry key="D1" value="134.07509714311462" />
-      <entry key="W1" value="562.6153682745488" />
+      <entry key="MS100" value="1.4067772881360463" />
+      <entry key="MS500" value="3.244307123950421" />
+      <entry key="S2" value="5.43058372700391" />
+      <entry key="S5" value="6.5284952585550755" />
+      <entry key="S10" value="7.326778620865185" />
+      <entry key="S30" value="8.28169127809864" />
+      <entry key="S60" value="8.614651930204356" />
+      <entry key="M2" value="8.800200898518298" />
+      <entry key="M5" value="8.91829055786457" />
+      <entry key="M10" value="8.958889860281065" />
+      <entry key="M15" value="8.975901332523463" />
+      <entry key="M30" value="9.224139389152118" />
+      <entry key="H1" value="10.99773548815782" />
+      <entry key="H2" value="14.831793952148368" />
+      <entry key="H4" value="19.26430329728501" />
+      <entry key="D1" value="131.93953341304945" />
+      <entry key="W1" value="564.6895064440291" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
@@ -90,34 +76,34 @@
       <entry key="S30" value="0.0" />
       <entry key="S60" value="0.0" />
       <entry key="M2" value="0.0" />
-      <entry key="M5" value="4.9942789592094004E-136" />
-      <entry key="M10" value="3.6081864255855707E-68" />
-      <entry key="M15" value="1.7650833412462317E-45" />
-      <entry key="M30" value="1.085309398374067E-22" />
-      <entry key="H1" value="3.0390042692475106E-11" />
-      <entry key="H2" value="1.719906819724465E-5" />
-      <entry key="H4" value="0.014660489887590219" />
-      <entry key="D1" value="9.724192351205026" />
-      <entry key="W1" value="47.00363034227883" />
+      <entry key="M5" value="7.139643886149162E-147" />
+      <entry key="M10" value="1.3642402079546099E-73" />
+      <entry key="M15" value="4.283838938345505E-49" />
+      <entry key="M30" value="1.6907816384576105E-24" />
+      <entry key="H1" value="3.793134911697831E-12" />
+      <entry key="H2" value="6.076288814350101E-6" />
+      <entry key="H4" value="0.008713953289185184" />
+      <entry key="D1" value="8.916573593064337" />
+      <entry key="W1" value="46.425013521719706" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.9727527342625772" />
-      <entry key="MS500" value="1.1523686802311803" />
-      <entry key="S2" value="1.8147584307954885" />
-      <entry key="S5" value="2.9136399223068232" />
-      <entry key="S10" value="4.1810946461687815" />
-      <entry key="S30" value="6.885871840837276" />
-      <entry key="S60" value="8.718547963386666" />
-      <entry key="M2" value="10.12717044034008" />
-      <entry key="M5" value="11.682802656928338" />
-      <entry key="M10" value="13.170190976862406" />
-      <entry key="M15" value="14.048696952943331" />
-      <entry key="M30" value="15.27244973020321" />
-      <entry key="H1" value="16.060815839859096" />
-      <entry key="H2" value="16.516783823060376" />
-      <entry key="H4" value="17.286370308125104" />
-      <entry key="D1" value="143.79850306959972" />
-      <entry key="W1" value="609.6183406406379" />
+      <entry key="MS100" value="1.3178880805714421" />
+      <entry key="MS500" value="3.1262887991013577" />
+      <entry key="S2" value="5.377286002087295" />
+      <entry key="S5" value="6.503852842102214" />
+      <entry key="S10" value="7.313628817534292" />
+      <entry key="S30" value="8.277041658738467" />
+      <entry key="S60" value="8.612284793581415" />
+      <entry key="M2" value="8.799005838364982" />
+      <entry key="M5" value="8.91780964683471" />
+      <entry key="M10" value="8.958648911694555" />
+      <entry key="M15" value="8.975740556773493" />
+      <entry key="M30" value="9.224057532029228" />
+      <entry key="H1" value="10.997688587849625" />
+      <entry key="H2" value="14.831769691878598" />
+      <entry key="H4" value="19.272995901489388" />
+      <entry key="D1" value="140.85538421926898" />
+      <entry key="W1" value="611.1138698497462" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -460,7 +446,7 @@
       <workItem from="1788154144395" duration="853000" />
       <workItem from="1788323447620" duration="2261000" />
       <workItem from="1798574004870" duration="1404000" />
-      <workItem from="1798575553847" duration="20733000" />
+      <workItem from="1798575553847" duration="21632000" />
     </task>
     <task id="LOCAL-00001" summary="Added exercises&#10;Update SDC&#10;Update Calender">
       <option name="closed" value="true" />
@@ -582,7 +568,15 @@
       <option name="project" value="LOCAL" />
       <updated>1798710442837</updated>
     </task>
-    <option name="localTasksCounter" value="16" />
+    <task id="LOCAL-00016" summary="Added ExerciseDay">
+      <option name="closed" value="true" />
+      <created>1798721239468</created>
+      <option name="number" value="00016" />
+      <option name="presentableId" value="LOCAL-00016" />
+      <option name="project" value="LOCAL" />
+      <updated>1798721239468</updated>
+    </task>
+    <option name="localTasksCounter" value="17" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -599,7 +593,8 @@
     <MESSAGE value="added docs" />
     <MESSAGE value="added run now&#10;added mobilization" />
     <MESSAGE value="Added multiple Kettlebell sizes" />
-    <option name="LAST_COMMIT_MESSAGE" value="Added multiple Kettlebell sizes" />
+    <MESSAGE value="Added ExerciseDay" />
+    <option name="LAST_COMMIT_MESSAGE" value="Added ExerciseDay" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
