@@ -1,0 +1,78 @@
+# Push2Deploy (p2d) image of BoulderadoTrainer, see docker-compose.p2d.yml.
+#
+# SimpleDomControl and sdc_client are installed from PyPI / npm as pinned in poetry.lock and yarn.lock.
+
+ARG PYTHON_VERSION=3.13
+ARG NODE_VERSION=22
+
+FROM node:${NODE_VERSION}-bookworm-slim AS node
+
+# ===== Python dependencies (shared by the asset build and the runtime image) =====
+FROM python:${PYTHON_VERSION}-slim AS base
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends nginx curl \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_CACHE_DIR=/var/cache/pip \
+    PIP_ROOT_USER_ACTION=ignore \
+    POETRY_VIRTUALENVS_CREATE=false \
+    POETRY_NO_INTERACTION=1
+
+RUN --mount=type=cache,target=/var/cache/pip,sharing=locked,id=pip-cache \
+    pip install "poetry>=2,<3"
+
+COPY pyproject.toml poetry.lock ./
+
+RUN --mount=type=cache,target=/root/.cache/pypoetry,sharing=locked,id=poetry-cache \
+    poetry install --no-root --only main
+
+# ===== Static assets =====
+FROM base AS assets
+
+COPY --from=node /usr/local/bin/node /usr/local/bin/node
+COPY --from=node /usr/local/lib/node_modules /usr/local/lib/node_modules
+RUN ln -s ../lib/node_modules/corepack/dist/corepack.js /usr/local/bin/corepack && corepack enable
+
+ENV COREPACK_ENABLE_DOWNLOAD_PROMPT=0
+
+COPY package.json yarn.lock ./
+RUN --mount=type=cache,target=/usr/local/share/.cache/yarn,sharing=locked,id=yarn-cache \
+    yarn install --frozen-lockfile
+
+COPY . .
+
+# DJANGO_DEBUG only for these commands: they need no secrets. The templates use nothing from node_modules, which
+# STATICFILES_DIRS would copy completely.
+RUN DJANGO_DEBUG=1 python manage.py sdc_update_links \
+    && yarn build \
+    && rm -rf node_modules && mkdir node_modules \
+    && DJANGO_DEBUG=1 python manage.py collectstatic --no-input
+
+# ===== Runtime =====
+FROM base AS app
+
+COPY . .
+COPY --from=assets /app/www /usr/share/nginx/static
+
+# nginx serves /static and /media and proxies everything else to daphne on 8000.
+RUN cp etc_config/default.conf /etc/nginx/sites-enabled/default \
+    && nginx -t \
+    && mkdir -p data media static node_modules \
+    && chmod +x etc_config/p2d_entrypoint.sh
+
+ENV DJANGO_DEBUG=0 \
+    DATABASE_PATH=/app/data/db.sqlite3
+
+EXPOSE 4000
+
+CMD ["/app/etc_config/p2d_entrypoint.sh"]
+
+HEALTHCHECK --interval=10s --timeout=5s --start-period=120s --retries=3 \
+    CMD ["/bin/sh", "/app/etc_config/p2d_health.sh"]
+
+VOLUME [ "/app/data", "/app/media" ]

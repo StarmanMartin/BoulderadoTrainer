@@ -34,6 +34,9 @@ cp .env.example .env
 ./manage.py pattern_seed         # exercises, stretches, WorkoutPatterns
 ./manage.py create_exercise_seed # regenerate main_app/fixtures/Exercise.json (+ images from media/) FROM the current DB
 
+# Push2Deploy image (nginx + daphne on port 4000, Redis as a separate service; needs ALLOWED_HOST and SECRET_KEY)
+docker compose -f docker-compose.p2d.yml up -d --build
+
 # Analysis / reset
 ./manage.py create_exercises_sheet # xlsx of rep counts per pattern × UIAA grade; use it to check point/intensity tuning
 ./manage.py sdc_agent check        # SDC consistency check; its "html_select_template ... cannot be imported" errors are false positives
@@ -65,6 +68,8 @@ Registration derives a custom element from the class name: `CalenderViewControll
 **Models are mirrored into JS.** Every Django model inheriting `SdcModel` declares an `SdcMeta` or `_SdcMeta` (form paths, list/detail/select template paths) plus `is_authorised`/`get_queryset` classmethods, which SDC uses to serve CRUD over the wire. In this app they come from the mixins in `main_app/permissions.py` (list the mixin before `models.Model`): `PublicReadOnly` (gyms, equipment, exercises, climbing exercises), `OwnerOnly` (settings and workouts, via `owner_lookup`) and `SuperuserOnly`; `SdcUser` uses SDC's own rules. A client can send any socket request, so never put fields like `password` or `is_confirmed` into a form's `Meta.fields`. `WorkoutPattern`, `ExerciseElement`, `WorkoutLog` and `WorkoutProgress` are plain Django models with no JS mirror. `./manage.py sdc_make_model_js` generates the matching `Assets/src/models/*.js` — **these are generated; never hand-edit them.** Regenerate after any model field change, and register new ones in `Assets/src/models/src.js`. Controllers query them with `this.querySet('UserSettings', {user__id: id})`.
 
 `BoulderadoTrainer/settings.py` extends `base_settings.py` (not the reverse) and adds the SDC/channels/daphne stack. `SERVER_CALL_VIA_WEB_SOCKET = False`, so SDC calls go over HTTP.
+
+Deployment is `Dockerfile.p2d` (Push2Deploy, e.g. Dokploy) with `docker-compose.p2d.yml` and `etc_config/`. SQLite (`DATABASE_PATH`) and media live in volumes. The entrypoint runs `migrate` and `pattern_seed` at every start, so exercises changed in the admin are overwritten unless they were exported or `LOAD_EXERCISES=0` is set. `ALLOWED_HOST` must be the public URL; the healthcheck uses its first host.
 
 ## Workout generation pipeline
 

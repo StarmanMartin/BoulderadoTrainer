@@ -1,0 +1,54 @@
+# Push2Deploy (p2d) stack of BoulderadoTrainer, e.g. for Dokploy.
+#
+# Builds the image from this repository (Dockerfile.p2d) and runs Redis as a separate service. Configure it with
+# environment variables (Dokploy: "Environment") or a .env file next to this file.
+# Required: ALLOWED_HOST and SECRET_KEY.
+services:
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    hostname: redis # settings.py expects the channel layer at redis:6379
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    networks:
+      - boulderado-internal
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile.p2d
+    restart: unless-stopped
+    environment:
+      - DJANGO_DEBUG=0
+      # Comma-separated URLs of the site, e.g. https://boulder.example.org (also used for CSRF and WebSockets).
+      - ALLOWED_HOST=${ALLOWED_HOST:?Set ALLOWED_HOST (the URL of the site) in the environment / .env}
+      # Signs sessions and links in e-mails. Generate one: python -c "import secrets; print(secrets.token_urlsafe(64))"
+      - SECRET_KEY=${SECRET_KEY:?Set SECRET_KEY in the environment / .env}
+      # Optional
+      - EMAIL_HOST_PASSWORD=${EMAIL_HOST_PASSWORD:-}
+      - DJANGO_SUPERUSER_EMAIL=${DJANGO_SUPERUSER_EMAIL:-}
+      - DJANGO_SUPERUSER_PASSWORD=${DJANGO_SUPERUSER_PASSWORD:-}
+      - LOAD_EXERCISES=${LOAD_EXERCISES:-1}
+    depends_on:
+      redis:
+        condition: service_healthy
+    volumes:
+      - boulderado_data:/app/data # SQLite database
+      - boulderado_media:/app/media
+    networks:
+      - boulderado-internal
+    labels:
+      # Dokploy adds dokploy-network for the domain; Traefik must reach the app through it.
+      - traefik.docker.network=dokploy-network
+    ports:
+      - 4000 # nginx, on a free port of the host
+
+networks:
+  boulderado-internal:
+
+volumes:
+  boulderado_data:
+  boulderado_media:
