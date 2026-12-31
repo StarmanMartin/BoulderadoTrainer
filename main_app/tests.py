@@ -964,18 +964,41 @@ class EquipmentTestCase(TestCase):
         self.assertEqual(Exercise.available_for(self.settings, 'cool').count(), 20)
 
     def test_kettlebell_exercises(self):
-        kettlebell = SportsEquipment.objects.get(name_en='Kettlebell (10Kg)')
+        weights = [2, 3, 4, 5, 6, 8, 10, 12, 14, 18, 20]
+        bells = SportsEquipment.objects.filter(name_en='Kettlebell').order_by('weight')
+        self.assertEqual(list(bells.values_list('weight', flat=True)), weights)
         exercises = Exercise.objects.filter(name_en__startswith='Kettlebell')
-        self.assertEqual(exercises.count(), 11)
-        self.assertEqual(set(exercises), set(kettlebell.exercise_set.all()))
+        self.assertEqual(exercises.count(), 11 * len(weights))
         self.assertFalse(Exercise.available_for(self.settings, 'main').filter(pk__in=exercises).exists())
-        self.settings.equipment.add(kettlebell)
-        self.assertEqual(Exercise.available_for(self.settings, 'main').filter(pk__in=exercises).count(), 11)
+        images = set(exercises.values_list('image', flat=True))
+        self.assertEqual(len(images), 11)
+        for bell in bells:
+            with self.subTest(weight=bell.weight):
+                self.settings.equipment.set([bell])
+                available = Exercise.available_for(self.settings, 'main').filter(pk__in=exercises)
+                self.assertEqual(available.count(), 11)
+                self.assertEqual(set(available), set(bell.exercise_set.all()))
+                self.assertEqual(set(available.values_list('image', flat=True)), images)
+                for exercise in available:
+                    self.assertTrue(exercise.name_en.endswith(f'({bell.weight:g} kg)'))
+
+    def test_legacy_kettlebell_selection(self):
+        migrate = import_module('main_app.migrations.0023_kettlebell_weight').normalize_kettlebell
+        bell = SportsEquipment.objects.get(name_en='Kettlebell', weight=10)
+        legacy = SportsEquipment.objects.create(name_en='Kettlebell (10Kg)', image='equipment/bell.jpg')
+        self.settings.equipment.set([legacy])
+        swing = Exercise.objects.get(pk=145)
+        swing.equipment.set([legacy])
+        migrate(apps, None)
+        self.assertEqual(self.settings.equipment.get(), bell)
+        self.assertEqual(swing.equipment.get(), bell)
+        bell.refresh_from_db()
+        self.assertEqual(bell.image.name, 'equipment/bell.jpg')
 
     def test_workout_without_image(self):
         day = ExerciseDay.objects.create(user=self.user, days=0, planed_date=timezone.localdate())
         plan = ExercisePlan.objects.create(e_type='m', strain='a', plan=day)
-        exercise = Exercise.objects.get(name_en='Kettlebell Swing')
+        exercise = Exercise.objects.get(name_en='Kettlebell Swing (10 kg)')
         exercise_set = ExerciseSet.objects.create(day=plan, set_type='main', pattern=WorkoutPattern.objects.first())
         exercise_set.exercises.create(exercise=exercise, amount=10, order=0)
         User.objects.filter(pk=self.user.pk).update(is_confirmed=True)
