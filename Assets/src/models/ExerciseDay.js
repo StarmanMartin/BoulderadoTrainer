@@ -81,6 +81,19 @@ export default class ExerciseDay extends SdcModel {
         "related_model": null,
         "remote_field": null,
         "reverse_relation": false
+      },
+      "climbing_exercise": {
+        "type": "ForeignKey",
+        "required": false,
+        "max_length": null,
+        "is_relation": true,
+        "many_to_many": false,
+        "one_to_many": false,
+        "many_to_one": true,
+        "one_to_one": false,
+        "related_model": "ClimbingExercises",
+        "remote_field": "exerciseday",
+        "reverse_relation": false
       }
     }
 
@@ -94,6 +107,7 @@ export default class ExerciseDay extends SdcModel {
     this._days = null;
     this._planed_date = null;
     this._start_time = null;
+    this._climbing_exercise = new SdcQuerySet('ClimbingExercises');
     this.setValues(data || {});
   }
 
@@ -117,6 +131,9 @@ export default class ExerciseDay extends SdcModel {
     } catch {} 
     try {
       this.start_time = data.start_time ?? null;
+    } catch {} 
+    try {
+      if (data.climbing_exercise) { this.climbing_exercise = data.climbing_exercise; }
     } catch {} 
   }
 
@@ -148,6 +165,11 @@ export default class ExerciseDay extends SdcModel {
   set start_time(value){
     this.setstart_time(value);
     this._updateForm('start_time');
+  }
+
+  set climbing_exercise(value){
+    this.setclimbing_exercise(value);
+    this._updateForm('climbing_exercise');
   }
 
 
@@ -182,6 +204,11 @@ export default class ExerciseDay extends SdcModel {
     this._start_time = this.parseValue(value, ExerciseDay.fields.start_time);
   }
 
+  setclimbing_exercise(value){
+    this.validate(value, ExerciseDay.fields.climbing_exercise);
+    this._climbing_exercise.setIds(this.parseValue(value, ExerciseDay.fields.climbing_exercise));
+  }
+
 
   get day_plan(){
     return this._day_plan;
@@ -205,6 +232,10 @@ export default class ExerciseDay extends SdcModel {
 
   get start_time(){
     return this._start_time;
+  }
+
+  get climbing_exercise(){
+    return this._climbing_exercise.length > 0 ? this._climbing_exercise[0] : this._climbing_exercise.new();
   }
 
 }

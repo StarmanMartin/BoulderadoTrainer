@@ -31,3 +31,9 @@ class Command(BaseCommand):
             f.write('[\n' + ',\n'.join(objects) + '\n]\n')
 
         shutil.copytree('media/exercises', 'main_app/fixtures/media/exercises', dirs_exist_ok=True)
+
+        call_command('dumpdata', 'main_app.ClimbingExercises', indent=2,
+                     output='main_app/fixtures/ClimbingExercises.json')
+        if os.path.isdir('media/climbing_exercises'):
+            shutil.copytree('media/climbing_exercises', 'main_app/fixtures/media/climbing_exercises',
+                            dirs_exist_ok=True)

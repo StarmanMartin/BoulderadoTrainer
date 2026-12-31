@@ -1,7 +1,7 @@
 # admin.py
 from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin
-from .models import SdcUser, Gym, SportsEquipment, Exercise, ExerciseSet, WorkoutLog, WorkoutPattern
+from .models import ClimbingExercises, SdcUser, Gym, SportsEquipment, Exercise, ExerciseSet, WorkoutLog, WorkoutPattern
 
 
 class SdcUserAdmin(UserAdmin):
@@ -30,6 +30,12 @@ class ExerciseAdmin(admin.ModelAdmin):
     filter_horizontal = ('equipment',)
 
 admin.site.register(Exercise, ExerciseAdmin)
+
+class ClimbingExercisesAdmin(admin.ModelAdmin):
+    list_display = ('title', 'endurance_to_maximum_strength')
+
+admin.site.register(ClimbingExercises, ClimbingExercisesAdmin)
+
 
 class ExerciseSetAdmin(admin.ModelAdmin):
     list_display =  ('start_time', 'day__plan__user__email')

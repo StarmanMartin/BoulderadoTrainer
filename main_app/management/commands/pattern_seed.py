@@ -32,6 +32,10 @@ def fill_pattern():
     call_command('loaddata', 'main_app/fixtures/Exercise.json')
     shutil.copytree('main_app/fixtures/media/exercises', 'media/exercises', dirs_exist_ok=True)
 
+    call_command('loaddata', 'main_app/fixtures/ClimbingExercises.json')
+    if os.path.isdir('main_app/fixtures/media/climbing_exercises'):
+        shutil.copytree('main_app/fixtures/media/climbing_exercises', 'media/climbing_exercises', dirs_exist_ok=True)
+
     missing_images = []
 
     for name in missing_images:

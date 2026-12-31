@@ -7,6 +7,7 @@ from main_app.models import ExercisePlan
 from main_app.models import ExerciseDay
 from main_app.models import ExerciseSet
 from main_app.models import Exercise
+from main_app.models import ClimbingExercises
 from main_app.models import SportsEquipment
 from main_app.models import UserSettings
 from main_app.models import Gym
@@ -189,4 +190,12 @@ class ExercisePlanForm(ModelForm):
 class WorkoutGroupForm(ModelForm):
     class Meta:
         model = WorkoutGroup
+        fields = "__all__"
+
+
+# Form Model ClimbingExercises
+
+class ClimbingExercisesForm(ModelForm):
+    class Meta:
+        model = ClimbingExercises
         fields = "__all__"

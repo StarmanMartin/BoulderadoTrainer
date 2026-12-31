@@ -448,6 +448,33 @@ msgstr "Schwer"
 msgid "Balanced"
 msgstr "Ausgewogen"
 
+msgid "Title"
+msgstr "Titel"
+
+msgid "Title (DE)"
+msgstr "Titel (DE)"
+
+msgid "Description"
+msgstr "Beschreibung"
+
+msgid "Description (DE)"
+msgstr "Beschreibung (DE)"
+
+msgid "0 is pure endurance, 10 is pure maximum strength."
+msgstr "0 ist reine Ausdauer, 10 ist reine Maximalkraft."
+
+msgid "Climbing exercise"
+msgstr "Kletterübung"
+
+msgid "Are you sure"
+msgstr "Bist du sicher?"
+
+msgid "Detail"
+msgstr "Details"
+
+msgid "Do you want to delete:"
+msgstr "Möchtest du das löschen:"
+
 msgid "Your last workout is not finished"
 msgstr "Dein letztes Workout ist noch nicht abgeschlossen"
 

@@ -8,6 +8,10 @@
     </div>
     <div class="modal-body">
         <div class="container-fluid">
+            {% if instance.climbing_exercise and not instance.has_planned_workout %}
+                <p><b>{% trans 'Climbing exercise' %}:</b></p>
+                {% include 'main_app/models/ClimbingExercises/ClimbingExercises_details.html' with instance=instance.climbing_exercise %}
+            {% endif %}
             <div class="row">
                 {% for plan in instance.day_plan.all %}
                     <div class="col">
@@ -19,6 +23,10 @@
                                     <span class="named-tag">{{ ex.name }}</span>
                                 {% endfor %}
                             </p>
+                            {% if set.set_type == 'warm' and instance.climbing_exercise and not plan.is_spontaneous %}
+                                <p><b>{% trans 'Climbing exercise' %}:</b></p>
+                                {% include 'main_app/models/ClimbingExercises/ClimbingExercises_details.html' with instance=instance.climbing_exercise %}
+                            {% endif %}
                         {% endfor %}
                     <a class="btn btn-success navigation-links" href="/*/run-workout?workout={{ plan.pk }}" data-bs-dismiss="modal">{% trans 'Run' %}
                     </a>

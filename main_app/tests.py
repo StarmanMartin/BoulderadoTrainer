@@ -22,13 +22,13 @@ from django.utils.translation import trans_real
 from .forms import SdcUserChangeForm, SdcUserCreationForm, SdcUserPasswordForm, UserSettingsForm
 from .management.commands.pattern_seed import fill_pattern
 from .management.commands.test_seed import fill_gyms
-from .models import SdcUser as User, Gym, UserSettings, ExerciseDay, ExercisePlan, ExerciseSet, FONT_GRADES_CHOICES, MAX_POINTS, \
+from .models import SdcUser as User, ClimbingExercises, Gym, UserSettings, ExerciseDay, ExercisePlan, ExerciseSet, FONT_GRADES_CHOICES, MAX_POINTS, \
     FONT_GRADES, SportsEquipment, WorkoutLog, WorkoutPattern, WorkoutProgress, WorkoutSource, Exercise
 from django.utils import timezone
 
 from sdc_core.sdc_extentions.search import handle_search_form
 
-from .options import AMOUNT_LIMITS, MAX_TOTAL, MAX_WARM_COOL_ROUNDS, MIN_CANDIDATES, UIAA_GRADES
+from .options import AMOUNT_LIMITS, MAX_TOTAL, MAX_WARM_COOL_ROUNDS, MIN_CANDIDATES, TIME_CHOICES, UIAA_GRADES
 
 
 class UserTestCase(TestCase):
@@ -1215,6 +1215,58 @@ class CalendarTestCase(TestCase):
         self.client.logout()
         self.run_now()
         self.assertFalse(ExercisePlan.objects.exists())
+
+    def day_modal(self, day):
+        return ExerciseDay.render(ExerciseDay.SdcMeta.html_detail_template,
+                                  {'instance': ExerciseDay.objects.get(pk=day.pk)})
+
+    def test_climbing_exercises(self):
+        today = timezone.localdate()
+        weekdays = ('monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday')
+        self.assertIsNone(self.settings.plan_day(today).climbing_exercise)
+        for setting in ('gym', 'outdoor'):
+            for day in weekdays:
+                setattr(self.settings, day, setting)
+            self.settings.replan()
+            self.settings.save()
+            self.assertIn(str(dict(TIME_CHOICES)[setting]), self.render_calendar())
+            days = list(ExerciseDay.objects.filter(planed_date__gte=today).order_by('planed_date'))
+            self.assertGreaterEqual(len(days), 8)
+            for before, day in zip([None] + days, days):
+                self.assertIsNotNone(day.climbing_exercise)
+                if before:
+                    self.assertNotEqual(before.climbing_exercise, day.climbing_exercise)
+                modal = self.day_modal(day)
+                self.assertEqual(modal.count(day.climbing_exercise.title), 1)
+                if day.day_plan.exists():
+                    # On top of the workout: after the warmup, before the main part.
+                    parts = ['Warmup:', day.climbing_exercise.title, 'Main:', 'Cooldown:']
+                    self.assertEqual(sorted(parts, key=modal.index), parts)
+            self.assertEqual(ExercisePlan.objects.exists(), setting == 'gym')
+
+        # A spontaneous workout does not show it a second time.
+        self.assertEqual(self.run_now().status_code, 200)
+        day = ExerciseDay.objects.get(planed_date=today)
+        self.assertEqual(self.day_modal(day).count(day.climbing_exercise.title), 1)
+        # Without any exercise the days are planned as before.
+        ClimbingExercises.objects.all().delete()
+        self.settings.replan()
+        self.assertIsNone(self.settings.plan_day(today + timedelta(days=1)).climbing_exercise)
+
+    def test_climbing_exercise_fits_the_workout(self):
+        source = WorkoutSource(self.settings)
+        mean = lambda e_type: sum(source.climbing_exercise(timezone.localdate(), e_type).endurance_to_maximum_strength
+                                  for _ in range(400)) / 400
+        self.assertLess(mean('e') + 1, mean('m'))
+
+    def test_climbing_exercise_language(self):
+        self.assertEqual(ClimbingExercises.objects.count(), 6)
+        exercise = ClimbingExercises.objects.get(title_en='Pyramid climbing')
+        with translation.override('de'):
+            self.assertEqual(exercise.title, 'Pyramidenklettern')
+            self.assertIn('Touren', exercise.description)
+            exercise.title_de = ''
+            self.assertEqual(exercise.title, 'Pyramid climbing')
 
     def test_missing_workout(self):
         others = ExerciseDay.objects.create(user=self.other, days=0, planed_date=timezone.localdate())

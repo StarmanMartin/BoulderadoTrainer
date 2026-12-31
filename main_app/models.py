@@ -284,7 +284,7 @@ class UserSettings(OwnerOnly, models.Model, SdcModel):
     - `bouldering_grade` (Font) and `climbing_grade` (UIAA) are the project grades, stored as index of the grade lists;
       -1 means that the user does not boulder or climb. The better one decides how hard the exercises are.
     - `monday` to `sunday`: `no` (no time), `home` (workout), `gym` (climbing, every other time with a short workout) or
-      `outdoor` (planned like a day without time).
+      `outdoor` (only a climbing exercise, no workout).
     - `equipment` is what the user owns; other exercises are not planned. `gyms` has no effect on the plan.
     - `workout_plan` and `workout_points` are calculated from grades and weekdays and cannot be edited.
     - Changing a grade, a weekday or the equipment removes the planned days from today on. They are planned again when the
@@ -391,6 +391,9 @@ class UserSettings(OwnerOnly, models.Model, SdcModel):
         day = for_day.weekday()
         [factor, plan] = self.workout_plan.split(':')
         workout_type = plan.split(',')[day]
+        if workout_type == '_' and self._weekday_setting(day) == 'outdoor':
+            # Climbing without a workout, like some of the days in the gym.
+            workout_type = '-'
         if workout_type == '_':
             return None
         points = int(self.workout_points * float(factor))
@@ -401,6 +404,9 @@ class UserSettings(OwnerOnly, models.Model, SdcModel):
         except IntegrityError:
             # A second open calendar was faster.
             return ExerciseDay.objects.get(user=self.user, planed_date=for_day)
+
+    def _weekday_setting(self, day: int) -> str:
+        return (self.monday, self.tuesday, self.wednesday, self.thursday, self.friday, self.saturday, self.sunday)[day]
 
     def _next_strain(self, for_day):
         """The focus for a workout on this day: the one after the last workout's, and that workout's type."""
@@ -437,12 +443,16 @@ class UserSettings(OwnerOnly, models.Model, SdcModel):
 
     def _create_day_objects(self, for_day, workout_type, points, source):
         ep_obj = ExerciseDay.objects.create(user=self.user, days=for_day.weekday(), planed_date=for_day, start_time=None)
+        e_type = None
         if workout_type in ['e', 'm', 'a', '+']:
             next_strain, last_type = self._next_strain(for_day)
             # Alternating days and the workout after climbing take turns with the last workout.
             e_type = workout_type if workout_type in ['e', 'm'] else ('m' if last_type == 'e' else 'e')
             new_day = ExercisePlan.objects.create(e_type=e_type, strain=next_strain, plan=ep_obj)
             new_day.new_set(self, points, short=workout_type == '+', source=source)
+        if workout_type in ['-', '+']:
+            ep_obj.climbing_exercise = source.climbing_exercise(for_day, e_type)
+            ep_obj.save(update_fields=['climbing_exercise'])
         return ep_obj
 
     class SearchForm(AbstractSearchForm):
@@ -481,7 +491,10 @@ class UserSettings(OwnerOnly, models.Model, SdcModel):
 
         def past_label(day_setting, content):
             # The settings may have changed since that day: only say what the kept day still shows.
-            kind = 'gym' if not content else ('gym' if day_setting['v'] == 'gym' else 'home')
+            if not content:
+                kind = 'outdoor' if day_setting['v'] == 'outdoor' else 'gym'
+            else:
+                kind = 'gym' if day_setting['v'] == 'gym' else 'home'
             return {'v': kind, 'd': labels[kind]}
 
         now = timezone.localdate()
@@ -510,7 +523,7 @@ class UserSettings(OwnerOnly, models.Model, SdcModel):
                 expected_day = week[week_day.weekday()]
                 if is_past:
                     expected_day = past_label(expected_day, plans)
-                if expected_day['v'] != 'gym' and plans and all(plan.is_spontaneous for plan in plans):
+                if expected_day['v'] not in ('gym', 'outdoor') and plans and all(plan.is_spontaneous for plan in plans):
                     expected_day = {'v': 'home', 'd': _('Spontaneous workout')}
             return {
                 'pk': exercise_day.pk if exercise_day else None,
@@ -545,6 +558,59 @@ class UserSettings(OwnerOnly, models.Model, SdcModel):
 
 
 
+class ClimbingExercises(PublicReadOnly, models.Model, SdcModel):
+    """
+    A training idea for the wall, such as climbing a pyramid of grades. One belongs to each climbing day.
+
+    - `title_en` is unique. Without `title_de` or `description_de` the English text is shown in German, too.
+    - `endurance_to_maximum_strength` (0 is pure endurance, 10 pure maximum strength): the closer it is to the workout
+      of the day, the more likely it is chosen.
+    - The planning chooses one for each `ExerciseDay` in the gym or outdoors, on top of the workout. It is not part of
+      `<run-workout>`, only shown in `<exercise-day-overview>`, after the warmup.
+    - Everyone may read them, only superusers change them. Deleting one keeps the days it was planned for.
+    """
+    title_en = models.CharField(_('Title'), max_length=255, unique=True)
+    title_de = models.CharField(_('Title (DE)'), max_length=255, default='', blank=True)
+    description_en = models.TextField(_('Description'), default='', blank=True)
+    description_de = models.TextField(_('Description (DE)'), default='', blank=True)
+    endurance_to_maximum_strength = models.IntegerField(
+        help_text=_('0 is pure endurance, 10 is pure maximum strength.'),
+        validators=[MinValueValidator(0), MaxValueValidator(10)])
+    image = models.ImageField(_('Image'), upload_to="climbing_exercises/", null=True, blank=True)
+
+    @property
+    def title(self):
+        return (get_language() == 'de' and self.title_de) or self.title_en
+
+    @property
+    def description(self):
+        return (get_language() == 'de' and self.description_de) or self.description_en
+
+    def __str__(self):
+        return self.title
+
+    class SearchForm(AbstractSearchForm):
+        """A default search form used in the list view. You can delete it if you dont need it"""
+        CHOICES = (("title_en", _("Title")),)
+        PLACEHOLDER = ""
+        DEFAULT_CHOICES = CHOICES[0][0]
+        SEARCH_FIELDS = ("title_en", "title_de")
+
+    class SdcMeta:
+        """Meta data information needed to manage all SDC operations."""
+        edit_form = "main_app.forms.ClimbingExercisesForm"
+        create_form = "main_app.forms.ClimbingExercisesForm"
+        html_list_template = "main_app/models/ClimbingExercises/ClimbingExercises_list.html"
+        html_detail_template = "main_app/models/ClimbingExercises/ClimbingExercises_details.html"
+
+    @classmethod
+    def render(cls, template_name, context=None, request=None, using=None):
+        if template_name == cls.SdcMeta.html_list_template:
+            sf = cls.SearchForm(data=context.get("filter", {}))
+            context = context | handle_search_form(context["instances"], sf, range=10)
+        return render_to_string(template_name=template_name, context=context, request=request, using=using)
+
+
 class ExerciseDay(OwnerOnly, models.Model, SdcModel):
     """
     One planned day in a user's calendar; at most one record per user and date. Rest days have no record,
@@ -552,6 +618,7 @@ class ExerciseDay(OwnerOnly, models.Model, SdcModel):
     
     - `planed_date` is the date, `days` its weekday (0 is Monday). `start_time` is not used yet.
     - A day with an `ExercisePlan` has a workout; a day without one is for climbing only.
+    - `climbing_exercise`: what to do at the wall. Only set on days in the gym or outdoors.
     - Created automatically when the calendar is shown. Afterwards only spontaneous workouts are added. Changed settings delete the days from
       today on, except for those with a finished workout.
     - Users read only their own days, in `<exercise-day-overview>`; the button "Run" there starts the workout.
@@ -560,9 +627,15 @@ class ExerciseDay(OwnerOnly, models.Model, SdcModel):
     days = models.IntegerField()
     planed_date = models.DateField()
     start_time = models.DateTimeField(default=None, null=True, blank=True)
+    climbing_exercise = models.ForeignKey(ClimbingExercises, on_delete=models.SET_NULL, null=True, blank=True)
 
     class Meta:
         unique_together = (("user", "planed_date"),)
+
+    @property
+    def has_planned_workout(self):
+        """Whether there is a workout from the week plan, and not only climbing or a spontaneous workout."""
+        return any(not plan.is_spontaneous for plan in self.day_plan.all())
 
     class SearchForm(AbstractSearchForm):
         """A default search form used in the list view. You can delete it if you dont need it"""
@@ -936,6 +1009,26 @@ class WorkoutSource:
     @cached_property
     def extra_rounds(self):
         return WorkoutLog.extra_rounds(self.user_settings.user)
+
+    @cached_property
+    def _climbing_exercises(self):
+        return list(ClimbingExercises.objects.all())
+
+    def climbing_exercise(self, for_day: date, e_type: Optional[str] = None) -> Optional[ClimbingExercises]:
+        """
+        Weighted random choice: exercises close to the type of the workout (0 endurance, 10 maximum strength) are more
+        likely, without a workout all are equal. Not the one of the climbing day before, if there are others.
+        """
+        last = ExerciseDay.objects.filter(user=self.user_settings.user, planed_date__lt=for_day,
+                                          climbing_exercise__isnull=False).order_by('-planed_date').first()
+        exercises = self._climbing_exercises
+        if last is not None:
+            exercises = [e for e in exercises if e.pk != last.climbing_exercise_id] or exercises
+        if not exercises:
+            return None
+        ratio = {'e': 0, 'm': 10}.get(e_type)
+        weights = [1 if ratio is None else 11 - abs(ratio - e.endurance_to_maximum_strength) for e in exercises]
+        return random.choices(exercises, weights)[0]
 
     def patterns(self, set_type):
         return [pattern for pattern in self._patterns if getattr(pattern, set_type)]

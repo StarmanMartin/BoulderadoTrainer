@@ -112,6 +112,17 @@
 
 }
 
+.climbing-exercise {
+  margin-bottom: 1rem;
+  padding: 8px 12px;
+  border-left: 4px solid #00d4ff;
+  background-color: #00d4ff1a;
+
+  p {
+    margin: 0;
+  }
+}
+
 .named-tag {
    white-space: nowrap;
   background-color: hsl(59, 64%, 86%);

@@ -1,0 +1,74 @@
+[
+{
+  "model": "main_app.climbingexercises",
+  "pk": 1,
+  "fields": {
+    "title_en": "Pyramid climbing",
+    "title_de": "Pyramidenklettern",
+    "description_en": "Climb fewer routes as the grade goes up. The top of the pyramid is your personal maximum:\n4 routes three grades below it\n3 routes two grades below it\n2 routes one grade below it\n1 route at your maximum\nExample for a maximum of UIAA 7: 4 routes from 4− to 4+, 3 from 5− to 5+, 2 from 6− to 6+ and 1 from 7− to 7+.",
+    "description_de": "Klettere weniger Touren, je schwieriger sie werden. Die Spitze der Pyramide ist dein persönliches Maximum:\n4 Touren drei Grade darunter\n3 Touren zwei Grade darunter\n2 Touren einen Grad darunter\n1 Tour an deinem Maximum\nBeispiel für ein Maximum von UIAA 7: 4 Touren von 4− bis 4+, 3 von 5− bis 5+, 2 von 6− bis 6+ und 1 von 7− bis 7+.",
+    "endurance_to_maximum_strength": 5,
+    "image": ""
+  }
+},
+{
+  "model": "main_app.climbingexercises",
+  "pk": 2,
+  "fields": {
+    "title_en": "Volume training",
+    "title_de": "Volumentraining",
+    "description_en": "Climb 10 routes one grade below your personal maximum.\nExample for a maximum of UIAA 7: 10 routes at grade 6 (±).",
+    "description_de": "Klettere 10 Touren, die einen Grad unter deinem persönlichen Maximum liegen.\nBeispiel für ein Maximum von UIAA 7: 10 Touren im Grad 6 (±).",
+    "endurance_to_maximum_strength": 3,
+    "image": ""
+  }
+},
+{
+  "model": "main_app.climbingexercises",
+  "pk": 3,
+  "fields": {
+    "title_en": "Endurance training",
+    "title_de": "Ausdauertraining",
+    "description_en": "Climb 15 routes two grades below your personal maximum, with breaks as short as possible.\nExample for a maximum of UIAA 7: 15 routes at grade 5 (±).\nTip: Keep the breaks short only as long as you climb safely and with control.",
+    "description_de": "Klettere 15 Touren, die zwei Grade unter deinem persönlichen Maximum liegen, mit möglichst kurzen Pausen.\nBeispiel für ein Maximum von UIAA 7: 15 Touren im Grad 5 (±).\nTipp: Halte die Pausen nur so lange kurz, wie du sicher und kontrolliert kletterst.",
+    "endurance_to_maximum_strength": 0,
+    "image": ""
+  }
+},
+{
+  "model": "main_app.climbingexercises",
+  "pk": 4,
+  "fields": {
+    "title_en": "Projecting or normal climbing",
+    "title_de": "Projektieren oder normales Klettern",
+    "description_en": "Warm up well. Then project a route one grade above your personal maximum, with at least 3 attempts. Or just climb as usual.\nExample for a maximum of UIAA 7: a route at grade 8 (±).\nTip: Rest long enough between the attempts.",
+    "description_de": "Wärme dich gut auf. Projektiere dann eine Tour, die einen Grad über deinem persönlichen Maximum liegt, mit mindestens 3 Versuchen. Oder klettere einfach ganz normal.\nBeispiel für ein Maximum von UIAA 7: eine Tour im Grad 8 (±).\nTipp: Erhole dich zwischen den Versuchen ausreichend.",
+    "endurance_to_maximum_strength": 10,
+    "image": ""
+  }
+},
+{
+  "model": "main_app.climbingexercises",
+  "pk": 5,
+  "fields": {
+    "title_en": "Overhang climbing",
+    "title_de": "Überhangklettern",
+    "description_en": "Climb at least 5 overhanging routes. The grade does not matter.",
+    "description_de": "Klettere mindestens 5 Touren im Überhang. Der Schwierigkeitsgrad ist egal.",
+    "endurance_to_maximum_strength": 7,
+    "image": ""
+  }
+},
+{
+  "model": "main_app.climbingexercises",
+  "pk": 6,
+  "fields": {
+    "title_en": "Slab climbing",
+    "title_de": "Plattenklettern",
+    "description_en": "Climb 5 slab routes, as close as possible to your personal maximum.\nExample for a maximum of UIAA 7: grade 7 (±) if possible.",
+    "description_de": "Klettere 5 Plattentouren, möglichst nah an deinem persönlichen Maximum.\nBeispiel für ein Maximum von UIAA 7: möglichst Grad 7 (±).",
+    "endurance_to_maximum_strength": 6,
+    "image": ""
+  }
+}
+]

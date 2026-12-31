@@ -1,0 +1,5 @@
+<div class="climbing-exercise">
+    <h6>{{ instance.title }}</h6>
+    {% if instance.image %}<img class="img-fluid" src="{{ instance.image.url }}" alt="">{% endif %}
+    <p>{{ instance.description | linebreaksbr }}</p>
+</div>
