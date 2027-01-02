@@ -13,6 +13,7 @@ from main_app.models import SportsEquipment
 from main_app.models import UserSettings
 from main_app.models import Gym
 from main_app.models import SdcUser
+from django.db.models import Q
 from django.forms.models import ModelForm
 from django import forms
 from django.utils import timezone
@@ -225,8 +226,9 @@ class ClimbingDateForm(ModelForm):
         if user is None or not user.is_authenticated:
             self.fields['gym'].queryset = Gym.objects.none()
             return
-        # Only gyms whose dates the publisher sees, too.
-        self.fields['gym'].queryset = Gym.of_user(user).order_by('name')
+        # Only gyms whose dates the publisher sees, too. An edited date keeps its gym, even if the user has changed gyms.
+        self.fields['gym'].queryset = Gym.objects.filter(
+            Q(pk__in=Gym.of_user(user)) | Q(pk=self.instance.gym_id)).order_by('name')
         if self.instance.pk is None:
             self.instance.publisher_id = user.pk
             settings = user.settings

@@ -20,6 +20,7 @@
     {% endwith %}
     {% if instance.is_upcoming %}
         {% if instance.is_own %}
+            <button type="button" class="btn btn-sm btn-success" data-climbing-date="{{ instance.pk }}" data-bs-toggle="modal" data-bs-target="#publish-climbing-date-modal">{% trans 'Edit date' %}</button>
             <button type="button" class="btn btn-sm btn-danger" data-climbing-date="{{ instance.pk }}" sdc_click="deleteClimbingDate">{% trans 'Delete' %}</button>
         {% elif instance.is_joined %}
             <button type="button" class="btn btn-sm btn-secondary" data-climbing-date="{{ instance.pk }}" sdc_click="leaveClimbingDate">{% trans 'Leave' %}</button>

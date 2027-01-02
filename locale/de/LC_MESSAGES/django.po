@@ -666,3 +666,15 @@ msgstr "Trainieren und bewerten"
 
 msgid "Start the workout, follow the exercises and say how it felt. You can change your settings at any time."
 msgstr "Starte das Workout, folge den Übungen und sag, wie es war. Deine Einstellungen kannst du jederzeit ändern."
+
+msgid "Edit date"
+msgstr "Termin bearbeiten"
+
+msgid "Edit climbing date"
+msgstr "Klettertermin bearbeiten"
+
+msgid "Save"
+msgstr "Speichern"
+
+msgid "Everyone who has joined stays in and sees your changes in the calendar."
+msgstr "Alle, die mitmachen, bleiben dabei und sehen deine Änderungen im Kalender."

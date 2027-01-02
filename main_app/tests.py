@@ -1480,3 +1480,30 @@ class ClimbingDateTestCase(TransactionTestCase):
         for _ in range(3):
             self.publish(self.main).participants.add(self.user)
         self.assertEqual(count(), before)
+
+    def test_edit(self):
+        climbing_date = self.publish(self.main, self.user, date=timezone.now() + timedelta(days=1), description='Old')
+        climbing_date.participants.add(self.other)
+        self.assertIn('Edit date', self.calendar(self.user))
+        self.assertNotIn('Edit date', self.calendar(self.other))
+        # The date keeps its gym, although the user has left it.
+        User.objects.filter(pk=self.user.pk).update(main_gym=None)
+        user = User.objects.get(pk=self.user.pk)
+        html = model_socket("ClimbingDate", "edit_form", user, pk=climbing_date.pk)["html"]
+        self.assertInHTML(f'<option value="{self.main.pk}" selected>Main Gym</option>', html)
+        self.assertIn('Old', html)
+        self.assertNotIn('Foreign Gym', html)
+        self.assertTrue(model_socket("ClimbingDate", "edit_form", self.other, pk=climbing_date.pk)["is_error"])
+        answer = model_socket("ClimbingDate", "save", user, pk=climbing_date.pk,
+                              data=self.data(description='New', publisher=self.other.pk))
+        self.assertFalse(answer["is_error"], answer)
+        climbing_date.refresh_from_db()
+        self.assertEqual((climbing_date.description, climbing_date.publisher), ('New', self.user))
+        self.assertEqual(climbing_date.participants.get(), self.other)
+
+    def test_joining_keeps_an_edit(self):
+        climbing_date = self.publish(self.main)
+        edited = timezone.now() + timedelta(days=3)
+        ClimbingDate.objects.filter(pk=climbing_date.pk).update(date=edited)
+        climbing_date.set_participation(self.user, True)
+        self.assertEqual(ClimbingDate.objects.get().date, edited)

@@ -1247,7 +1247,7 @@ class ClimbingDate(models.Model, SdcModel):
     - `publisher` is always the logged-in user; only the publisher changes or deletes a date. `participants` are the
       others who joined; everyone who sees the date sees their `display_name`s.
     - `max_participants` counts the publisher, too; empty means no limit. `description` is free text of the publisher.
-    - Created in `<publish-climbing-date>`; shown, joined and deleted in `<calender-view>`.
+    - Created and edited in `<publish-climbing-date>`; shown, joined and deleted in `<calender-view>`.
     """
     objects = SdcManager()
 
@@ -1332,8 +1332,9 @@ class ClimbingDate(models.Model, SdcModel):
                     return False
                 locked.participants.add(user.pk)
         # Changed participants alone send no signal: this makes the open calendars load again. After the transaction,
-        # otherwise they would still load the old participants.
-        self.save(update_fields=['date'])
+        # otherwise they would still load the old participants. Only the publisher is saved, because it never changes:
+        # every other field could have been edited since this object was loaded.
+        self.save(update_fields=['publisher'])
         return True
 
     @classmethod

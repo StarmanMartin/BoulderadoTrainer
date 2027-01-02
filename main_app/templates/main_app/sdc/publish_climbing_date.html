@@ -4,16 +4,17 @@
     <div class="modal-dialog">
         <form class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="publish-climbing-date-title">{% trans 'Publish a climbing date' %}</h5>
+                <h5 class="modal-title" id="publish-climbing-date-title"><span class="only-publish">{% trans 'Publish a climbing date' %}</span><span class="only-edit">{% trans 'Edit climbing date' %}</span></h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{% trans 'Close' %}"></button>
             </div>
             <div class="modal-body">
-                <p>{% trans 'Everyone who has selected this gym sees the date in the calendar. You can choose from the gyms in your settings.' %}</p>
+                <p class="only-edit">{% trans 'Everyone who has joined stays in and sees your changes in the calendar.' %}</p>
+                <p class="only-publish">{% trans 'Everyone who has selected this gym sees the date in the calendar. You can choose from the gyms in your settings.' %}</p>
                 <div class="form-container"></div>
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">{% trans 'Close' %}</button>
-                <button type="submit" class="btn btn-success">{% trans 'Publish' %}</button>
+                <button type="submit" class="btn btn-success"><span class="only-publish">{% trans 'Publish' %}</span><span class="only-edit">{% trans 'Save' %}</span></button>
             </div>
         </form>
     </div>
