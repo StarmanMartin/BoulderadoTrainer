@@ -576,3 +576,93 @@ msgstr "Veröffentlicht von"
 
 msgid "Fully booked"
 msgstr "Ausgebucht"
+
+msgid "Your training plan for the next grade"
+msgstr "Dein Trainingsplan für den nächsten Grad"
+
+msgid "Tell ClimbUP!! how hard you climb and when you have time. It plans your week, at home and at the gym, and guides you through every workout."
+msgstr "Sag ClimbUP!!, wie schwer du kletterst und wann du Zeit hast. Es plant deine Woche, zu Hause und in der Halle, und führt dich durch jedes Workout."
+
+msgid "Create your plan"
+msgstr "Plan erstellen"
+
+msgid "A week could look like this"
+msgstr "So könnte eine Woche aussehen"
+
+msgid "At home"
+msgstr "Zu Hause"
+
+msgid "At the gym"
+msgstr "In der Halle"
+
+msgid "Climbing and a short workout"
+msgstr "Klettern und kurzes Workout"
+
+msgid "Rest day"
+msgstr "Ruhetag"
+
+msgid "What ClimbUP!! does for you"
+msgstr "Was ClimbUP!! für dich macht"
+
+msgid "Guides you through the workout"
+msgstr "Führt dich durchs Workout"
+
+msgid "Every exercise comes with a picture and a description. Timed exercises and breaks count down for you. If you have to stop, you can resume later."
+msgstr "Zu jeder Übung gibt es ein Bild und eine Beschreibung. Bei Übungen auf Zeit und Pausen läuft ein Countdown. Wenn du unterbrechen musst, machst du später weiter."
+
+msgid "Finds people to climb with"
+msgstr "Findet Leute zum Klettern"
+
+msgid "Publish a climbing date in one of your gyms. Everyone who has selected this gym sees it in the calendar and can join."
+msgstr "Veröffentliche einen Klettertermin in einer deiner Hallen. Alle, die diese Halle ausgewählt haben, sehen ihn im Kalender und können mitmachen."
+
+msgid "Uses what you have"
+msgstr "Nutzt, was du hast"
+
+msgid "Choose your equipment in the settings. You only get exercises you can really do with it."
+msgstr "Wähle deine Geräte in den Einstellungen. Du bekommst nur Übungen, die du damit wirklich machen kannst."
+
+msgid "Adapts to you"
+msgstr "Passt sich dir an"
+
+msgid "Rate each workout. If it is too easy or too hard twice in a row, the next ones change."
+msgstr "Bewerte jedes Workout. Ist es zweimal hintereinander zu leicht oder zu schwer, ändern sich die nächsten."
+
+msgid "Ready when you are"
+msgstr "Bereit, wenn du es bist"
+
+msgid "Unexpected free time? Choose intensity and focus, and start a spontaneous workout."
+msgstr "Plötzlich Zeit? Wähle Intensität und Schwerpunkt und starte ein spontanes Workout."
+
+msgid "Shows your progress"
+msgstr "Zeigt deinen Fortschritt"
+
+msgid "See how many workouts you finish per week and how many weeks in a row you have trained."
+msgstr "Sieh, wie viele Workouts du pro Woche schaffst und wie viele Wochen in Folge du trainiert hast."
+
+msgid "How to use it"
+msgstr "So funktioniert es"
+
+msgid "Create your account"
+msgstr "Konto erstellen"
+
+msgid "Register with your e-mail address and choose your main gym."
+msgstr "Registriere dich mit deiner E-Mail-Adresse und wähle deine Stammhalle."
+
+msgid "Describe your week"
+msgstr "Woche beschreiben"
+
+msgid "Enter your bouldering and climbing grade. For each weekday, choose home, gym, outdoor or no time."
+msgstr "Gib deinen Boulder- und Klettergrad an. Wähle für jeden Wochentag: zu Hause, Halle, draußen oder keine Zeit."
+
+msgid "Open your calendar"
+msgstr "Kalender öffnen"
+
+msgid "It shows this week and the next. Select a day to see its exercises; on climbing days you get an idea for the wall, too."
+msgstr "Er zeigt diese und die nächste Woche. Wähle einen Tag, um seine Übungen zu sehen; an Klettertagen bekommst du auch eine Idee für die Wand."
+
+msgid "Train and rate"
+msgstr "Trainieren und bewerten"
+
+msgid "Start the workout, follow the exercises and say how it felt. You can change your settings at any time."
+msgstr "Starte das Workout, folge den Übungen und sag, wie es war. Deine Einstellungen kannst du jederzeit ändern."

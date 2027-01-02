@@ -1083,6 +1083,16 @@ class TranslationCatalogTestCase(SimpleTestCase):
 
 
 class LanguageTestCase(TransactionTestCase):
+    def test_welcome_view(self):
+        url = '/sdc_view/main_app/welcome_view'
+        page = self.client.get(url, {'_method': 'content'}, headers={'accept-language': 'de'}).json()['html']
+        self.assertIn('So funktioniert es', page)
+        self.assertIn('href="/register?', page)
+        self.client.force_login(User.objects.create_user(email="welcome@example.com", password="x", account_number="w"))
+        page = self.client.get(url, {'_method': 'content'}).json()['html']
+        self.assertIn('href="/main-view"', page)
+        self.assertNotIn('href="/register?', page)
+
     def test_browser_language(self):
         for header, language in (('de-AT,de;q=0.9,en;q=0.8', 'de'), ('en-US', 'en'), ('fr', 'en')):
             page = self.client.get('/', headers={'accept-language': header}).content.decode()
