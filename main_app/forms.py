@@ -7,6 +7,7 @@ from main_app.models import ExercisePlan
 from main_app.models import ExerciseDay
 from main_app.models import ExerciseSet
 from main_app.models import Exercise
+from main_app.models import ClimbingDate
 from main_app.models import ClimbingExercises
 from main_app.models import SportsEquipment
 from main_app.models import UserSettings
@@ -14,6 +15,7 @@ from main_app.models import Gym
 from main_app.models import SdcUser
 from django.forms.models import ModelForm
 from django import forms
+from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 from django.contrib.auth.password_validation import password_validators_help_text_html, validate_password
 
@@ -27,7 +29,7 @@ class SdcUserCreationForm(ModelForm):
 
     class Meta:
         model = SdcUser
-        fields = ("email", "main_gym", "account_number")
+        fields = ("email", "display_name", "main_gym", "account_number")
         widgets = {
             "main_gym": SearchableSelect(choices=Gym),
         }
@@ -60,7 +62,7 @@ class SdcUserChangeForm(forms.ModelForm):
 
     class Meta:
         model = SdcUser
-        fields = ("email", "main_gym", "account_number")
+        fields = ("email", "display_name", "main_gym", "account_number")
         widgets = {
             "main_gym": SearchableSelect(choices=Gym),
         }
@@ -199,3 +201,53 @@ class ClimbingExercisesForm(ModelForm):
     class Meta:
         model = ClimbingExercises
         fields = "__all__"
+
+
+
+# Form Model ClimbingDate
+
+class ClimbingDateForm(ModelForm):
+    # SDC passes the user who loads or submits the form.
+    sdc_pass_user = True
+
+    class Meta:
+        model = ClimbingDate
+        # Without the publisher and the participants: the client could set other users.
+        fields = ('gym', 'date', 'boulder', 'bouldering_grade', 'climbing', 'climbing_grade', 'kidsLt6', 'kidsLt10',
+                  'kidsLt16', 'max_participants', 'description')
+        widgets = {
+            "date": forms.DateTimeInput(attrs={'type': 'datetime-local'}, format='%Y-%m-%dT%H:%M'),
+            "description": forms.Textarea(attrs={'rows': 3}),
+        }
+
+    def __init__(self, *args, user=None, **kwargs):
+        super().__init__(*args, **kwargs)
+        if user is None or not user.is_authenticated:
+            self.fields['gym'].queryset = Gym.objects.none()
+            return
+        # Only gyms whose dates the publisher sees, too.
+        self.fields['gym'].queryset = Gym.of_user(user).order_by('name')
+        if self.instance.pk is None:
+            self.instance.publisher_id = user.pk
+            settings = user.settings
+            self.initial |= {'gym': user.main_gym_id, 'boulder': settings.bouldering_grade >= 0,
+                             'bouldering_grade': settings.bouldering_grade, 'climbing': settings.climbing_grade >= 0,
+                             'climbing_grade': settings.climbing_grade}
+
+    def clean_date(self):
+        value = self.cleaned_data['date']
+        if 'date' in self.changed_data and value < timezone.now():
+            raise forms.ValidationError(_('Choose a date in the future.'))
+        return value
+
+    def clean_max_participants(self):
+        value = self.cleaned_data['max_participants']
+        if value is not None and self.instance.pk is not None and value < len(self.instance.people):
+            raise forms.ValidationError(_('More people have already joined.'))
+        return value
+
+    def clean(self):
+        data = super().clean()
+        if not data.get('boulder') and not data.get('climbing'):
+            raise forms.ValidationError(_('Choose bouldering, climbing or both.'))
+        return data

@@ -10,7 +10,10 @@
   }
 
   .calender-toolbar {
+    display: flex;
     flex: 0 0 auto;
+    flex-wrap: wrap;
+    gap: 10px;
     margin: 5px 0;
     position: sticky;
     left: 0;
@@ -95,6 +98,33 @@
     float: right;
     margin: 0 4px;
     font-weight: bold;
+  }
+
+  .climbing-date {
+    margin: 5px 0;
+    padding: 2px 6px;
+    border-left: 4px solid #0d6efd;
+    background-color: #0d6efd1a;
+    font-size: 0.875em;
+    overflow-wrap: anywhere;
+  }
+
+  .climbing-date-description {
+    margin: 4px 0;
+    font-style: italic;
+  }
+
+  .later-climbing-dates {
+    flex: 0 0 auto;
+    // Space for the page's footer, which covers the end of the calendar.
+    padding: 5px 5px 50px;
+    background-color: #fffa;
+    position: sticky;
+    left: 0;
+
+    h2 {
+      font-size: 1.25rem;
+    }
   }
 
   .row.single_open_share_requests_container {

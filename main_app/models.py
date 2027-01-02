@@ -8,7 +8,7 @@ from django.contrib.auth.models import PermissionsMixin
 from django.core.validators import MinValueValidator, MaxValueValidator
 from django.utils import timezone
 from django.utils.functional import cached_property
-from sdc_core.sdc_extentions.models import SdcModel
+from sdc_core.sdc_extentions.models import SdcManager, SdcModel
 from sdc_core.sdc_extentions.forms import AbstractSearchForm
 from django.template.loader import render_to_string
 from sdc_core.sdc_extentions.search import handle_search_form
@@ -55,6 +55,14 @@ class Gym(PublicReadOnly, models.Model, SdcModel):
                                      choices=(('color', 'Color'), ('numeric', 'Numeric'), ('name', 'Name'),
                                               ('font', 'Font Scale')))
 
+    def __str__(self):
+        return self.name
+
+    @classmethod
+    def of_user(cls, user):
+        """The main gym and the gyms selected in the settings."""
+        return cls.objects.filter(models.Q(sdcuser=user.pk) | models.Q(guests__user=user.pk)).distinct()
+
     class SearchForm(AbstractSearchForm):
         """A default search form used in the list view. You can delete it if you dont need it"""
         CHOICES = (("name", _("Name")), ("city", _("City")))
@@ -99,6 +107,7 @@ class SdcUser(AbstractBaseUser, PermissionsMixin, SdcModel):
     """
     A user account. The `email` is unique and used to log in.
     
+    - `display_name` is what others see at a `ClimbingDate`. It is optional; `public_name` never falls back to the e-mail.
     - `main_gym` is the user's gym and `account_number` the membership number there; both together are unique.
     - `is_confirmed`: the user completed the last step of the registration. `email_confirmed`: the user opened the link in
       the e-mail; a changed address has to be confirmed again. Clients cannot set either of them in a form.
@@ -108,6 +117,8 @@ class SdcUser(AbstractBaseUser, PermissionsMixin, SdcModel):
     - Created in `<register-a>`.
     """
     email = models.EmailField(_('E-mail'), unique=True)
+    display_name = models.CharField(_('Display name'), max_length=50, blank=True, default='', help_text=_(
+        'Other users see this name at climbing dates. Your e-mail address is never shown to them.'))
     account_number = models.CharField(_('Account number'), max_length=20)
 
     is_active = models.BooleanField(default=True)
@@ -121,6 +132,10 @@ class SdcUser(AbstractBaseUser, PermissionsMixin, SdcModel):
     main_gym = models.ForeignKey(Gym, null=True, on_delete=models.SET_NULL, verbose_name=_('My Gym'))
 
     objects = SdcUserManager()
+
+    @property
+    def public_name(self):
+        return self.display_name or _('No name')
 
     @property
     def is_email_confirmed(self):
@@ -285,7 +300,8 @@ class UserSettings(OwnerOnly, models.Model, SdcModel):
       -1 means that the user does not boulder or climb. The better one decides how hard the exercises are.
     - `monday` to `sunday`: `no` (no time), `home` (workout), `gym` (climbing, every other time with a short workout) or
       `outdoor` (only a climbing exercise, no workout).
-    - `equipment` is what the user owns; other exercises are not planned. `gyms` has no effect on the plan.
+    - `equipment` is what the user owns; other exercises are not planned. `gyms` has no effect on the plan, but on which
+      `ClimbingDate`s the user sees.
     - `workout_plan` and `workout_points` are calculated from grades and weekdays and cannot be edited.
     - Changing a grade, a weekday or the equipment removes the planned days from today on. They are planned again when the
       calendar is shown. Past days and days with a finished workout stay.
@@ -514,6 +530,18 @@ class UserSettings(OwnerOnly, models.Model, SdcModel):
             if any([self._create_day(day, source) for day in missing]):
                 exercise_days = load_days()
 
+        climbing_dates, later_climbing_dates = {}, []
+        published = ClimbingDate.visible_to(self.user).filter(date__date__gte=dates[0])
+        published = published.select_related('gym', 'publisher').prefetch_related('participants')
+        for climbing_date in published.order_by('date', 'pk'):
+            climbing_date.is_own = climbing_date.publisher_id == self.user.pk
+            climbing_date.is_joined = any(user.pk == self.user.pk for user in climbing_date.participants.all())
+            day = timezone.localdate(climbing_date.date)
+            if day > dates[-1]:
+                later_climbing_dates.append(climbing_date)
+            else:
+                climbing_dates.setdefault(day, []).append(climbing_date)
+
         def day_context(week_day):
             is_past = week_day < now
             exercise_day = exercise_days.get(week_day)
@@ -533,11 +561,12 @@ class UserSettings(OwnerOnly, models.Model, SdcModel):
                 'is_completed': any(plan.logs.all() for plan in plans),
                 'plans': plans,
                 'expected_day': expected_day,
+                'climbing_dates': climbing_dates.get(week_day, []),
             }
 
         days = [day_context(day) for day in dates]
         unfinished = WorkoutProgress.objects.filter(user=self.user).select_related('plan__plan').first()
-        return {'weeks': [days[:7], days[7:]], 'unfinished': unfinished}
+        return {'weeks': [days[:7], days[7:]], 'unfinished': unfinished, 'later_climbing_dates': later_climbing_dates}
 
     def save(self, *args, **kwargs):
 
@@ -1204,3 +1233,119 @@ class ExerciseElement(models.Model):
 
     class Meta:
         ordering = ["order"]
+
+
+
+class ClimbingDate(models.Model, SdcModel):
+    """
+    A date to climb together in a gym, published by a user for everyone who climbs there.
+    
+    - Users see the dates in their gyms (`SdcUser.main_gym` and `UserSettings.gyms`) and the ones they published or
+      joined.
+    - `boulder` and `climbing` say what is planned, the grades how hard. `kidsLt6` to `kidsLt16`: children of that age
+      come along.
+    - `publisher` is always the logged-in user; only the publisher changes or deletes a date. `participants` are the
+      others who joined; everyone who sees the date sees their `display_name`s.
+    - `max_participants` counts the publisher, too; empty means no limit. `description` is free text of the publisher.
+    - Created in `<publish-climbing-date>`; shown, joined and deleted in `<calender-view>`.
+    """
+    objects = SdcManager()
+
+    gym = models.ForeignKey(Gym, on_delete=models.CASCADE, verbose_name=_('Gym'))
+    date = models.DateTimeField(_('Date and time'))
+    publisher = models.ForeignKey(SdcUser, on_delete=models.CASCADE, related_name='published_climbing_dates')
+    participants = models.ManyToManyField(SdcUser, blank=True, related_name='climbing_dates')
+    max_participants = models.PositiveSmallIntegerField(
+        _('Maximum number of participants'), null=True, blank=True, validators=[MinValueValidator(2)],
+        help_text=_('Including you. Leave it empty for no limit.'))
+    description = models.TextField(_('Description'), max_length=500, blank=True, default='')
+    kidsLt6 = models.BooleanField(_("Children younger than 6"), default=False)
+    kidsLt10 = models.BooleanField(_("Children younger than 10"), default=False)
+    kidsLt16 = models.BooleanField(_("Children younger than 16"), default=False)
+
+    boulder = models.BooleanField(_("We plan to boulder"), default=True)
+    climbing = models.BooleanField(_("We plan to climb"), default=True)
+
+    bouldering_grade = models.IntegerField(_('Your Project boulder grade'), choices=FONT_GRADES_CHOICES, default=3)
+    climbing_grade = models.IntegerField(_('Your Project climbing grade'), choices=UIAA_GRADES_CHOICES, default=3)
+
+    class SearchForm(AbstractSearchForm):
+        """A default search form used in the list view. You can delete it if you dont need it"""
+        CHOICES = (("id", "Id"),)
+        PLACEHOLDER = ""
+        DEFAULT_CHOICES = CHOICES[0][0]
+        SEARCH_FIELDS = ("id",)
+
+    class SdcMeta:
+        """Meta data information needed to manage all SDC operations."""
+        edit_form = "main_app.forms.ClimbingDateForm"
+        fields = "__all__"
+        exclude = None
+        create_form = "main_app.forms.ClimbingDateForm"
+        html_list_template = "main_app/models/ClimbingDate/ClimbingDate_list.html"
+        html_detail_template = "main_app/models/ClimbingDate/ClimbingDate_details.html"
+
+    @classmethod
+    def render(cls, template_name, context=None, request=None, using=None):
+        if template_name == cls.SdcMeta.html_list_template:
+            sf = cls.SearchForm(data=context.get("filter", {}))
+            context = context | handle_search_form(context["instances"], sf,  range=10)
+        return render_to_string(template_name=template_name, context=context, request=request, using=using)
+
+    @property
+    def children_ages(self):
+        """The age limits of the children who come along."""
+        return [age for age in (6, 10, 16) if getattr(self, f'kidsLt{age}')]
+
+    @property
+    def is_upcoming(self):
+        return self.date > timezone.now()
+
+    @property
+    def people(self):
+        """The publisher and everyone who joined."""
+        return [self.publisher, *self.participants.all()]
+
+    @property
+    def is_full(self):
+        return self.max_participants is not None and len(self.people) >= self.max_participants
+
+    @classmethod
+    def joined_by(cls, user):
+        """Ids of the dates the user has joined."""
+        return cls.participants.through.objects.filter(sdcuser=user.pk).values('climbingdate')
+
+    @classmethod
+    def visible_to(cls, user):
+        return cls.objects.filter(models.Q(gym__in=Gym.of_user(user)) | models.Q(publisher=user.pk)
+                                  | models.Q(pk__in=cls.joined_by(user)))
+
+    def set_participation(self, user, join):
+        """False if there is no place left."""
+        with transaction.atomic():
+            # Locked, so that two users cannot take the last place at the same time.
+            locked = ClimbingDate.objects.select_for_update().get(pk=self.pk)
+            if not join:
+                locked.participants.remove(user.pk)
+            elif not locked.participants.filter(pk=user.pk).exists():
+                if locked.is_full:
+                    return False
+                locked.participants.add(user.pk)
+        # Changed participants alone send no signal: this makes the open calendars load again. After the transaction,
+        # otherwise they would still load the old participants.
+        self.save(update_fields=['date'])
+        return True
+
+    @classmethod
+    def is_authorised(cls, user, action, obj):
+        return user.is_authenticated
+
+    @classmethod
+    def get_queryset(cls, user, action, obj):
+        if user.is_superuser:
+            return cls.objects.all()
+        if not user.is_authenticated:
+            return cls.objects.none()
+        if action in EDIT_ACTIONS + ('named_form', 'delete'):
+            return cls.objects.filter(publisher=user.pk)
+        return cls.visible_to(user)

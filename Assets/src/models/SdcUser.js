@@ -69,6 +69,32 @@ export default class SdcUser extends SdcModel {
         "remote_field": "user",
         "reverse_relation": true
       },
+      "published_climbing_dates": {
+        "type": "ForeignKey",
+        "required": false,
+        "max_length": null,
+        "is_relation": true,
+        "many_to_many": false,
+        "one_to_many": true,
+        "many_to_one": false,
+        "one_to_one": false,
+        "related_model": "ClimbingDate",
+        "remote_field": "publisher",
+        "reverse_relation": true
+      },
+      "climbing_dates": {
+        "type": "ManyToManyField",
+        "required": false,
+        "max_length": null,
+        "is_relation": true,
+        "many_to_many": true,
+        "one_to_many": false,
+        "many_to_one": false,
+        "one_to_one": false,
+        "related_model": "ClimbingDate",
+        "remote_field": "participants",
+        "reverse_relation": true
+      },
       "sdc_api_tokens": {
         "type": "ForeignKey",
         "required": false,
@@ -125,6 +151,19 @@ export default class SdcUser extends SdcModel {
         "type": "CharField",
         "required": true,
         "max_length": 254,
+        "is_relation": false,
+        "many_to_many": null,
+        "one_to_many": null,
+        "many_to_one": null,
+        "one_to_one": null,
+        "related_model": null,
+        "remote_field": null,
+        "reverse_relation": false
+      },
+      "display_name": {
+        "type": "CharField",
+        "required": false,
+        "max_length": 50,
         "is_relation": false,
         "many_to_many": null,
         "one_to_many": null,
@@ -253,12 +292,17 @@ export default class SdcUser extends SdcModel {
     this._toManyFields.push([this._workout_logs, 'user']);
     this._workout_progress = new SdcQuerySet('WorkoutProgress', { user: this.id });
     this._toManyFields.push([this._workout_progress, 'user']);
+    this._published_climbing_dates = new SdcQuerySet('ClimbingDate', { publisher: this.id });
+    this._toManyFields.push([this._published_climbing_dates, 'publisher']);
+    this._climbing_dates = new SdcQuerySet('ClimbingDate', { participants: this.id });
+    this._toManyFields.push([this._climbing_dates, 'participants']);
     this._sdc_api_tokens = new SdcQuerySet('ApiToken', { user: this.id });
     this._toManyFields.push([this._sdc_api_tokens, 'user']);
     this._id = null;
     this._last_login = null;
     this._is_superuser = null;
     this._email = null;
+    this._display_name = null;
     this._account_number = null;
     this._is_active = null;
     this._is_staff = null;
@@ -295,6 +339,14 @@ export default class SdcUser extends SdcModel {
     this.workout_progress = data.workout_progress || [];
     } catch {} 
     try {
+    this.published_climbing_dates.setFilter({ publisher:  data.id });
+    this.published_climbing_dates = data.published_climbing_dates || [];
+    } catch {} 
+    try {
+    this.climbing_dates.setFilter({ participants:  data.id });
+    this.climbing_dates = data.climbing_dates || [];
+    } catch {} 
+    try {
     this.sdc_api_tokens.setFilter({ user:  data.id });
     this.sdc_api_tokens = data.sdc_api_tokens || [];
     } catch {} 
@@ -309,6 +361,9 @@ export default class SdcUser extends SdcModel {
     } catch {} 
     try {
       this.email = data.email ?? null;
+    } catch {} 
+    try {
+      this.display_name = data.display_name ?? null;
     } catch {} 
     try {
       this.account_number = data.account_number ?? null;
@@ -363,6 +418,16 @@ export default class SdcUser extends SdcModel {
     this._updateForm('workout_progress');
   }
 
+  set published_climbing_dates(value){
+    this.setpublished_climbing_dates(value);
+    this._updateForm('published_climbing_dates');
+  }
+
+  set climbing_dates(value){
+    this.setclimbing_dates(value);
+    this._updateForm('climbing_dates');
+  }
+
   set sdc_api_tokens(value){
     this.setsdc_api_tokens(value);
     this._updateForm('sdc_api_tokens');
@@ -386,6 +451,11 @@ export default class SdcUser extends SdcModel {
   set email(value){
     this.setemail(value);
     this._updateForm('email');
+  }
+
+  set display_name(value){
+    this.setdisplay_name(value);
+    this._updateForm('display_name');
   }
 
   set account_number(value){
@@ -454,6 +524,16 @@ export default class SdcUser extends SdcModel {
     this._workout_progress.setIds(this.parseValue(value, SdcUser.fields.workout_progress));
   }
 
+  setpublished_climbing_dates(value){
+    this.validate(value, SdcUser.fields.published_climbing_dates);
+    this._published_climbing_dates.setIds(this.parseValue(value, SdcUser.fields.published_climbing_dates));
+  }
+
+  setclimbing_dates(value){
+    this.validate(value, SdcUser.fields.climbing_dates);
+    this._climbing_dates.setIds(this.parseValue(value, SdcUser.fields.climbing_dates));
+  }
+
   setsdc_api_tokens(value){
     this.validate(value, SdcUser.fields.sdc_api_tokens);
     this._sdc_api_tokens.setIds(this.parseValue(value, SdcUser.fields.sdc_api_tokens));
@@ -478,6 +558,11 @@ export default class SdcUser extends SdcModel {
   setemail(value){
     this.validate(value, SdcUser.fields.email);
     this._email = this.parseValue(value, SdcUser.fields.email);
+  }
+
+  setdisplay_name(value){
+    this.validate(value, SdcUser.fields.display_name);
+    this._display_name = this.parseValue(value, SdcUser.fields.display_name);
   }
 
   setaccount_number(value){
@@ -541,6 +626,14 @@ export default class SdcUser extends SdcModel {
     return this._workout_progress;
   }
 
+  get published_climbing_dates(){
+    return this._published_climbing_dates;
+  }
+
+  get climbing_dates(){
+    return this._climbing_dates;
+  }
+
   get sdc_api_tokens(){
     return this._sdc_api_tokens;
   }
@@ -559,6 +652,10 @@ export default class SdcUser extends SdcModel {
 
   get email(){
     return this._email;
+  }
+
+  get display_name(){
+    return this._display_name;
   }
 
   get account_number(){

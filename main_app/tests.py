@@ -22,7 +22,7 @@ from django.utils.translation import trans_real
 from .forms import SdcUserChangeForm, SdcUserCreationForm, SdcUserPasswordForm, UserSettingsForm
 from .management.commands.pattern_seed import fill_pattern
 from .management.commands.test_seed import fill_gyms
-from .models import SdcUser as User, ClimbingExercises, Gym, UserSettings, ExerciseDay, ExercisePlan, ExerciseSet, FONT_GRADES_CHOICES, MAX_POINTS, \
+from .models import SdcUser as User, ClimbingDate, ClimbingExercises, Gym, UserSettings, ExerciseDay, ExercisePlan, ExerciseSet, FONT_GRADES_CHOICES, MAX_POINTS, \
     FONT_GRADES, SportsEquipment, WorkoutLog, WorkoutPattern, WorkoutProgress, WorkoutSource, Exercise
 from django.utils import timezone
 
@@ -1159,7 +1159,7 @@ class CalendarTestCase(TestCase):
         with CaptureQueriesContext(connection) as first:
             page = self.render_calendar()
         self.assertLess(len(first), 200)
-        with self.assertNumQueries(6):
+        with self.assertNumQueries(7):
             self.assertEqual(self.render_calendar(), page)
         plan = ExercisePlan.objects.first()
         self.assertIn(str(plan), page)
@@ -1296,3 +1296,177 @@ class CalendarTestCase(TestCase):
             self.assertEqual(answer.status_code, 200)
         log = WorkoutLog.objects.get()
         self.assertEqual((log.user, log.plan, log.rating), (self.user, None, 0))
+
+
+class ClimbingDateTestCase(TransactionTestCase):
+    """The model sockets need committed data."""
+
+    def setUp(self):
+        fill_pattern()
+        self.main, self.selected, self.foreign = [
+            Gym.objects.create(name=name, url="http://example.com", street="s", city="c", postal_code="1", country="d")
+            for name in ("Main Gym", "Selected Gym", "Foreign Gym")]
+        self.user, self.other = [
+            User.objects.create_user(email=f"{name}@example.com", password="x", account_number=name, main_gym=gym,
+                                     is_confirmed=True)
+            for name, gym in (("user", self.main), ("other", self.foreign))]
+        self.user.settings.gyms.add(self.selected)
+
+    def publish(self, gym, publisher=None, **changes):
+        return ClimbingDate.objects.create(**{'gym': gym, 'publisher': publisher or self.other,
+                                              'date': timezone.now(), **changes})
+
+    def calendar(self, user):
+        return UserSettings.render(UserSettings.SdcMeta.html_detail_template,
+                                   {'instance': UserSettings.objects.get(user=user)})
+
+    def data(self, **changes):
+        date_ = timezone.localtime() + timedelta(days=1)
+        return {'gym': self.main.pk, 'date': date_.strftime('%Y-%m-%dT%H:%M'), 'boulder': True, 'climbing': False,
+                'bouldering_grade': 5, 'climbing_grade': 5, **changes}
+
+    def test_calendar_shows_dates_in_the_users_gyms(self):
+        for gym in (self.main, self.selected, self.foreign):
+            self.publish(gym)
+        page = self.calendar(self.user)
+        self.assertEqual([gym.name in page for gym in (self.main, self.selected, self.foreign)], [True, True, False])
+        # Without a gym there are only the own dates.
+        User.objects.filter(pk=self.other.pk).update(main_gym=None)
+        self.publish(self.main, self.user)
+        self.assertEqual(self.calendar(self.other).count('class="climbing-date"'), 3)
+        self.assertEqual(ClimbingDate.visible_to(self.user).count(), 3)
+
+    def test_gym_is_main_and_selected(self):
+        self.user.settings.gyms.add(self.main)
+        self.publish(self.main)
+        self.assertEqual(self.calendar(self.user).count('class="climbing-date"'), 1)
+
+    def test_later_and_past_dates(self):
+        self.publish(self.main, date=timezone.now() - timedelta(days=8))
+        self.assertNotIn('class="climbing-date"', self.calendar(self.user))
+        self.assertNotIn('later-climbing-dates', self.calendar(self.user))
+        self.publish(self.main, date=timezone.now() + timedelta(days=30))
+        self.assertIn('later-climbing-dates', self.calendar(self.user))
+
+    def test_publish(self):
+        answer = model_socket("ClimbingDate", "create", self.user, data=self.data(
+            publisher=self.other.pk, participants=[self.other.pk]))
+        self.assertFalse(answer["is_error"], answer)
+        # A user can publish several dates, but not in the name of others.
+        self.assertFalse(model_socket("ClimbingDate", "create", self.user, data=self.data())["is_error"])
+        self.assertEqual([(d.publisher, d.participants.count()) for d in ClimbingDate.objects.all()],
+                         [(self.user, 0)] * 2)
+
+    def test_publish_refused(self):
+        past = (timezone.localtime() - timedelta(hours=1)).strftime('%Y-%m-%dT%H:%M')
+        for changes in ({'gym': self.foreign.pk}, {'date': past}, {'date': ''}, {'boulder': False}):
+            with self.subTest(changes):
+                self.assertTrue(model_socket("ClimbingDate", "create", self.user, data=self.data(**changes))["is_error"])
+        self.assertTrue(model_socket("ClimbingDate", "create", data=self.data())["is_error"])
+        self.assertFalse(ClimbingDate.objects.exists())
+
+    def test_form_suggests_gym_and_grades(self):
+        UserSettings.objects.filter(user=self.user).update(bouldering_grade=7, climbing_grade=-1)
+        html = model_socket("ClimbingDate", "create_form", User.objects.get(pk=self.user.pk))["html"]
+        self.assertInHTML(f'<option value="{self.main.pk}" selected>Main Gym</option>', html)
+        self.assertInHTML('<option value="7" selected>5C</option>', html)
+        self.assertIn('Selected Gym', html)
+        self.assertNotIn('Foreign Gym', html)
+
+    def test_only_the_publisher_changes_a_date(self):
+        climbing_date = self.publish(self.main)
+        self.assertEqual(json.loads(model_socket("ClimbingDate", "load", self.user)["args"]["data"])[0]["pk"],
+                         climbing_date.pk)
+        model_socket("ClimbingDate", "delete", self.user, pk=climbing_date.pk)
+        self.assertTrue(model_socket("ClimbingDate", "save", self.user, pk=climbing_date.pk, data=self.data())["is_error"])
+        self.assertTrue(ClimbingDate.objects.filter(pk=climbing_date.pk, gym=self.main, boulder=True).exists())
+        model_socket("ClimbingDate", "delete", self.other, pk=climbing_date.pk)
+        self.assertFalse(ClimbingDate.objects.exists())
+
+    def call(self, name, user, climbing_date, **data):
+        self.client.force_login(user)
+        return self.client.post("/sdc_view/main_app/calender_view", {
+            "_method": "sdc_server_call", "_sdc_func_name": name,
+            "data": json.dumps({"climbing_date": climbing_date.pk, **data})}).status_code
+
+    def test_join_and_leave(self):
+        climbing_date = self.publish(self.main, date=timezone.now() + timedelta(hours=1))
+        self.assertIn('joinClimbingDate', self.calendar(self.user))
+        for _ in range(2):
+            self.assertEqual(self.call('join_climbing_date', self.user, climbing_date, join=True), 200)
+        page = self.calendar(self.user)
+        self.assertIn('Participants (2)', page)
+        self.assertIn('leaveClimbingDate', page)
+        # Joined dates stay visible without the gym.
+        User.objects.filter(pk=self.user.pk).update(main_gym=None)
+        self.assertIn('leaveClimbingDate', self.calendar(self.user))
+        self.assertEqual(self.call('join_climbing_date', self.user, climbing_date, join=False), 200)
+        self.assertFalse(climbing_date.participants.exists())
+        self.assertNotIn('class="climbing-date"', self.calendar(self.user))
+
+    def test_join_refused(self):
+        tomorrow = timezone.now() + timedelta(days=1)
+        for climbing_date in (self.publish(self.foreign, date=tomorrow), self.publish(self.main, self.user, date=tomorrow),
+                              self.publish(self.main, date=timezone.now() - timedelta(minutes=1))):
+            self.assertEqual(self.call('join_climbing_date', self.user, climbing_date, join=True), 403)
+            self.assertFalse(climbing_date.participants.exists())
+
+    def test_delete(self):
+        climbing_date = self.publish(self.main, self.user, date=timezone.now() + timedelta(days=1))
+        climbing_date.participants.add(self.other)
+        self.assertIn('deleteClimbingDate', self.calendar(self.user))
+        self.assertNotIn('deleteClimbingDate', self.calendar(self.other))
+        self.assertEqual(self.call('delete_climbing_date', self.other, climbing_date), 403)
+        self.assertEqual(self.call('delete_climbing_date', self.user, climbing_date), 200)
+        self.assertFalse(ClimbingDate.objects.exists())
+
+    def test_names_instead_of_emails(self):
+        User.objects.filter(pk=self.other.pk).update(display_name='<b>Ben</b>')
+        climbing_date = self.publish(self.main, description='Bring a rope\n<script>')
+        climbing_date.participants.add(self.user)
+        page = self.calendar(self.user)
+        self.assertRegex(page, r'Participants \(2\):\s+&lt;b&gt;Ben&lt;/b&gt;, No name<')
+        self.assertIn('Bring a rope<br>&lt;script&gt;', page)
+        self.assertNotIn('@example.com', page)
+
+    def test_maximum_number_of_participants(self):
+        third = User.objects.create_user(email="third@example.com", password="x", account_number="third",
+                                         main_gym=self.main, is_confirmed=True)
+        climbing_date = self.publish(self.main, date=timezone.now() + timedelta(days=1), max_participants=2)
+        self.assertIn('joinClimbingDate', self.calendar(third))
+        for _ in range(2):
+            self.assertEqual(self.call('join_climbing_date', self.user, climbing_date, join=True), 200)
+        self.assertEqual(self.call('join_climbing_date', third, climbing_date, join=True), 403)
+        self.assertEqual(climbing_date.participants.get(), self.user)
+        page = self.calendar(third)
+        self.assertIn('Participants (2/2)', page)
+        self.assertIn('Fully booked', page)
+        self.assertNotIn('joinClimbingDate', page)
+        self.assertIn('leaveClimbingDate', self.calendar(self.user))
+        self.call('join_climbing_date', self.user, climbing_date, join=False)
+        self.assertEqual(self.call('join_climbing_date', third, climbing_date, join=True), 200)
+
+    def test_maximum_in_the_form(self):
+        for value, is_error in ((1, True), (2, False), ('', False)):
+            answer = model_socket("ClimbingDate", "create", self.user, data=self.data(max_participants=value))
+            self.assertEqual(answer["is_error"], is_error, value)
+        climbing_date = ClimbingDate.objects.first()
+        climbing_date.participants.add(self.other, User.objects.create_user(
+            email="third@example.com", password="x", account_number="third"))
+        for value, is_error in ((2, True), (3, False)):
+            answer = model_socket("ClimbingDate", "save", self.user, pk=climbing_date.pk,
+                                  data=self.data(max_participants=value))
+            self.assertEqual(answer["is_error"], is_error, value)
+
+    def test_queries_do_not_grow_with_the_dates(self):
+        def count():
+            with CaptureQueriesContext(connection) as queries:
+                self.calendar(self.user)
+            return len(queries)
+
+        self.publish(self.main).participants.add(self.user)
+        count()
+        before = count()
+        for _ in range(3):
+            self.publish(self.main).participants.add(self.user)
+        self.assertEqual(count(), before)

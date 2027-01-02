@@ -4,6 +4,7 @@
 <div class="calender-super-container">
     <div class="calender-toolbar">
         <button type="button" class="btn btn-success" data-bs-toggle="modal" data-bs-target="#run-now-modal">{% trans 'Run now' %}</button>
+        <button type="button" class="btn btn-success" data-bs-toggle="modal" data-bs-target="#publish-climbing-date-modal">{% trans 'Publish date' %}</button>
     </div>
     {% if unfinished %}
         <div class="alert alert-info resume-workout">
@@ -39,10 +40,21 @@
                         </button>
 
                     {% endif %}
+                    {% for climbing_date in day_plan.climbing_dates %}
+                        {% include 'main_app/models/ClimbingDate/ClimbingDate_details.html' with instance=climbing_date %}
+                    {% endfor %}
                 </div>
             {% endfor %}
         </div>
     {% endfor %}
+    {% if later_climbing_dates %}
+        <div class="later-climbing-dates">
+            <h2>{% trans 'Later climbing dates' %}</h2>
+            {% for climbing_date in later_climbing_dates %}
+                {% include 'main_app/models/ClimbingDate/ClimbingDate_details.html' with instance=climbing_date show_day=True %}
+            {% endfor %}
+        </div>
+    {% endif %}
 </div>
 
 <div class="modal fade" id="show-day-plan-model" tabindex="-1"

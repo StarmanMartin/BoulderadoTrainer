@@ -5,6 +5,7 @@ from . import sdc_views
 
 urlpatterns = [
     # scd view below
+    path('publish_climbing_date', sdc_views.PublishClimbingDate.as_view(), name='scd_view_main_app_publish_climbing_date'),
     path('run_now', sdc_views.RunNow.as_view(), name='scd_view_main_app_run_now'),
     path('run_workout/<int:workout>', sdc_views.RunWorkout.as_view(), name='scd_view_main_app_run_workout'),
     path('settings_editor', sdc_views.SettingsEditor.as_view(), name='scd_view_main_app_settings_editor'),

@@ -1,0 +1,32 @@
+{% load i18n %}
+<div class="climbing-date">
+    <b>{% if show_day %}{{ instance.date|date }}, {% endif %}{{ instance.date|time:'H:i' }} {{ instance.gym.name }}</b>
+    {% if instance.boulder %}
+        <div>{% trans 'Bouldering' %}{% if instance.bouldering_grade >= 0 %}: {{ instance.get_bouldering_grade_display }}{% endif %}</div>
+    {% endif %}
+    {% if instance.climbing %}
+        <div>{% trans 'Climbing' %}{% if instance.climbing_grade >= 0 %}: {{ instance.get_climbing_grade_display }}{% endif %}</div>
+    {% endif %}
+    {% if instance.children_ages %}
+        <div>{% trans 'Children younger than' %} {{ instance.children_ages|join:', ' }}</div>
+    {% endif %}
+    {% if instance.description %}
+        <p class="climbing-date-description">{{ instance.description|linebreaksbr }}</p>
+    {% endif %}
+    <div>{% trans 'Published by' %}: {{ instance.publisher.public_name }}</div>
+    {% with people=instance.people %}
+        <div>{% trans 'Participants' %} ({{ people|length }}{% if instance.max_participants %}/{{ instance.max_participants }}{% endif %}):
+            {% for user in people %}{{ user.public_name }}{% if not forloop.last %}, {% endif %}{% endfor %}</div>
+    {% endwith %}
+    {% if instance.is_upcoming %}
+        {% if instance.is_own %}
+            <button type="button" class="btn btn-sm btn-danger" data-climbing-date="{{ instance.pk }}" sdc_click="deleteClimbingDate">{% trans 'Delete' %}</button>
+        {% elif instance.is_joined %}
+            <button type="button" class="btn btn-sm btn-secondary" data-climbing-date="{{ instance.pk }}" sdc_click="leaveClimbingDate">{% trans 'Leave' %}</button>
+        {% elif instance.is_full %}
+            <b>{% trans 'Fully booked' %}</b>
+        {% else %}
+            <button type="button" class="btn btn-sm btn-success" data-climbing-date="{{ instance.pk }}" sdc_click="joinClimbingDate">{% trans 'Join' %}</button>
+        {% endif %}
+    {% endif %}
+</div>

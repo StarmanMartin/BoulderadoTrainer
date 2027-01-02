@@ -492,3 +492,87 @@ msgid "<b>%(counter)s</b> workout"
 msgid_plural "<b>%(counter)s</b> workouts"
 msgstr[0] "<b>%(counter)s</b> Workout"
 msgstr[1] "<b>%(counter)s</b> Workouts"
+
+msgid "Date and time"
+msgstr "Datum und Uhrzeit"
+
+msgid "Children younger than 6"
+msgstr "Kinder unter 6"
+
+msgid "Children younger than 10"
+msgstr "Kinder unter 10"
+
+msgid "Children younger than 16"
+msgstr "Kinder unter 16"
+
+msgid "Children younger than"
+msgstr "Kinder unter"
+
+msgid "We plan to boulder"
+msgstr "Wir wollen bouldern"
+
+msgid "We plan to climb"
+msgstr "Wir wollen klettern"
+
+msgid "Bouldering"
+msgstr "Bouldern"
+
+msgid "Climbing"
+msgstr "Klettern"
+
+msgid "Publish date"
+msgstr "Termin veröffentlichen"
+
+msgid "Publish a climbing date"
+msgstr "Klettertermin veröffentlichen"
+
+msgid "Publish"
+msgstr "Veröffentlichen"
+
+msgid "Everyone who has selected this gym sees the date in the calendar. You can choose from the gyms in your settings."
+msgstr "Alle, die diese Halle ausgewählt haben, sehen den Termin im Kalender. Du kannst aus den Hallen in deinen Einstellungen wählen."
+
+msgid "Later climbing dates"
+msgstr "Spätere Klettertermine"
+
+msgid "Choose a date in the future."
+msgstr "Wähle einen Termin in der Zukunft."
+
+msgid "Choose bouldering, climbing or both."
+msgstr "Wähle Bouldern, Klettern oder beides."
+
+msgid "Participants"
+msgstr "Teilnehmende"
+
+msgid "Join"
+msgstr "Mitmachen"
+
+msgid "Leave"
+msgstr "Absagen"
+
+msgid "Delete"
+msgstr "Löschen"
+
+msgid "Display name"
+msgstr "Anzeigename"
+
+msgid "Other users see this name at climbing dates. Your e-mail address is never shown to them."
+msgstr "Diesen Namen sehen andere bei Kletterterminen. Deine E-Mail-Adresse wird ihnen nie gezeigt."
+
+msgid "No name"
+msgstr "Ohne Namen"
+
+msgid "Maximum number of participants"
+msgstr "Maximale Teilnehmerzahl"
+
+msgid "Including you. Leave it empty for no limit."
+msgstr "Dich eingeschlossen. Lass das Feld leer, wenn es keine Grenze gibt."
+
+msgid "More people have already joined."
+msgstr "Es machen schon mehr Personen mit."
+
+msgid "Published by"
+msgstr "Veröffentlicht von"
+
+msgid "Fully booked"
+msgstr "Ausgebucht"

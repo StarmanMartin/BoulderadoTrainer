@@ -5,7 +5,7 @@ from django.utils import timezone
 from sdc_core.sdc_extentions.views import SDCView, SdcLoginRequiredMixin
 from django.shortcuts import render
 
-from main_app.models import UserSettings, ExerciseDay, ExercisePlan, WorkoutLog, WorkoutProgress
+from main_app.models import ClimbingDate, UserSettings, ExerciseDay, ExercisePlan, WorkoutLog, WorkoutProgress
 from main_app.options import STRAIN, WORKOUT_RATING
 
 
@@ -55,6 +55,30 @@ class MainView(SdcLoginRequiredMixin, SDCView):
 
 class CalenderView(SdcLoginRequiredMixin, SDCView):
     template_name='main_app/sdc/calender_view.html'
+
+    @staticmethod
+    def _user_and_date(channel, climbing_date):
+        user = channel.user if hasattr(channel, 'user') else channel.scope['user']
+        if not user.is_authenticated or not RunWorkout._is_number(climbing_date):
+            raise PermissionDenied
+        found = ClimbingDate.visible_to(user).filter(pk=climbing_date).first()
+        if found is None or not found.is_upcoming:
+            raise PermissionDenied
+        return user, found
+
+    def join_climbing_date(self, channel, climbing_date, join, **kwargs):
+        """The user joins the date of somebody else or leaves it again."""
+        user, climbing_date = self._user_and_date(channel, climbing_date)
+        if climbing_date.publisher_id == user.pk or not isinstance(join, bool):
+            raise PermissionDenied
+        if not climbing_date.set_participation(user, join):
+            raise PermissionDenied
+
+    def delete_climbing_date(self, channel, climbing_date, **kwargs):
+        user, climbing_date = self._user_and_date(channel, climbing_date)
+        if climbing_date.publisher_id != user.pk:
+            raise PermissionDenied
+        climbing_date.delete()
 
     def get_content(self, request, *args, **kwargs):
         return render(request, self.template_name)
@@ -156,3 +180,10 @@ class RunNow(SdcLoginRequiredMixin, SDCView):
 
     def get_content(self, request, *args, **kwargs):
         return render(request, self.template_name, {**request.user.settings.spontaneous_defaults(), 'strains': STRAIN})
+
+
+class PublishClimbingDate(SdcLoginRequiredMixin, SDCView):
+    template_name='main_app/sdc/publish_climbing_date.html'
+
+    def get_content(self, request, *args, **kwargs):
+        return render(request, self.template_name)

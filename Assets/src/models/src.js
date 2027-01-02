@@ -1,3 +1,4 @@
+import ClimbingDate from './ClimbingDate.js';
 import ExerciseSet from './ExerciseSet.js';
 import ExercisePlan from './ExercisePlan.js';
 import Exercise from './Exercise.js';
@@ -20,3 +21,4 @@ registerModel("ExerciseDay", ExerciseDay);
 registerModel("Exercise", Exercise);
 registerModel("ExercisePlan", ExercisePlan);
 registerModel("ExerciseSet", ExerciseSet);
+registerModel("ClimbingDate", ClimbingDate);

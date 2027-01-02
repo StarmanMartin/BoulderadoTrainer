@@ -1,0 +1,20 @@
+{% load i18n %}
+
+<div class="modal fade" id="publish-climbing-date-modal" tabindex="-1" aria-labelledby="publish-climbing-date-title" aria-hidden="true">
+    <div class="modal-dialog">
+        <form class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="publish-climbing-date-title">{% trans 'Publish a climbing date' %}</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{% trans 'Close' %}"></button>
+            </div>
+            <div class="modal-body">
+                <p>{% trans 'Everyone who has selected this gym sees the date in the calendar. You can choose from the gyms in your settings.' %}</p>
+                <div class="form-container"></div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">{% trans 'Close' %}</button>
+                <button type="submit" class="btn btn-success">{% trans 'Publish' %}</button>
+            </div>
+        </form>
+    </div>
+</div>

@@ -43,7 +43,43 @@ class CalenderViewController extends AbstractSDC {
 
   onLoad($html) {
     this.model = sdcUser.user.settings;
+    this._followClimbingDates();
     return super.onLoad($html);
+  }
+
+  /**
+   * Shows dates that are published, changed or deleted while the calendar is open. The server only sends the ones in
+   * the user's gyms.
+   */
+  _followClimbingDates() {
+    const climbingDates = this.querySet('ClimbingDate', {date__gte: new Date().toISOString()});
+    const update = () => this._updateView().then(() => this.on_update());
+    climbingDates.onCreate = climbingDates.onUpdate = climbingDates.onDelete = update;
+    climbingDates.load().catch(() => null); // The model socket reports the error.
+  }
+
+  joinClimbingDate($btn) {
+    return this._changeClimbingDate($btn, 'join_climbing_date', {join: true});
+  }
+
+  leaveClimbingDate($btn) {
+    return this._changeClimbingDate($btn, 'join_climbing_date', {join: false});
+  }
+
+  deleteClimbingDate($btn) {
+    if (window.confirm(gettext('Delete this climbing date for everyone?'))) {
+      return this._changeClimbingDate($btn, 'delete_climbing_date');
+    }
+  }
+
+  /**
+   * The server tells all open calendars about the change, this one, too (see _followClimbingDates).
+   */
+  _changeClimbingDate($btn, method, args = {}) {
+    $btn.prop('disabled', true);
+    return this.serverCall(method, {climbing_date: $btn.data('climbing-date'), ...args}).catch(() => {
+      trigger('pushErrorMsg', gettext('Climbing date'), gettext('The climbing date could not be changed.'));
+    }).then(() => $btn.prop('disabled', false));
   }
 
 

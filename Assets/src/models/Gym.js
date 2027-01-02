@@ -30,6 +30,19 @@ export default class Gym extends SdcModel {
         "remote_field": "gyms",
         "reverse_relation": true
       },
+      "climbingdate_set": {
+        "type": "ForeignKey",
+        "required": false,
+        "max_length": null,
+        "is_relation": true,
+        "many_to_many": false,
+        "one_to_many": true,
+        "many_to_one": false,
+        "one_to_one": false,
+        "related_model": "ClimbingDate",
+        "remote_field": "gym",
+        "reverse_relation": true
+      },
       "id": {
         "type": "BigAutoField",
         "required": false,
@@ -195,6 +208,8 @@ export default class Gym extends SdcModel {
     this._toManyFields.push([this._sdcuser_set, 'main_gym']);
     this._guests = new SdcQuerySet('UserSettings', { gyms: this.id });
     this._toManyFields.push([this._guests, 'gyms']);
+    this._climbingdate_set = new SdcQuerySet('ClimbingDate', { gym: this.id });
+    this._toManyFields.push([this._climbingdate_set, 'gym']);
     this._id = null;
     this._name = null;
     this._url = null;
@@ -219,6 +234,10 @@ export default class Gym extends SdcModel {
     try {
     this.guests.setFilter({ gyms:  data.id });
     this.guests = data.guests || [];
+    } catch {} 
+    try {
+    this.climbingdate_set.setFilter({ gym:  data.id });
+    this.climbingdate_set = data.climbingdate_set || [];
     } catch {} 
     try {
       this.id = data.id ?? null;
@@ -266,6 +285,11 @@ export default class Gym extends SdcModel {
   set guests(value){
     this.setguests(value);
     this._updateForm('guests');
+  }
+
+  set climbingdate_set(value){
+    this.setclimbingdate_set(value);
+    this._updateForm('climbingdate_set');
   }
 
   set id(value){
@@ -339,6 +363,11 @@ export default class Gym extends SdcModel {
     this._guests.setIds(this.parseValue(value, Gym.fields.guests));
   }
 
+  setclimbingdate_set(value){
+    this.validate(value, Gym.fields.climbingdate_set);
+    this._climbingdate_set.setIds(this.parseValue(value, Gym.fields.climbingdate_set));
+  }
+
   setid(value){
     this.validate(value, Gym.fields.id);
     this._toManyFields.forEach(([x, fn]) => x.setFilter({[fn]: value}));
@@ -407,6 +436,10 @@ export default class Gym extends SdcModel {
 
   get guests(){
     return this._guests;
+  }
+
+  get climbingdate_set(){
+    return this._climbingdate_set;
   }
 
   get id(){

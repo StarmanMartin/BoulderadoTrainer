@@ -1,3 +1,4 @@
+import {} from "./controller/publish_climbing_date/publish_climbing_date.js";
 import {} from "./controller/run_now/run_now.js";
 import {} from "./controller/run_workout/run_workout.js";
 import {} from "./controller/settings_editor/settings_editor.js";

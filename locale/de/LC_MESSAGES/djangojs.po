@@ -42,3 +42,12 @@ msgstr "Suchen und auswählen …"
 
 msgid "The workout could not be created."
 msgstr "Das Workout konnte nicht erstellt werden."
+
+msgid "Delete this climbing date for everyone?"
+msgstr "Diesen Klettertermin für alle löschen?"
+
+msgid "Climbing date"
+msgstr "Klettertermin"
+
+msgid "The climbing date could not be changed."
+msgstr "Der Klettertermin konnte nicht geändert werden."
