@@ -44,9 +44,13 @@ body {
         a {
           margin: 5px;
         }
+        [sdc-logout] .btn {
+              margin-top: 34px;
+        }
       }
     }
 
+    z-index: 10;
     background-image: url("img/climbup.webp");
     background-size: cover;
     display:block;
