@@ -107,11 +107,11 @@ Dates are in `Europe/Berlin`: use `timezone.localdate()`, not `timezone.now().da
 
 ## Exercise seed data
 
-`main_app/fixtures/Exercise.json` is the only source for exercises: a `dumpdata` snapshot of 62 exercises (42 main, 11 of them with a kettlebell; 20 cooldown stretches) and the equipment they need, with images in `main_app/fixtures/media/exercises/`. To change exercises, edit them in the DB (e.g. via admin) and run `create_exercise_seed`. The required equipment comes first in the file and is identified by name and weight instead of pk, so `loaddata` creates it if it is missing and keeps the image of existing equipment. Walls, doorways and chairs count as always available.
+`main_app/fixtures/Exercise.json` is the only source for exercises: a `dumpdata` snapshot of 189 exercises (154 main, 121 of them the 11 kettlebell exercises in 11 weights; 20 cooldown stretches; 15 mobility exercises only for the warmup) and the equipment they need, with images in `main_app/fixtures/media/exercises/`. To change exercises, edit them in the DB (e.g. via admin) and run `create_exercise_seed`. The required equipment comes first in the file and is identified by name and weight instead of pk, so `loaddata` creates it if it is missing and keeps the image of existing equipment. Walls, doorways and chairs count as always available.
 
 `main_app/fixtures/ClimbingExercises.json` holds the climbing exercises for climbing days (images, if any, in `main_app/fixtures/media/climbing_exercises/`); the same two commands load and export it.
 
-`pattern_seed.fill_pattern()` loads the fixtures over existing rows with the same pk and copies its images over `media/exercises/`, so export local edits first. `warm`, `main` and `cool` come from the fixture: stretches are only for the cooldown, and `warm` marks easy exercises without holding a stretch. If no exercise is flagged for a set type, `create_new()` raises `ValueError`.
+`pattern_seed.fill_pattern()` loads the fixtures over existing rows with the same pk and copies its images over `media/exercises/`, so export local edits first. `warm`, `main` and `cool` come from the fixture: stretches are only for the cooldown, and `warm` marks easy exercises (`intensity_factor` up to 4, because the warmup ignores the grade) without holding a stretch. If no exercise is flagged for a set type, `create_new()` raises `ValueError`.
 
 ## Conventions
 

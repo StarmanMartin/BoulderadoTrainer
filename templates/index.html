@@ -24,27 +24,36 @@
             <h1>{% trans 'loading...' %}</h1>
         </div>
 
+        <!--<img src="{% static 'img/climbup.webp' %}" alt="{% trans 'ClimbUP!!' %}"
+                     width="2172" height="724" fetchpriority="high"
+                     style="display:block;width:100%;height:clamp(20vw, 120px, 33.333vw);object-fit:cover;object-position:50% 40%">-->
         <nav class="navbar navbar-expand-lg bg-white">
             <div class="container-fluid">
-                <a class="navbar-brand navigation-links" href="/main-view">{% trans "ClimbUP!!" %}</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+
+
+                <a class="navbar-brand navigation-links" href="/main-view">
+                    <img src="{% static 'img/climbup.svg' %}" width="32" height="32" alt="{% trans 'ClimbUP!!' %}">
+                </a>
+                <button class="navbar-toggler btn btn-success" type="button" data-bs-toggle="collapse"
                         data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
                         aria-expanded="false" aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
                 </button>
                 <div class="collapse navbar-collapse" id="navbarSupportedContent">
-                {% if user.is_authenticated %}
-                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-                        <li class="nav-item">
-                            <a class="nav-link navigation-links" aria-current="page" href="/main-view">{% trans 'Home' %}</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link navigation-links" href="/settings-editor">{% trans 'My Settings' %}</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link navigation-links" href="/stats">{% trans 'Stats' %}</a>
-                        </li>
-                    </ul>
+                    {% if user.is_authenticated %}
+                        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                            <li class="nav-item">
+                                <a class="nav-link navigation-links" aria-current="page"
+                                   href="/main-view">{% trans 'Home' %}</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link navigation-links"
+                                   href="/settings-editor">{% trans 'My Settings' %}</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link navigation-links" href="/stats">{% trans 'Stats' %}</a>
+                            </li>
+                        </ul>
                     {% endif %}
                     <form class="language-switch ms-auto me-3" method="post" action="{% url 'set_language' %}">
                         {% csrf_token %}

@@ -179,59 +179,35 @@ class UserTestCase(TestCase):
                 amount_max = math.ceil(np_max / e.points())
                 #t = '    '
                 #print(f"{t*4}if grade == '{grade}' and e.name_de == '{e.name_de}':\n{t*5}assert amount_min == {amount_min}\n{t*5}assert amount_max == {amount_max}\n")
-                if grade == 'I' and e.name_de == 'Liegestütze auf den Knien':
-                    assert amount_min == 7
-                    assert amount_max == 21
-
-                if grade == 'I' and e.name_de == 'Hohes Knieheben':
-                    assert amount_min == 7
-                    assert amount_max == 21
-
-                if grade == 'II' and e.name_de == 'Liegestütze auf den Knien':
-                    assert amount_min == 14
-                    assert amount_max == 42
-
-                if grade == 'II' and e.name_de == 'Hohes Knieheben':
-                    assert amount_min == 14
-                    assert amount_max == 42
-
-                if grade == 'III' and e.name_de == 'Liegestütze auf den Knien':
-                    assert amount_min == 21
-                    assert amount_max == 63
-
-                if grade == 'III' and e.name_de == 'Hohes Knieheben':
-                    assert amount_min == 21
-                    assert amount_max == 63
-
                 if grade == 'III' and e.name_de == 'Beckenheben':
                     assert amount_min == 11
                     assert amount_max == 32
 
-                if grade == 'IV-' and e.name_de == 'Liegestütze auf den Knien':
-                    assert amount_min == 28
-                    assert amount_max == 84
-
-                if grade == 'IV-' and e.name_de == 'Hohes Knieheben':
-                    assert amount_min == 28
-                    assert amount_max == 84
+                if grade == 'III' and e.name_de == 'Kniebeuge am Stuhl':
+                    assert amount_min == 11
+                    assert amount_max == 32
 
                 if grade == 'IV-' and e.name_de == 'Beckenheben':
                     assert amount_min == 14
                     assert amount_max == 42
 
-                if grade == 'IV' and e.name_de == 'Liegestütze auf den Knien':
-                    assert amount_min == 35
-                    assert amount_max == 105
-
-                if grade == 'IV' and e.name_de == 'Hohes Knieheben':
-                    assert amount_min == 35
-                    assert amount_max == 105
+                if grade == 'IV-' and e.name_de == 'Kniebeuge am Stuhl':
+                    assert amount_min == 14
+                    assert amount_max == 42
 
                 if grade == 'IV' and e.name_de == 'Beckenheben':
                     assert amount_min == 18
                     assert amount_max == 53
 
-                if grade == 'IV+' and e.name_de == 'Hampelmänner':
+                if grade == 'IV' and e.name_de == 'Kniebeuge am Stuhl':
+                    assert amount_min == 18
+                    assert amount_max == 53
+
+                if grade == 'IV+' and e.name_de == 'Liegestütze auf den Knien':
+                    assert amount_min == 14
+                    assert amount_max == 42
+
+                if grade == 'IV+' and e.name_de == 'Hohes Knieheben':
                     assert amount_min == 14
                     assert amount_max == 42
 
@@ -239,11 +215,27 @@ class UserTestCase(TestCase):
                     assert amount_min == 21
                     assert amount_max == 63
 
-                if grade == 'IV+' and e.name_de == 'Kniebeuge am Stuhl':
+                if grade == 'IV+' and e.name_de == 'Hampelmänner':
                     assert amount_min == 14
                     assert amount_max == 42
 
-                if grade == 'V-' and e.name_de == 'Hampelmänner':
+                if grade == 'IV+' and e.name_de == 'Kniebeuge am Stuhl':
+                    assert amount_min == 21
+                    assert amount_max == 63
+
+                if grade == 'IV+' and e.name_de == 'Kniebeugen':
+                    assert amount_min == 14
+                    assert amount_max == 42
+
+                if grade == 'IV+' and e.name_de == 'Crunches':
+                    assert amount_min == 14
+                    assert amount_max == 42
+
+                if grade == 'V-' and e.name_de == 'Liegestütze auf den Knien':
+                    assert amount_min == 17
+                    assert amount_max == 49
+
+                if grade == 'V-' and e.name_de == 'Hohes Knieheben':
                     assert amount_min == 17
                     assert amount_max == 49
 
@@ -251,11 +243,27 @@ class UserTestCase(TestCase):
                     assert amount_min == 25
                     assert amount_max == 73
 
-                if grade == 'V-' and e.name_de == 'Kniebeuge am Stuhl':
+                if grade == 'V-' and e.name_de == 'Hampelmänner':
                     assert amount_min == 17
                     assert amount_max == 49
 
-                if grade == 'V' and e.name_de == 'Hampelmänner':
+                if grade == 'V-' and e.name_de == 'Kniebeuge am Stuhl':
+                    assert amount_min == 25
+                    assert amount_max == 73
+
+                if grade == 'V-' and e.name_de == 'Kniebeugen':
+                    assert amount_min == 17
+                    assert amount_max == 49
+
+                if grade == 'V-' and e.name_de == 'Crunches':
+                    assert amount_min == 17
+                    assert amount_max == 49
+
+                if grade == 'V' and e.name_de == 'Liegestütze auf den Knien':
+                    assert amount_min == 19
+                    assert amount_max == 56
+
+                if grade == 'V' and e.name_de == 'Hohes Knieheben':
                     assert amount_min == 19
                     assert amount_max == 56
 
@@ -263,15 +271,35 @@ class UserTestCase(TestCase):
                     assert amount_min == 28
                     assert amount_max == 84
 
-                if grade == 'V' and e.name_de == 'Kniebeuge am Stuhl':
+                if grade == 'V' and e.name_de == 'Hampelmänner':
                     assert amount_min == 19
                     assert amount_max == 56
 
-                if grade == 'V+' and e.name_de == 'Kniebeugen':
-                    assert amount_min == 16
-                    assert amount_max == 47
+                if grade == 'V' and e.name_de == 'Kniebeuge am Stuhl':
+                    assert amount_min == 28
+                    assert amount_max == 84
+
+                if grade == 'V' and e.name_de == 'Kniebeugen':
+                    assert amount_min == 19
+                    assert amount_max == 56
+
+                if grade == 'V' and e.name_de == 'Crunches':
+                    assert amount_min == 19
+                    assert amount_max == 56
+
+                if grade == 'V+' and e.name_de == 'Liegestütze auf den Knien':
+                    assert amount_min == 21
+                    assert amount_max == 63
+
+                if grade == 'V+' and e.name_de == 'Hohes Knieheben':
+                    assert amount_min == 21
+                    assert amount_max == 63
 
                 if grade == 'V+' and e.name_de == 'Hampelmänner':
+                    assert amount_min == 21
+                    assert amount_max == 63
+
+                if grade == 'V+' and e.name_de == 'Kniebeugen':
                     assert amount_min == 21
                     assert amount_max == 63
 
@@ -279,15 +307,39 @@ class UserTestCase(TestCase):
                     assert amount_min == 16
                     assert amount_max == 47
 
-                if grade == 'V+' and e.name_de == 'Kniebeuge am Stuhl':
+                if grade == 'V+' and e.name_de == 'Tiefe Kniebeuge':
+                    assert amount_min == 16
+                    assert amount_max == 47
+
+                if grade == 'V+' and e.name_de == 'Ausfallschritte':
+                    assert amount_min == 16
+                    assert amount_max == 47
+
+                if grade == 'V+' and e.name_de == 'Sit-ups':
+                    assert amount_min == 16
+                    assert amount_max == 47
+
+                if grade == 'V+' and e.name_de == 'Crunches':
                     assert amount_min == 21
                     assert amount_max == 63
 
-                if grade == 'VI-' and e.name_de == 'Kniebeugen':
-                    assert amount_min == 18
-                    assert amount_max == 53
+                if grade == 'V+' and e.name_de == 'Plank':
+                    assert amount_min == 16
+                    assert amount_max == 47
+
+                if grade == 'VI-' and e.name_de == 'Liegestütze auf den Knien':
+                    assert amount_min == 24
+                    assert amount_max == 70
+
+                if grade == 'VI-' and e.name_de == 'Hohes Knieheben':
+                    assert amount_min == 24
+                    assert amount_max == 70
 
                 if grade == 'VI-' and e.name_de == 'Hampelmänner':
+                    assert amount_min == 24
+                    assert amount_max == 70
+
+                if grade == 'VI-' and e.name_de == 'Kniebeugen':
                     assert amount_min == 24
                     assert amount_max == 70
 
@@ -295,15 +347,39 @@ class UserTestCase(TestCase):
                     assert amount_min == 18
                     assert amount_max == 53
 
-                if grade == 'VI-' and e.name_de == 'Kniebeuge am Stuhl':
+                if grade == 'VI-' and e.name_de == 'Tiefe Kniebeuge':
+                    assert amount_min == 18
+                    assert amount_max == 53
+
+                if grade == 'VI-' and e.name_de == 'Ausfallschritte':
+                    assert amount_min == 18
+                    assert amount_max == 53
+
+                if grade == 'VI-' and e.name_de == 'Sit-ups':
+                    assert amount_min == 18
+                    assert amount_max == 53
+
+                if grade == 'VI-' and e.name_de == 'Crunches':
                     assert amount_min == 24
                     assert amount_max == 70
 
-                if grade == 'VI' and e.name_de == 'Kniebeugen':
-                    assert amount_min == 20
-                    assert amount_max == 58
+                if grade == 'VI-' and e.name_de == 'Plank':
+                    assert amount_min == 18
+                    assert amount_max == 53
+
+                if grade == 'VI' and e.name_de == 'Liegestütze auf den Knien':
+                    assert amount_min == 26
+                    assert amount_max == 77
+
+                if grade == 'VI' and e.name_de == 'Hohes Knieheben':
+                    assert amount_min == 26
+                    assert amount_max == 77
 
                 if grade == 'VI' and e.name_de == 'Hampelmänner':
+                    assert amount_min == 26
+                    assert amount_max == 77
+
+                if grade == 'VI' and e.name_de == 'Kniebeugen':
                     assert amount_min == 26
                     assert amount_max == 77
 
@@ -311,249 +387,181 @@ class UserTestCase(TestCase):
                     assert amount_min == 20
                     assert amount_max == 58
 
-                if grade == 'VI' and e.name_de == 'Kniebeuge am Stuhl':
+                if grade == 'VI' and e.name_de == 'Tiefe Kniebeuge':
+                    assert amount_min == 20
+                    assert amount_max == 58
+
+                if grade == 'VI' and e.name_de == 'Ausfallschritte':
+                    assert amount_min == 20
+                    assert amount_max == 58
+
+                if grade == 'VI' and e.name_de == 'Sit-ups':
+                    assert amount_min == 20
+                    assert amount_max == 58
+
+                if grade == 'VI' and e.name_de == 'Crunches':
                     assert amount_min == 26
                     assert amount_max == 77
 
-                if grade == 'VI+' and e.name_de == 'Kniebeugen':
-                    assert amount_min == 21
-                    assert amount_max == 63
-
-                if grade == 'VI+' and e.name_de == 'Tiefe Kniebeuge':
-                    assert amount_min == 17
-                    assert amount_max == 50
+                if grade == 'VI' and e.name_de == 'Plank':
+                    assert amount_min == 20
+                    assert amount_max == 58
 
                 if grade == 'VI+' and e.name_de == 'Superman':
                     assert amount_min == 21
                     assert amount_max == 63
 
-                if grade == 'VII-' and e.name_de == 'Kniebeugen':
-                    assert amount_min == 23
-                    assert amount_max == 68
+                if grade == 'VI+' and e.name_de == 'Tiefe Kniebeuge':
+                    assert amount_min == 21
+                    assert amount_max == 63
 
-                if grade == 'VII-' and e.name_de == 'Tiefe Kniebeuge':
-                    assert amount_min == 19
-                    assert amount_max == 55
+                if grade == 'VI+' and e.name_de == 'Ausfallschritte':
+                    assert amount_min == 21
+                    assert amount_max == 63
+
+                if grade == 'VI+' and e.name_de == 'Sit-ups':
+                    assert amount_min == 21
+                    assert amount_max == 63
+
+                if grade == 'VI+' and e.name_de == 'Plank':
+                    assert amount_min == 21
+                    assert amount_max == 63
+
+                if grade == 'VI+' and e.name_de == 'Bank-Dips':
+                    assert amount_min == 17
+                    assert amount_max == 50
+
+                if grade == 'VI+' and e.name_de == 'Split Squat':
+                    assert amount_min == 17
+                    assert amount_max == 50
 
                 if grade == 'VII-' and e.name_de == 'Superman':
                     assert amount_min == 23
                     assert amount_max == 68
 
-                if grade == 'VII' and e.name_de == 'Kniebeugen':
-                    assert amount_min == 25
-                    assert amount_max == 73
+                if grade == 'VII-' and e.name_de == 'Tiefe Kniebeuge':
+                    assert amount_min == 23
+                    assert amount_max == 68
 
-                if grade == 'VII' and e.name_de == 'Tiefe Kniebeuge':
-                    assert amount_min == 20
-                    assert amount_max == 59
+                if grade == 'VII-' and e.name_de == 'Ausfallschritte':
+                    assert amount_min == 23
+                    assert amount_max == 68
+
+                if grade == 'VII-' and e.name_de == 'Sit-ups':
+                    assert amount_min == 23
+                    assert amount_max == 68
+
+                if grade == 'VII-' and e.name_de == 'Plank':
+                    assert amount_min == 23
+                    assert amount_max == 68
+
+                if grade == 'VII-' and e.name_de == 'Bank-Dips':
+                    assert amount_min == 19
+                    assert amount_max == 55
+
+                if grade == 'VII-' and e.name_de == 'Split Squat':
+                    assert amount_min == 19
+                    assert amount_max == 55
 
                 if grade == 'VII' and e.name_de == 'Superman':
                     assert amount_min == 25
                     assert amount_max == 73
 
-                if grade == 'VII+' and e.name_de == 'Ausfallschritte':
-                    assert amount_min == 18
-                    assert amount_max == 53
+                if grade == 'VII' and e.name_de == 'Tiefe Kniebeuge':
+                    assert amount_min == 25
+                    assert amount_max == 73
+
+                if grade == 'VII' and e.name_de == 'Ausfallschritte':
+                    assert amount_min == 25
+                    assert amount_max == 73
+
+                if grade == 'VII' and e.name_de == 'Sit-ups':
+                    assert amount_min == 25
+                    assert amount_max == 73
+
+                if grade == 'VII' and e.name_de == 'Plank':
+                    assert amount_min == 25
+                    assert amount_max == 73
+
+                if grade == 'VII' and e.name_de == 'Bank-Dips':
+                    assert amount_min == 20
+                    assert amount_max == 59
+
+                if grade == 'VII' and e.name_de == 'Split Squat':
+                    assert amount_min == 20
+                    assert amount_max == 59
 
                 if grade == 'VII+' and e.name_de == 'Liegestütz':
                     assert amount_min == 18
                     assert amount_max == 53
 
-                if grade == 'VII+' and e.name_de == 'Tiefe Kniebeuge':
+                if grade == 'VII+' and e.name_de == 'Bank-Dips':
                     assert amount_min == 21
                     assert amount_max == 63
 
-                if grade == 'VIII-' and e.name_de == 'Ausfallschritte':
-                    assert amount_min == 19
-                    assert amount_max == 56
+                if grade == 'VII+' and e.name_de == 'Split Squat':
+                    assert amount_min == 21
+                    assert amount_max == 63
 
                 if grade == 'VIII-' and e.name_de == 'Liegestütz':
                     assert amount_min == 19
                     assert amount_max == 56
 
-                if grade == 'VIII-' and e.name_de == 'Tiefe Kniebeuge':
+                if grade == 'VIII-' and e.name_de == 'Bank-Dips':
                     assert amount_min == 23
                     assert amount_max == 67
 
-                if grade == 'VIII' and e.name_de == 'Ausfallschritte':
-                    assert amount_min == 20
-                    assert amount_max == 60
+                if grade == 'VIII-' and e.name_de == 'Split Squat':
+                    assert amount_min == 23
+                    assert amount_max == 67
 
                 if grade == 'VIII' and e.name_de == 'Liegestütz':
                     assert amount_min == 20
                     assert amount_max == 60
 
-                if grade == 'VIII' and e.name_de == 'Tiefe Kniebeuge':
+                if grade == 'VIII' and e.name_de == 'Bank-Dips':
                     assert amount_min == 24
                     assert amount_max == 71
 
-                if grade == 'VIII+' and e.name_de == 'Sit-ups':
-                    assert amount_min == 18
-                    assert amount_max == 54
-
-                if grade == 'VIII+' and e.name_de == 'Ausfallschritte':
-                    assert amount_min == 21
-                    assert amount_max == 63
-
-                if grade == 'VIII+' and e.name_de == 'Crunches':
-                    assert amount_min == 18
-                    assert amount_max == 54
-
-                if grade == 'VIII+' and e.name_de == 'Klimmzug (Stange)':
-                    assert amount_min == 18
-                    assert amount_max == 54
+                if grade == 'VIII' and e.name_de == 'Split Squat':
+                    assert amount_min == 24
+                    assert amount_max == 71
 
                 if grade == 'VIII+' and e.name_de == 'Liegestütz':
                     assert amount_min == 21
                     assert amount_max == 63
 
-                if grade == 'IX-' and e.name_de == 'Sit-ups':
-                    assert amount_min == 19
-                    assert amount_max == 57
-
-                if grade == 'IX-' and e.name_de == 'Ausfallschritte':
-                    assert amount_min == 22
-                    assert amount_max == 66
-
-                if grade == 'IX-' and e.name_de == 'Crunches':
-                    assert amount_min == 19
-                    assert amount_max == 57
-
-                if grade == 'IX-' and e.name_de == 'Klimmzug (Stange)':
-                    assert amount_min == 19
-                    assert amount_max == 57
+                if grade == 'VIII+' and e.name_de == 'Klimmzug (Stange)':
+                    assert amount_min == 18
+                    assert amount_max == 54
 
                 if grade == 'IX-' and e.name_de == 'Liegestütz':
                     assert amount_min == 22
                     assert amount_max == 66
 
-                if grade == 'IX' and e.name_de == 'Sit-ups':
-                    assert amount_min == 20
-                    assert amount_max == 60
-
-                if grade == 'IX' and e.name_de == 'Ausfallschritte':
-                    assert amount_min == 24
-                    assert amount_max == 70
-
-                if grade == 'IX' and e.name_de == 'Crunches':
-                    assert amount_min == 20
-                    assert amount_max == 60
-
-                if grade == 'IX' and e.name_de == 'Klimmzug (Stange)':
-                    assert amount_min == 20
-                    assert amount_max == 60
+                if grade == 'IX-' and e.name_de == 'Klimmzug (Stange)':
+                    assert amount_min == 19
+                    assert amount_max == 57
 
                 if grade == 'IX' and e.name_de == 'Liegestütz':
                     assert amount_min == 24
                     assert amount_max == 70
 
-                if grade == 'IX+' and e.name_de == 'Sit-ups':
-                    assert amount_min == 21
-                    assert amount_max == 63
-
-                if grade == 'IX+' and e.name_de == 'Crunches':
-                    assert amount_min == 21
-                    assert amount_max == 63
+                if grade == 'IX' and e.name_de == 'Klimmzug (Stange)':
+                    assert amount_min == 20
+                    assert amount_max == 60
 
                 if grade == 'IX+' and e.name_de == 'Klimmzug (Stange)':
                     assert amount_min == 21
                     assert amount_max == 63
 
-                if grade == 'IX+' and e.name_de == 'Plank':
-                    assert amount_min == 19
-                    assert amount_max == 55
-
-                if grade == 'IX+' and e.name_de == 'Bank-Dips':
-                    assert amount_min == 19
-                    assert amount_max == 55
-
-                if grade == 'IX+' and e.name_de == 'Split Squat':
-                    assert amount_min == 19
-                    assert amount_max == 55
-
-                if grade == 'X-' and e.name_de == 'Sit-ups':
-                    assert amount_min == 22
-                    assert amount_max == 66
-
-                if grade == 'X-' and e.name_de == 'Crunches':
-                    assert amount_min == 22
-                    assert amount_max == 66
-
                 if grade == 'X-' and e.name_de == 'Klimmzug (Stange)':
                     assert amount_min == 22
                     assert amount_max == 66
 
-                if grade == 'X-' and e.name_de == 'Plank':
-                    assert amount_min == 20
-                    assert amount_max == 58
-
-                if grade == 'X-' and e.name_de == 'Bank-Dips':
-                    assert amount_min == 20
-                    assert amount_max == 58
-
-                if grade == 'X-' and e.name_de == 'Split Squat':
-                    assert amount_min == 20
-                    assert amount_max == 58
-
-                if grade == 'X' and e.name_de == 'Sit-ups':
-                    assert amount_min == 23
-                    assert amount_max == 69
-
-                if grade == 'X' and e.name_de == 'Crunches':
-                    assert amount_min == 23
-                    assert amount_max == 69
-
                 if grade == 'X' and e.name_de == 'Klimmzug (Stange)':
                     assert amount_min == 23
                     assert amount_max == 69
-
-                if grade == 'X' and e.name_de == 'Plank':
-                    assert amount_min == 20
-                    assert amount_max == 60
-
-                if grade == 'X' and e.name_de == 'Bank-Dips':
-                    assert amount_min == 20
-                    assert amount_max == 60
-
-                if grade == 'X' and e.name_de == 'Split Squat':
-                    assert amount_min == 20
-                    assert amount_max == 60
-
-                if grade == 'X+' and e.name_de == 'Plank':
-                    assert amount_min == 21
-                    assert amount_max == 63
-
-                if grade == 'X+' and e.name_de == 'Bank-Dips':
-                    assert amount_min == 21
-                    assert amount_max == 63
-
-                if grade == 'X+' and e.name_de == 'Split Squat':
-                    assert amount_min == 21
-                    assert amount_max == 63
-
-                if grade == 'XI-' and e.name_de == 'Plank':
-                    assert amount_min == 22
-                    assert amount_max == 66
-
-                if grade == 'XI-' and e.name_de == 'Bank-Dips':
-                    assert amount_min == 22
-                    assert amount_max == 66
-
-                if grade == 'XI-' and e.name_de == 'Split Squat':
-                    assert amount_min == 22
-                    assert amount_max == 66
-
-                if grade == 'XI' and e.name_de == 'Plank':
-                    assert amount_min == 23
-                    assert amount_max == 68
-
-                if grade == 'XI' and e.name_de == 'Bank-Dips':
-                    assert amount_min == 23
-                    assert amount_max == 68
-
-                if grade == 'XI' and e.name_de == 'Split Squat':
-                    assert amount_min == 23
-                    assert amount_max == 68
 
 
 class SdcIntegrationTestCase(TransactionTestCase):
@@ -959,6 +967,8 @@ class EquipmentTestCase(TestCase):
     def test_no_stretches_in_warmup(self):
         """Stretches belong to the cooldown. Without equipment there are still enough exercises to warm up."""
         self.assertFalse(Exercise.objects.filter(warm=True, cool=True).exists())
+        # The warmup has no window around the grade: a beginner with a heavy kettlebell gets it, too.
+        self.assertFalse(Exercise.objects.filter(warm=True, intensity_factor__gt=4).exists())
         longest = max(p.number_of_exercises for p in WorkoutPattern.objects.filter(warm=True))
         self.assertGreaterEqual(Exercise.available_for(self.settings, 'warm').count(), longest)
         self.assertEqual(Exercise.available_for(self.settings, 'cool').count(), 20)

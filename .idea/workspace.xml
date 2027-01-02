@@ -5,7 +5,13 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="730baa53-9b79-4e80-933c-aec347f7aabb" name="Changes" comment="Added ExerciseDay">
-      <change beforePath="$PROJECT_DIR$/BoulderadoTrainer/base_settings.py" beforeDir="false" afterPath="$PROJECT_DIR$/BoulderadoTrainer/base_settings.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/src/index.style.scss" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/src/index.style.scss" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/CLAUDE.md" beforeDir="false" afterPath="$PROJECT_DIR$/CLAUDE.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/main_app/fixtures/Exercise.json" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/fixtures/Exercise.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/main_app/tests.py" beforeDir="false" afterPath="$PROJECT_DIR$/main_app/tests.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/base.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/base.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/index.html" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -49,61 +55,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.4067772881360463" />
-      <entry key="MS500" value="3.244307123950421" />
-      <entry key="S2" value="5.43058372700391" />
-      <entry key="S5" value="6.5284952585550755" />
-      <entry key="S10" value="7.326778620865185" />
-      <entry key="S30" value="8.28169127809864" />
-      <entry key="S60" value="8.614651930204356" />
-      <entry key="M2" value="8.800200898518298" />
-      <entry key="M5" value="8.91829055786457" />
-      <entry key="M10" value="8.958889860281065" />
-      <entry key="M15" value="8.975901332523463" />
-      <entry key="M30" value="9.224139389152118" />
-      <entry key="H1" value="10.99773548815782" />
-      <entry key="H2" value="14.831793952148368" />
-      <entry key="H4" value="19.26430329728501" />
-      <entry key="D1" value="131.93953341304945" />
-      <entry key="W1" value="564.6895064440291" />
+      <entry key="MS100" value="1.5340578132636328E-9" />
+      <entry key="MS500" value="0.017273488659247476" />
+      <entry key="S2" value="0.419384945562973" />
+      <entry key="S5" value="1.1327924312521334" />
+      <entry key="S10" value="2.089649716828497" />
+      <entry key="S30" value="3.962917279766327" />
+      <entry key="S60" value="4.940885396117997" />
+      <entry key="M2" value="6.19670833286434" />
+      <entry key="M5" value="9.358515985677702" />
+      <entry key="M10" value="12.288536722158026" />
+      <entry key="M15" value="13.772208378979634" />
+      <entry key="M30" value="15.63757660208057" />
+      <entry key="H1" value="16.74831475379656" />
+      <entry key="H2" value="17.402928233952853" />
+      <entry key="H4" value="18.37692328235039" />
+      <entry key="D1" value="63.45336863710161" />
+      <entry key="W1" value="502.3331481723988" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="0.0" />
-      <entry key="S2" value="0.0" />
-      <entry key="S5" value="0.0" />
-      <entry key="S10" value="0.0" />
-      <entry key="S30" value="0.0" />
-      <entry key="S60" value="0.0" />
-      <entry key="M2" value="0.0" />
-      <entry key="M5" value="7.139643886149162E-147" />
-      <entry key="M10" value="1.3642402079546099E-73" />
-      <entry key="M15" value="4.283838938345505E-49" />
-      <entry key="M30" value="1.6907816384576105E-24" />
-      <entry key="H1" value="3.793134911697831E-12" />
-      <entry key="H2" value="6.076288814350101E-6" />
-      <entry key="H4" value="0.008713953289185184" />
-      <entry key="D1" value="8.916573593064337" />
-      <entry key="W1" value="46.425013521719706" />
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.000000000000003" />
+      <entry key="S2" value="1.0002378764382818" />
+      <entry key="S5" value="1.0355255304136255" />
+      <entry key="S10" value="1.1884821804337156" />
+      <entry key="S30" value="1.5751192423352147" />
+      <entry key="S60" value="1.8058503584155097" />
+      <entry key="M2" value="2.186270425218388" />
+      <entry key="M5" value="3.202252894415498" />
+      <entry key="M10" value="4.146728545951186" />
+      <entry key="M15" value="4.626507618994445" />
+      <entry key="M30" value="5.231362628656182" />
+      <entry key="H1" value="5.59248513828999" />
+      <entry key="H2" value="5.823803439593968" />
+      <entry key="H4" value="6.380398347515332" />
+      <entry key="D1" value="13.093837411174507" />
+      <entry key="W1" value="51.54575353652854" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="1.3178880805714421" />
-      <entry key="MS500" value="3.1262887991013577" />
-      <entry key="S2" value="5.377286002087295" />
-      <entry key="S5" value="6.503852842102214" />
-      <entry key="S10" value="7.313628817534292" />
-      <entry key="S30" value="8.277041658738467" />
-      <entry key="S60" value="8.612284793581415" />
-      <entry key="M2" value="8.799005838364982" />
-      <entry key="M5" value="8.91780964683471" />
-      <entry key="M10" value="8.958648911694555" />
-      <entry key="M15" value="8.975740556773493" />
-      <entry key="M30" value="9.224057532029228" />
-      <entry key="H1" value="10.997688587849625" />
-      <entry key="H2" value="14.831769691878598" />
-      <entry key="H4" value="19.272995901489388" />
-      <entry key="D1" value="140.85538421926898" />
-      <entry key="W1" value="611.1138698497462" />
+      <entry key="MS100" value="6.763229829003319E-4" />
+      <entry key="MS500" value="0.23565006844991607" />
+      <entry key="S2" value="0.9865114925471082" />
+      <entry key="S5" value="1.8887444520596104" />
+      <entry key="S10" value="3.0531693632025303" />
+      <entry key="S30" value="5.395640523054154" />
+      <entry key="S60" value="6.655023732510485" />
+      <entry key="M2" value="8.32128915621547" />
+      <entry key="M5" value="12.51922860345637" />
+      <entry key="M10" value="16.406506076133837" />
+      <entry key="M15" value="18.376812832674172" />
+      <entry key="M30" value="20.856257917524722" />
+      <entry key="H1" value="22.333941034422807" />
+      <entry key="H2" value="23.2231408480468" />
+      <entry key="H4" value="24.75535840348461" />
+      <entry key="D1" value="76.54646794431969" />
+      <entry key="W1" value="553.8782662904648" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -167,7 +173,7 @@
       <recent name="$PROJECT_DIR$/main_app/management/commands" />
     </key>
   </component>
-  <component name="RunManager" selected="Django Server.BoulderadoTrainer">
+  <component name="RunManager" selected="npm.develop">
     <configuration name="Test: main_app.tests.UserTestCase" type="DjangoTestsConfigurationType" temporary="true">
       <module name="boulderadotrainer" />
       <option name="ENV_FILES" value="" />
@@ -446,7 +452,7 @@
       <workItem from="1788154144395" duration="853000" />
       <workItem from="1788323447620" duration="2261000" />
       <workItem from="1798574004870" duration="1404000" />
-      <workItem from="1798575553847" duration="21632000" />
+      <workItem from="1798575553847" duration="26238000" />
     </task>
     <task id="LOCAL-00001" summary="Added exercises&#10;Update SDC&#10;Update Calender">
       <option name="closed" value="true" />

@@ -23,6 +23,47 @@
 body {
   background-color: white;
 
+  .btn {
+      color: #fe660a;
+     &.btn-success {
+       background: #ffffffbb;
+     }
+      padding: 4px;
+      border-radius: 16px;
+      font-weight: 800;
+  }
+
+  .navbar {
+    @media (max-width: 992px) {
+      .navbar-collapse {
+        background-color: #000000aa;
+        padding: 5px;
+        .language-switch {
+          float: right;
+        }
+        a {
+          margin: 5px;
+        }
+      }
+    }
+
+    background-image: url("img/climbup.webp");
+    background-size: cover;
+    display:block;
+    width:100%;
+    height:clamp(20vw, 120px, 33.333vw);
+    object-fit:cover;
+    object-position:50% 40%;
+
+    .nav-link {
+      color: #fe660a;
+      background: #ffffffbb;
+      padding: 4px;
+      border-radius: 16px;
+      font-weight: 800;
+    }
+  }
+
   .nav-link.navigation-links {
     border-bottom: 1px solid rgba(0, 212, 255, 0.6666666667);
     margin: 0 3px;
